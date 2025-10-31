@@ -1,0 +1,27 @@
+import { WeeklyPoll } from "@/components/polls/weekly-poll";
+import { polls } from "@/lib/data";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+
+export default function PollsPage() {
+    return (
+        <div className="space-y-8">
+            <div>
+                <h1 className="text-3xl font-bold tracking-tight font-headline">Community Polls</h1>
+                <p className="text-muted-foreground">Make your voice heard on important community matters.</p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2">
+                {polls.map(poll => (
+                     <Card key={poll.id}>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-lg">{poll.question}</CardTitle>
+                            <CardDescription>Ends in {Math.round((poll.endsAt.getTime() - new Date().getTime()) / (1000 * 3600 * 24))} days</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <WeeklyPoll poll={poll} />
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+        </div>
+    );
+}

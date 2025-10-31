@@ -1,0 +1,201 @@
+'use client';
+
+import { useFormState, useFormStatus } from 'react-dom';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import * as z from 'zod';
+import { useEffect, useState } from 'react';
+
+import { Button } from '@/components/ui/button';
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { submitIssue } from '@/lib/actions';
+import { Loader2, MapPin, AlertTriangle, Upload } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+
+const formSchema = z.object({
+  title: z.string().min(5, 'Title must be at least 5 characters.'),
+  description: z.string().min(20, 'Description must be at least 20 characters.'),
+  category: z.string().min(1, 'Please select a category.'),
+  location: z.string().min(1, 'Please provide a location.'),
+  image: z.any().optional(),
+});
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" className="w-full md:w-auto" disabled={pending}>
+      {pending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+      Submit Issue
+    </Button>
+  );
+}
+
+export function ReportIssueForm() {
+  const initialState = { message: null, errors: {} };
+  const [state, dispatch] = useFormState(submitIssue, initialState);
+  const [isLocating, setIsLocating] = useState(false);
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      title: '',
+      description: '',
+      category: '',
+      location: '',
+    },
+  });
+
+  const handleGetLocation = () => {
+    if (navigator.geolocation) {
+      setIsLocating(true);
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          const locationString = `${latitude}, ${longitude}`;
+          form.setValue('location', locationString, { shouldValidate: true });
+          setIsLocating(false);
+        },
+        (error) => {
+          console.error("Error getting location:", error);
+          alert("Could not get your location. Please enter it manually.");
+          setIsLocating(false);
+        }
+      );
+    } else {
+      alert("Geolocation is not supported by this browser.");
+    }
+  };
+
+  useEffect(() => {
+    if (state.errors) {
+        Object.entries(state.errors).forEach(([key, value]) => {
+            if (value) {
+                form.setError(key as keyof z.infer<typeof formSchema>, { type: 'manual', message: value.join(', ') });
+            }
+        });
+    }
+  }, [state, form]);
+
+  return (
+    <Form {...form}>
+      <form action={dispatch} className="space-y-8">
+        {state.message && state.isDuplicate && (
+          <Alert variant="destructive">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>Duplicate Issue Detected</AlertTitle>
+            <AlertDescription>{state.message}</AlertDescription>
+          </Alert>
+        )}
+        <FormField
+          control={form.control}
+          name="title"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Issue Title</FormLabel>
+              <FormControl>
+                <Input placeholder="e.g., Large pothole on main street" {...field} />
+              </FormControl>
+              <FormDescription>A short, descriptive title.</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="description"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Description</FormLabel>
+              <FormControl>
+                <Textarea placeholder="Provide as much detail as possible..." className="min-h-[120px]" {...field} />
+              </FormControl>
+              <FormDescription>Include details like the exact location, duration, and impact of the issue.</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <div className="grid md:grid-cols-2 gap-8">
+          <FormField
+            control={form.control}
+            name="category"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Category</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="Roads">Roads</SelectItem>
+                    <SelectItem value="Waste">Waste Management</SelectItem>
+                    <SelectItem value="Water">Water Supply</SelectItem>
+                    <SelectItem value="Electricity">Electricity</SelectItem>
+                    <SelectItem value="Other">Other</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="location"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Location</FormLabel>
+                 <div className="flex gap-2">
+                    <FormControl>
+                        <Input placeholder="Enter address or lat, long" {...field} />
+                    </FormControl>
+                    <Button type="button" variant="outline" onClick={handleGetLocation} disabled={isLocating}>
+                      {isLocating ? <Loader2 className="h-4 w-4 animate-spin" /> : <MapPin className="h-4 w-4" />}
+                      <span className="sr-only">Get Location</span>
+                    </Button>
+                </div>
+                <FormDescription>Auto-detect your location or enter it manually.</FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+         <FormField
+          control={form.control}
+          name="image"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Upload Photo</FormLabel>
+              <FormControl>
+                <div className="flex items-center justify-center w-full">
+                    <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer bg-muted hover:bg-muted/80">
+                        <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                            <Upload className="w-8 h-8 mb-4 text-muted-foreground" />
+                            <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
+                            <p className="text-xs text-muted-foreground">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+                        </div>
+                        <Input id="dropzone-file" type="file" className="hidden" onChange={(e) => field.onChange(e.target.files)} />
+                    </label>
+                </div> 
+              </FormControl>
+              <FormDescription>A picture is worth a thousand words. Please upload a photo of the issue.</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <SubmitButton />
+      </form>
+    </Form>
+  );
+}

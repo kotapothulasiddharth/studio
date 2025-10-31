@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user1",
+      "description": "User avatar 1",
+      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE4ODIwMzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user2",
+      "description": "User avatar 2",
+      "imageUrl": "https://images.unsplash.com/photo-1590086782792-42dd2350140d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE4ODIwMzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user3",
+      "description": "User avatar 3",
+      "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE4ODIwMzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "issue1",
+      "description": "Pothole in road",
+      "imageUrl": "https://images.unsplash.com/photo-1542291771-64f962701184?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cG90aG9sZSUyMHJvYWR8ZW58MHx8fHwxNzYxODE2Mjc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pothole road"
+    },
+    {
+      "id": "issue2",
+      "description": "Overflowing trash can",
+      "imageUrl": "https://images.unsplash.com/photo-1596571026162-ba38f30d222e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0cmFzaCUyMGNhbnxlbnwwfHx8fDE3NjE3OTA5MTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "trash can"
+    },
+    {
+      "id": "issue3",
+      "description": "Leaking water pipe",
+      "imageUrl": "https://images.unsplash.com/photo-1613690168541-992f5e5d9ae0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsZWFraW5nJTIwcGlwZXxlbnwwfHx8fDE3NjE4Njk4MjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leaking pipe"
+    },
+    {
+      "id": "issue4",
+      "description": "Broken streetlight",
+      "imageUrl": "https://images.unsplash.com/photo-1643783690791-ee2724608313?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxicm9rZW4lMjBzdHJlZXRsaWdodHxlbnwwfHx8fDE3NjE3ODk1NDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "broken streetlight"
+    },
+    {
+      "id": "issue5",
+      "description": "Graffiti on wall",
+      "imageUrl": "https://images.unsplash.com/photo-1571446390594-87abc6667406?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmFmZml0aSUyMHdhbGx8ZW58MHx8fHwxNzYxODUwMzUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "graffiti wall"
+    }
+  ]
 }
