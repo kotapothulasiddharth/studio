@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Share2 } from "lucide-react";
+import { useEffect, useState } from "react";
 
 // Inline SVGs for social media icons
 const TwitterIcon = () => <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5"><title>Twitter</title><path d="M22.46 6c-.77.35-1.6.58-2.46.67.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.22-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.52 8.52 0 0 1-5.33 1.84c-.34 0-.68-.02-1.01-.06C2.61 19.4 4.28 20 6.12 20c7.34 0 11.35-6.08 11.35-11.35 0-.17 0-.34-.01-.51.78-.57 1.45-1.28 1.99-2.08z"/></svg>;
@@ -16,12 +17,19 @@ type ShareButtonsProps = {
 };
 
 export function ShareButtons({ rank, points }: ShareButtonsProps) {
+    const [appUrl, setAppUrl] = useState('');
+
+    useEffect(() => {
+        setAppUrl(window.location.origin);
+    }, []);
+
     const shareText = `I'm ranked #${rank} with ${points} points on INDIA INSIGHTS! Join me in making our community better.`;
-    const appUrl = typeof window !== 'undefined' ? window.location.origin : 'https://india-insights.example.com';
 
     const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(appUrl)}`;
     const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(appUrl)}&quote=${encodeURIComponent(shareText)}`;
     const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + appUrl)}`;
+
+    if (!appUrl) return null;
 
     return (
         <Card>
