@@ -2,6 +2,7 @@ import type { User } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Trophy, Star, Award, Flag, CheckCircle } from "lucide-react";
 import { format } from "date-fns";
+import { Button } from "@/components/ui/button";
 
 type LeagueStatusProps = {
     user: User;
