@@ -75,14 +75,12 @@ export async function submitIssue(
 
 // Mock auth actions
 export async function login(prevState: any, formData: FormData) {
-  await new Promise(resolve => setTimeout(resolve, 1000));
   const email = formData.get('email');
   console.log('Login attempt for:', email);
   redirect('/');
 }
 
 export async function register(prevState: any, formData: FormData) {
-  await new Promise(resolve => setTimeout(resolve, 1000));
   const email = formData.get('email');
   console.log('Registration attempt for:', email);
   redirect('/login');
