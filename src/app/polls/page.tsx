@@ -1,8 +1,18 @@
+
+'use client';
+
 import { WeeklyPoll } from "@/components/polls/weekly-poll";
 import { polls } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { useEffect, useState } from "react";
 
 export default function PollsPage() {
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
     return (
         <div className="space-y-8">
             <div>
@@ -14,7 +24,9 @@ export default function PollsPage() {
                      <Card key={poll.id}>
                         <CardHeader>
                             <CardTitle className="font-headline text-lg">{poll.question}</CardTitle>
-                            <CardDescription>Ends in {Math.round((poll.endsAt.getTime() - new Date().getTime()) / (1000 * 3600 * 24))} days</CardDescription>
+                            <CardDescription>
+                                {isClient ? `Ends in ${Math.round((poll.endsAt.getTime() - new Date().getTime()) / (1000 * 3600 * 24))} days` : '...'}
+                            </CardDescription>
                         </CardHeader>
                         <CardContent>
                             <WeeklyPoll poll={poll} />

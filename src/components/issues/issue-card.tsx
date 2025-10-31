@@ -1,3 +1,6 @@
+
+'use client';
+
 import Image from "next/image";
 import { format, formatDistanceToNow } from "date-fns";
 import type { Issue } from "@/lib/types";
@@ -5,6 +8,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ThumbsUp, MapPin, CalendarClock, User, ChevronsRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
 type IssueCardProps = {
     issue: Issue;
@@ -17,6 +21,12 @@ const statusColors = {
 };
 
 export function IssueCard({ issue }: IssueCardProps) {
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
     return (
         <Card className="overflow-hidden transition-shadow hover:shadow-lg">
             <div className="grid md:grid-cols-3">
@@ -58,7 +68,7 @@ export function IssueCard({ issue }: IssueCardProps) {
                             </div>
                             <div className="flex items-center gap-2">
                                 <time dateTime={issue.reportedAt.toISOString()} className="text-xs">
-                                    {formatDistanceToNow(issue.reportedAt, { addSuffix: true })}
+                                    {isClient ? formatDistanceToNow(issue.reportedAt, { addSuffix: true }) : '...'}
                                 </time>
                             </div>
                         </div>
