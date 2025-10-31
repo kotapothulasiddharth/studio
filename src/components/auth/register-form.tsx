@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
@@ -35,7 +35,7 @@ function SubmitButton() {
 }
 
 export function RegisterForm() {
-  const [state, dispatch] = useFormState(register, undefined);
+  const [state, dispatch] = useActionState(register, undefined);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),

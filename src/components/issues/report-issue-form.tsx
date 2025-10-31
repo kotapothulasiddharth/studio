@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
@@ -43,7 +43,7 @@ function SubmitButton() {
 
 export function ReportIssueForm() {
   const initialState = { message: null, errors: {} };
-  const [state, dispatch] = useFormState(submitIssue, initialState);
+  const [state, dispatch] = useActionState(submitIssue, initialState);
   const [isLocating, setIsLocating] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
