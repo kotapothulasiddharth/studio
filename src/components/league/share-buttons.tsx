@@ -29,7 +29,23 @@ export function ShareButtons({ rank, points }: ShareButtonsProps) {
     const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(appUrl)}&quote=${encodeURIComponent(shareText)}`;
     const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + appUrl)}`;
 
-    if (!appUrl) return null;
+    if (!appUrl) {
+      return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2">
+                    <Share2 /> Share Your Progress
+                </CardTitle>
+                <CardDescription>Let your friends know about your contributions!</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-4">
+                <div className="h-10 w-40 rounded-md bg-muted animate-pulse" />
+                <div className="h-10 w-44 rounded-md bg-muted animate-pulse" />
+                <div className="h-10 w-48 rounded-md bg-muted animate-pulse" />
+            </CardContent>
+        </Card>
+      );
+    }
 
     return (
         <Card>
