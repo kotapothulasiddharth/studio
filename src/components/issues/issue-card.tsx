@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import Image from "next/image";
@@ -27,6 +25,10 @@ export function IssueCard({ issue }: IssueCardProps) {
     useEffect(() => {
         setIsClient(true);
     }, []);
+    
+    if (!isClient) {
+        return null;
+    }
 
     return (
         <Card className="overflow-hidden transition-shadow hover:shadow-lg">
@@ -65,11 +67,11 @@ export function IssueCard({ issue }: IssueCardProps) {
                             </div>
                             <div className="flex items-center gap-2">
                                 <CalendarClock className="h-4 w-4 text-primary" />
-                                <span>Govt. Deadline: {isClient ? format(issue.governmentDeadline, 'dd MMM yyyy') : '...'}</span>
+                                <span>Govt. Deadline: {format(issue.governmentDeadline, 'dd MMM yyyy')}</span>
                             </div>
                             <div className="flex items-center gap-2">
                                 <time dateTime={issue.reportedAt.toISOString()} className="text-xs">
-                                    {isClient ? formatDistanceToNow(issue.reportedAt, { addSuffix: true }) : '...'}
+                                    {formatDistanceToNow(issue.reportedAt, { addSuffix: true })}
                                 </time>
                             </div>
                         </div>
