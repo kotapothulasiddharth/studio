@@ -5,12 +5,25 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Trophy, Star, Award, Flag } from 'lucide-react';
 import { format } from 'date-fns';
 import { CertificateDownloader } from './certificate-downloader';
+import { Button } from '@/components/ui/button';
+import { useState, useEffect } from 'react';
+
 
 type LeagueStatusProps = {
   user: User;
 };
 
 export function LeagueStatus({ user }: LeagueStatusProps) {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+      setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+      return null; // Or a loading skeleton
+  }
+
   return (
     <div className="space-y-8">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -72,7 +85,7 @@ export function LeagueStatus({ user }: LeagueStatusProps) {
                   <div className="flex-1">
                     <p className="font-semibold">{cert.name}</p>
                     <p className="text-sm text-muted-foreground">
-                        Awarded on {format(cert.date, 'dd MMM, yyyy')}
+                        Awarded on {format(new Date(cert.date), 'dd MMM, yyyy')}
                     </p>
                   </div>
                   <CertificateDownloader certificate={cert} userName={user.name} />

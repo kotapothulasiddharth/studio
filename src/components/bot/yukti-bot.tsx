@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -39,6 +39,11 @@ const initialMessages: Message[] = [
 export function YuktiBot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleOptionClick = (option: string) => {
     let botResponse = '';
@@ -70,6 +75,10 @@ export function YuktiBot() {
         { sender: 'user', text: userMessage },
         { sender: 'bot', text: <div className="flex items-center">{icon}{botResponse}</div> },
     ]);
+  }
+
+  if (!isClient) {
+    return null;
   }
 
   return (

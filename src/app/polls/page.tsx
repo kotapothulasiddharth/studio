@@ -1,14 +1,24 @@
-
 'use client';
 
 import { WeeklyPoll } from "@/components/polls/weekly-poll";
 import { polls } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { useState, useEffect } from "react";
 
 export default function PollsPage() {
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
     const calculateDaysLeft = (endsAt: Date) => {
-        const days = Math.round((endsAt.getTime() - new Date().getTime()) / (1000 * 3600 * 24));
+        const days = Math.round((new Date(endsAt).getTime() - new Date().getTime()) / (1000 * 3600 * 24));
         return days > 0 ? `${days} days` : 'ended';
+    }
+
+    if (!isClient) {
+        return null; // or a loading skeleton
     }
     
     return (
