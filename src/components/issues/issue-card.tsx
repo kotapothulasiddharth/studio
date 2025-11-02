@@ -7,7 +7,6 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ThumbsUp, MapPin, CalendarClock, User, ChevronsRight } from "lucide-react";
-import { useEffect, useState } from "react";
 
 type IssueCardProps = {
     issue: Issue;
@@ -20,16 +19,6 @@ const statusColors = {
 };
 
 export function IssueCard({ issue }: IssueCardProps) {
-    const [isClient, setIsClient] = useState(false);
-
-    useEffect(() => {
-        setIsClient(true);
-    }, []);
-    
-    if (!isClient) {
-        return null;
-    }
-
     return (
         <Card className="overflow-hidden transition-shadow hover:shadow-lg">
             <div className="grid md:grid-cols-3">
