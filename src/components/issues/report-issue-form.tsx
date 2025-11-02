@@ -133,7 +133,7 @@ export function ReportIssueForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Category</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select a category" />
@@ -186,7 +186,7 @@ export function ReportIssueForm() {
                             <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
                             <p className="text-xs text-muted-foreground">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
                         </div>
-                        <Input id="dropzone-file" type="file" className="hidden" onChange={(e) => field.onChange(e.target.files)} />
+                        <Input id="dropzone-file" type="file" className="hidden" name={field.name} onChange={(e) => field.onChange(e.target.files?.[0])} />
                     </label>
                 </div>
               </FormControl>
