@@ -46,6 +46,7 @@ export function ReportIssueForm() {
   const initialState = { message: null, errors: {} };
   const [state, dispatch] = useActionState(submitIssue, initialState);
   const [isLocating, setIsLocating] = useState(false);
+  const [fileName, setFileName] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -133,7 +134,7 @@ export function ReportIssueForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Category</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
+                <Select onValueChange={field.onChange} defaultValue={field.value} name="category">
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select a category" />
@@ -183,15 +184,42 @@ export function ReportIssueForm() {
                     <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer bg-muted hover:bg-muted/80">
                         <div className="flex flex-col items-center justify-center pt-5 pb-6">
                             <Upload className="w-8 h-8 mb-4 text-muted-foreground" />
-                            <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-                            <p className="text-xs text-muted-foreground">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+                            {fileName ? (
+                                <p className="font-semibold text-sm text-foreground">{fileName}</p>
+                            ) : (
+                                <>
+                                    <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
+                                    <p className="text-xs text-muted-foreground">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+                                </>
+                            )}
                         </div>
-                        <Input id="dropzone-file" type="file" className="hidden" name={field.name} onChange={(e) => field.onChange(e.target.files?.[0])} />
+                        <Input 
+                            id="dropzone-file" 
+                            type="file" 
+                            className="hidden" 
+                            name="image" 
+                            onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                    field.onChange(file.name);
+                                    setFileName(file.name);
+                                } else {
+                                    field.onChange(undefined);
+                                    setFileName(null);
+                                }
+                            }} 
+                        />
                     </label>
                 </div>
               </FormControl>
               <FormDescription>A picture is worth a thousand words. Please upload a photo of the issue.</FormDescription>
-              <FormMessage />
+              <FormMessage>
+                {state.errors?.image && (
+                  <p className="text-sm font-medium text-destructive">
+                    {state.errors.image.join(', ')}
+                  </p>
+                )}
+              </FormMessage>
             </FormItem>
           )}
         />
