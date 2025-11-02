@@ -13,8 +13,8 @@ export function CertificateDownloader({ certificate, userName }: CertificateDown
   const handleDownload = async () => {
     const imageSrc = '/certificate-template.png';
     const image = await fetch(imageSrc);
-    const imageBlog = await image.blob();
-    const imageURL = URL.createObjectURL(imageBlog);
+    const imageBlob = await image.blob();
+    const imageURL = URL.createObjectURL(imageBlob);
 
     const link = document.createElement('a');
     link.href = imageURL;
