@@ -5,7 +5,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 type WeeklyPollProps = {
     poll: Poll;
@@ -13,6 +13,11 @@ type WeeklyPollProps = {
 
 export function WeeklyPoll({ poll }: WeeklyPollProps) {
     const [voted, setVoted] = useState<string | null>(null);
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
 
     const handleVote = (e: React.FormEvent) => {
         e.preventDefault();
@@ -21,6 +26,10 @@ export function WeeklyPoll({ poll }: WeeklyPollProps) {
         if (selectedOption) {
             setVoted(selectedOption);
         }
+    }
+
+    if (!isClient) {
+        return null; // or a loading skeleton
     }
 
     return (

@@ -18,18 +18,14 @@ type ShareButtonsProps = {
 
 export function ShareButtons({ rank, points }: ShareButtonsProps) {
     const [appUrl, setAppUrl] = useState('');
+    const [isClient, setIsClient] = useState(false);
 
     useEffect(() => {
         setAppUrl(window.location.origin);
+        setIsClient(true);
     }, []);
 
-    const shareText = `I'm ranked #${rank} with ${points} points on INDIA INSIGHTS! Join me in making our community better.`;
-
-    const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(appUrl)}`;
-    const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(appUrl)}&quote=${encodeURIComponent(shareText)}`;
-    const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + appUrl)}`;
-
-    if (!appUrl) {
+    if (!isClient) {
       return (
         <Card>
             <CardHeader>
@@ -46,6 +42,12 @@ export function ShareButtons({ rank, points }: ShareButtonsProps) {
         </Card>
       );
     }
+    
+    const shareText = `I'm ranked #${rank} with ${points} points on INDIA INSIGHTS! Join me in making our community better.`;
+
+    const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(appUrl)}`;
+    const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(appUrl)}&quote=${encodeURIComponent(shareText)}`;
+    const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + appUrl)}`;
 
     return (
         <Card>
