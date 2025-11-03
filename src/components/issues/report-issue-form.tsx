@@ -1,11 +1,10 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useState, useEffect } from 'react';
 import { useFormStatus } from 'react-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
-import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -29,7 +28,7 @@ const formSchema = z.object({
   description: z.string().min(20, 'Description must be at least 20 characters.'),
   category: z.string().min(1, 'Please select a category.'),
   location: z.string().min(1, 'Please provide a location.'),
-  image: z.any().optional(),
+  image: z.string().optional(),
 });
 
 function SubmitButton() {
@@ -55,6 +54,7 @@ export function ReportIssueForm() {
       description: '',
       category: '',
       location: '',
+      image: '',
     },
   });
 
@@ -193,11 +193,10 @@ export function ReportIssueForm() {
                                 </>
                             )}
                         </div>
-                        <Input 
-                            id="dropzone-file" 
-                            type="file" 
-                            className="hidden" 
-                            name="image" 
+                        <Input
+                            id="dropzone-file"
+                            type="file"
+                            className="hidden"
                             onChange={(e) => {
                                 const file = e.target.files?.[0];
                                 if (file) {
@@ -207,18 +206,14 @@ export function ReportIssueForm() {
                                     field.onChange(undefined);
                                     setFileName(null);
                                 }
-                            }} 
+                            }}
                         />
                     </label>
                 </div>
               </FormControl>
               <FormDescription>A picture is worth a thousand words. Please upload a photo of the issue.</FormDescription>
               <FormMessage>
-                {state.errors?.image && (
-                  <p className="text-sm font-medium text-destructive">
-                    {state.errors.image.join(', ')}
-                  </p>
-                )}
+                {state.errors?.image?.join(', ')}
               </FormMessage>
             </FormItem>
           )}
