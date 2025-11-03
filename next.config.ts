@@ -1,6 +1,15 @@
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
+  devIndicators: {
+    buildActivity: false,
+  },
+  experimental: {
+    // This is required to allow requests from the Studio preview URL
+    allowedDevOrigins: [
+      'https://6000-firebase-studio-1761882561259.cluster-bqwaigqtxbeautecnatk4o6ynk.cloudworkstations.dev',
+    ],
+  },
   /* config options here */
   typescript: {
     ignoreBuildErrors: true,
