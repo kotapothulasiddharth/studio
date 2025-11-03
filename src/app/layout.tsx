@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/layout/app-sidebar';
-import { AppHeader } from '@/components/layout/app-header';
-import { YuktiBot } from '@/components/bot/yukti-bot';
+import { SidebarProvider } from '@/components/ui/sidebar';
 import { ThemeProvider } from '@/components/theme-provider';
+import { AppShell } from '@/components/layout/app-shell';
 
 export const metadata: Metadata = {
   title: 'INDIA INSIGHTS',
@@ -32,14 +30,9 @@ export default function RootLayout({
             disableTransitionOnChange
         >
             <SidebarProvider>
-              <AppSidebar />
-              <SidebarInset>
-                <AppHeader />
-                <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
-                  {children}
-                </main>
-              </SidebarInset>
-              <YuktiBot />
+              <AppShell>
+                {children}
+              </AppShell>
               <Toaster />
             </SidebarProvider>
         </ThemeProvider>
