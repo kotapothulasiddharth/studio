@@ -20,11 +20,22 @@ const statusColors = {
 };
 
 export function IssueCard({ issue }: IssueCardProps) {
+    const [upvotes, setUpvotes] = useState(issue.upvotes);
+    const [hasUpvoted, setHasUpvoted] = useState(false);
     const [isClient, setIsClient] = useState(false);
 
     useEffect(() => {
         setIsClient(true);
     }, []);
+    
+    const handleUpvote = () => {
+        if (hasUpvoted) {
+            setUpvotes(prev => prev - 1);
+        } else {
+            setUpvotes(prev => prev + 1);
+        }
+        setHasUpvoted(prev => !prev);
+    };
 
     if (!isClient) {
         // Render a placeholder or null on the server
@@ -68,18 +79,18 @@ export function IssueCard({ issue }: IssueCardProps) {
                             </div>
                             <div className="flex items-center gap-2">
                                 <CalendarClock className="h-4 w-4 text-primary" />
-                                <span>Govt. Deadline: {format(new Date(issue.governmentDeadline), 'dd MMM yyyy')}</span>
+                                <span>Govt. Deadline: {format(issue.governmentDeadline, 'dd MMM yyyy')}</span>
                             </div>
                             <div className="flex items-center gap-2">
-                                <time dateTime={new Date(issue.reportedAt).toISOString()} className="text-xs">
-                                    {formatDistanceToNow(new Date(issue.reportedAt), { addSuffix: true })}
+                                <time dateTime={issue.reportedAt.toISOString()} className="text-xs">
+                                    {formatDistanceToNow(issue.reportedAt, { addSuffix: true })}
                                 </time>
                             </div>
                         </div>
                     </CardContent>
                     <CardFooter className="flex items-center justify-between">
-                        <Button variant="ghost" className="text-primary hover:text-primary">
-                            <ThumbsUp className="mr-2 h-4 w-4" /> {issue.upvotes}
+                        <Button variant="ghost" className="text-primary hover:text-primary" onClick={handleUpvote}>
+                            <ThumbsUp className={`mr-2 h-4 w-4 ${hasUpvoted ? 'fill-primary' : ''}`} /> {upvotes}
                         </Button>
                         <Button variant="link">
                             View Details <ChevronsRight className="ml-2 h-4 w-4" />
