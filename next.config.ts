@@ -1,9 +1,6 @@
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
-  devIndicators: {
-    buildActivity: false,
-  },
   experimental: {
     // This is required to allow requests from the Studio preview URL
     allowedDevOrigins: [
