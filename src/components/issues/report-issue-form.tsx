@@ -27,9 +27,19 @@ const formSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters.'),
   description: z.string().min(20, 'Description must be at least 20 characters.'),
   category: z.string().min(1, 'Please select a category.'),
+  otherCategory: z.string().optional(),
   location: z.string().min(1, 'Please provide a location.'),
   image: z.string().optional(),
+}).refine(data => {
+    if (data.category === 'Other') {
+        return data.otherCategory && data.otherCategory.length > 0;
+    }
+    return true;
+}, {
+    message: 'Please specify the category.',
+    path: ['otherCategory'],
 });
+
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -53,10 +63,13 @@ export function ReportIssueForm() {
       title: '',
       description: '',
       category: '',
+      otherCategory: '',
       location: '',
       image: '',
     },
   });
+
+  const watchedCategory = form.watch('category');
 
   const handleGetLocation = () => {
     if (navigator.geolocation) {
@@ -152,6 +165,21 @@ export function ReportIssueForm() {
               </FormItem>
             )}
           />
+          {watchedCategory === 'Other' && (
+            <FormField
+              control={form.control}
+              name="otherCategory"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Other Category</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Please specify the category" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          )}
           <FormField
             control={form.control}
             name="location"
@@ -200,8 +228,12 @@ export function ReportIssueForm() {
                             onChange={(e) => {
                                 const file = e.target.files?.[0];
                                 if (file) {
-                                    field.onChange(file.name);
-                                    setFileName(file.name);
+                                    const reader = new FileReader();
+                                    reader.onload = (loadEvent) => {
+                                        field.onChange(loadEvent.target?.result);
+                                        setFileName(file.name);
+                                    }
+                                    reader.readAsDataURL(file);
                                 } else {
                                     field.onChange(undefined);
                                     setFileName(null);
@@ -212,9 +244,7 @@ export function ReportIssueForm() {
                 </div>
               </FormControl>
               <FormDescription>A picture is worth a thousand words. Please upload a photo of the issue.</FormDescription>
-              <FormMessage>
-                {state.errors?.image?.join(', ')}
-              </FormMessage>
+              <FormMessage />
             </FormItem>
           )}
         />
