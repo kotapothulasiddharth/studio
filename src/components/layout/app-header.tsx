@@ -24,6 +24,7 @@ import { CircleUser, Home, LogOut, Settings, BarChart, LifeBuoy } from 'lucide-r
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { currentUser } from '@/lib/data';
+import { ThemeToggle } from '../theme-toggle';
 
 function getBreadcrumbs(pathname: string) {
     const paths = pathname.split('/').filter(p => p);
@@ -69,7 +70,9 @@ export function AppHeader() {
         </BreadcrumbList>
       </Breadcrumb>
       
-      <div className="relative ml-auto flex-1 md:grow-0" />
+      <div className="relative ml-auto flex-1 md:grow-0">
+        <ThemeToggle />
+      </div>
       
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
