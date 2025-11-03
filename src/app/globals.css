@@ -5,13 +5,13 @@
 @layer base {
   :root {
     --background: 40 33% 96%; /* cream */
-    --foreground: 7 71% 30%; /* dark red */
+    --foreground: 0 0% 13%; /* near-black */
     --card: 0 0% 100%;
-    --card-foreground: 7 71% 20%;
+    --card-foreground: 0 0% 13%;
     --popover: 0 0% 100%;
-    --popover-foreground: 7 71% 20%;
-    --primary: 38 82% 52%; /* gold */
-    --primary-foreground: 7 71% 20%;
+    --popover-foreground: 0 0% 13%;
+    --primary: 7 71% 40%; /* dark red */
+    --primary-foreground: 40 33% 96%; /* cream */
     --secondary: 7 20% 91%;
     --secondary-foreground: 7 71% 30%;
     --muted: 7 20% 91%;
@@ -22,7 +22,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 7 20% 80%;
     --input: 7 20% 80%;
-    --ring: 38 82% 52%;
+    --ring: 7 71% 40%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -30,25 +30,25 @@
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
 
-    --sidebar-background: 7 71% 20%; /* #581816 */
-    --sidebar-foreground: 40 33% 96%; /* #FAF5EF */
-    --sidebar-primary: 38 82% 52%; /* #E8A82E */
+    --sidebar-background: 7 71% 20%; /* very dark red */
+    --sidebar-foreground: 40 33% 96%; /* cream */
+    --sidebar-primary: 40 33% 96%; /* cream */
     --sidebar-primary-foreground: 7 71% 20%;
     --sidebar-accent: 7 71% 25%;
     --sidebar-accent-foreground: 40 33% 96%;
     --sidebar-border: 7 71% 25%;
-    --sidebar-ring: 38 82% 52%;
+    --sidebar-ring: 40 33% 96%;
   }
 
   .dark {
-    --background: 7 71% 10%;
-    --foreground: 40 33% 96%;
-    --card: 7 71% 15%;
+    --background: 0 0% 13%; /* near-black */
+    --foreground: 40 33% 96%; /* cream */
+    --card: 0 0% 18%;
     --card-foreground: 40 33% 96%;
-    --popover: 7 71% 10%;
+    --popover: 0 0% 13%;
     --popover-foreground: 40 33% 96%;
-    --primary: 38 82% 52%;
-    --primary-foreground: 7 71% 10%;
+    --primary: 7 71% 45%; /* slightly brighter red for dark mode */
+    --primary-foreground: 40 33% 96%;
     --secondary: 7 71% 20%;
     --secondary-foreground: 40 33% 96%;
     --muted: 7 71% 20%;
@@ -59,7 +59,7 @@
     --destructive-foreground: 40 33% 96%;
     --border: 7 71% 25%;
     --input: 7 71% 25%;
-    --ring: 38 82% 52%;
+    --ring: 7 71% 45%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -69,12 +69,12 @@
     /* Keep sidebar same in dark/light */
     --sidebar-background: 7 71% 20%;
     --sidebar-foreground: 40 33% 96%;
-    --sidebar-primary: 38 82% 52%;
+    --sidebar-primary: 40 33% 96%;
     --sidebar-primary-foreground: 7 71% 20%;
     --sidebar-accent: 7 71% 25%;
     --sidebar-accent-foreground: 40 33% 96%;
     --sidebar-border: 7 71% 25%;
-    --sidebar-ring: 38 82% 52%;
+    --sidebar-ring: 40 33% 96%;
   }
 }
 
