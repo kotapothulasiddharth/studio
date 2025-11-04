@@ -22,6 +22,11 @@ export default function DashboardPage() {
         </Button>
       </div>
 
+      <div>
+          <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">Latest Issues</h2>
+          <IssueList issues={issues.slice(0, 5)} />
+      </div>
+
       <div className="grid gap-8">
         <Card>
             <CardHeader>
@@ -32,12 +37,6 @@ export default function DashboardPage() {
                 <IssueStatusChart issues={issues} />
             </CardContent>
         </Card>
-      </div>
-
-
-      <div>
-          <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">Latest Issues</h2>
-          <IssueList issues={issues.slice(0, 5)} />
       </div>
     </div>
   );
