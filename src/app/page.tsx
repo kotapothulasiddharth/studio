@@ -5,6 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { PlusCircle } from 'lucide-react';
+import { IssueStatusChart } from '@/components/analytics/issue-status-chart';
+import { IssueCategoryChart } from '@/components/analytics/issue-category-chart';
 
 export default function DashboardPage() {
   const currentPoll = polls[0];
@@ -24,10 +26,32 @@ export default function DashboardPage() {
         </Button>
       </div>
 
+      <div className="grid gap-8 md:grid-cols-2">
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline">Issues by Status</CardTitle>
+                <CardDescription>Current status of all reported issues.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <IssueStatusChart issues={issues} />
+            </CardContent>
+        </Card>
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline">Issues by Category</CardTitle>
+                <CardDescription>Breakdown of issues across different categories.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <IssueCategoryChart issues={issues} />
+            </CardContent>
+        </Card>
+      </div>
+
+
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">Latest Issues</h2>
-          <IssueList issues={issues.slice(0, 5)} />
+          <IssueList issues={issues.slice(0, 3)} />
         </div>
         <div className="lg:col-span-1 space-y-8">
             <Card>
