@@ -20,6 +20,7 @@ import {
   LogOut,
   Settings,
   LifeBuoy,
+  Vote,
 } from 'lucide-react';
 import { useSidebar } from '@/components/ui/sidebar';
 
@@ -27,6 +28,7 @@ const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/issues', label: 'All Issues', icon: Flag },
   { href: '/report', label: 'Report Issue', icon: Megaphone },
+  { href: '/polls', label: 'Polls', icon: Vote },
   { href: '/league', label: 'My League', icon: BarChart3 },
 ];
 
