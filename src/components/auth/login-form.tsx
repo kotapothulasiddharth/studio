@@ -1,10 +1,12 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
+import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -37,6 +39,13 @@ function SubmitButton() {
 
 export function LoginForm() {
   const [state, dispatch] = useActionState(login, undefined);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (state?.success) {
+      router.push('/');
+    }
+  }, [state, router]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -48,7 +57,14 @@ export function LoginForm() {
 
   return (
     <Form {...form}>
-      <form action={dispatch} className="grid gap-4">
+      <form
+        action={dispatch}
+        className="grid gap-4"
+        onSubmit={(evt) => {
+          // @ts-ignore-next-line
+          form.handleSubmit(() => dispatch(new FormData(evt.currentTarget)))(evt);
+        }}
+      >
         <FormField
           control={form.control}
           name="email"
@@ -81,7 +97,7 @@ export function LoginForm() {
           )}
         />
         <SubmitButton />
-        {state?.message && (
+        {state?.message && !state.success && (
           <p className="text-sm font-medium text-destructive">{state.message}</p>
         )}
       </form>

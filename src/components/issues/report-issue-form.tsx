@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
+import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -44,6 +45,7 @@ type ReportIssueFormValues = z.infer<typeof formSchema>;
 
 export function ReportIssueForm() {
   const { toast } = useToast();
+  const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
@@ -95,18 +97,26 @@ export function ReportIssueForm() {
   async function onSubmit(data: ReportIssueFormValues) {
     setIsSubmitting(true);
     setServerError({ message: null });
+    
     const formData = new FormData();
-    Object.keys(data).forEach(key => {
-        const value = data[key as keyof ReportIssueFormValues];
+    Object.entries(data).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
-            formData.append(key, value);
+            formData.append(key, value as string);
         }
     });
 
     const result = await submitIssue(undefined, formData);
     
-    if (result?.message) {
+    if (result.success) {
+        toast({
+            title: "Issue Submitted!",
+            description: "Thank you for your contribution to the community.",
+        });
+        router.push('/');
+    } else if (result?.message) {
       setServerError({ message: result.message, isDuplicate: result.isDuplicate });
+    } else {
+        setServerError({ message: "An unknown error occurred. Please try again."})
     }
 
     setIsSubmitting(false);
@@ -119,6 +129,13 @@ export function ReportIssueForm() {
           <Alert variant="destructive">
             <AlertTriangle className="h-4 w-4" />
             <AlertTitle>Duplicate Issue Detected</AlertTitle>
+            <AlertDescription>{serverError.message}</AlertDescription>
+          </Alert>
+        )}
+         {serverError.message && !serverError.isDuplicate && (
+          <Alert variant="destructive">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>Submission Error</AlertTitle>
             <AlertDescription>{serverError.message}</AlertDescription>
           </Alert>
         )}
@@ -157,7 +174,7 @@ export function ReportIssueForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Category</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select a category" />

@@ -2,7 +2,6 @@
 
 import { z } from 'zod';
 import { detectDuplicateIssues } from '@/ai/flows/detect-duplicate-issues';
-import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 
 const reportIssueSchema = z.object({
@@ -11,8 +10,6 @@ const reportIssueSchema = z.object({
   category: z.string().min(1, 'Please select a category.'),
   otherCategory: z.string().optional(),
   location: z.string().min(1, 'Please provide a location.'),
-  // In a real app, you would handle file uploads properly
-  // For now, we'll just check for the presence of a file name.
   image: z.string().optional().nullable(),
 }).refine(data => {
     if (data.category === 'Other') {
@@ -35,10 +32,11 @@ type ReportState = {
   };
   message?: string | null;
   isDuplicate?: boolean;
+  success?: boolean;
 };
 
 export async function submitIssue(
-  prevState: ReportState,
+  prevState: ReportState | undefined,
   formData: FormData
 ): Promise<ReportState> {
   const validatedFields = reportIssueSchema.safeParse({
@@ -54,6 +52,7 @@ export async function submitIssue(
     return {
       errors: validatedFields.error.flatten().fieldErrors,
       message: 'Validation failed. Please check the fields.',
+      success: false,
     };
   }
 
@@ -69,6 +68,7 @@ export async function submitIssue(
       return {
         message: `This issue seems to be a duplicate (Confidence: ${Math.round(duplicateResult.confidence * 100)}%). Please review existing reports before submitting.`,
         isDuplicate: true,
+        success: false,
       };
     }
   } catch (error) {
@@ -81,18 +81,26 @@ export async function submitIssue(
 
   revalidatePath('/');
   revalidatePath('/issues');
-  redirect('/');
+  
+  return {
+      message: "Issue submitted successfully!",
+      success: true,
+  }
 }
 
 // Mock auth actions
 export async function login(prevState: any, formData: FormData) {
   const email = formData.get('email');
   console.log('Login attempt for:', email);
-  redirect('/');
+  // In a real app, you would redirect inside a try/catch after successful auth
+  // For now, we return a success state to be handled by the form
+  return { success: true, message: "Login successful" };
 }
 
 export async function register(prevState: any, formData: FormData) {
   const email = formData.get('email');
   console.log('Registration attempt for:', email);
-  redirect('/login');
+  // In a real app, you would redirect inside a try/catch after successful registration
+  // For now, we return a success state to be handled by the form
+  return { success: true, message: "Registration successful" };
 }
