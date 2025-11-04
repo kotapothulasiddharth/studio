@@ -13,7 +13,7 @@ const reportIssueSchema = z.object({
   location: z.string().min(1, 'Please provide a location.'),
   // In a real app, you would handle file uploads properly
   // For now, we'll just check for the presence of a file name.
-  image: z.string().optional(),
+  image: z.string().optional().nullable(),
 }).refine(data => {
     if (data.category === 'Other') {
         return data.otherCategory && data.otherCategory.length > 0;
