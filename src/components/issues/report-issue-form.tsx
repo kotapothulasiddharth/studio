@@ -1,7 +1,6 @@
 'use client';
 
-import { useActionState, useState, useEffect } from 'react';
-import { useFormStatus } from 'react-dom';
+import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
@@ -22,6 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { submitIssue } from '@/lib/actions';
 import { Loader2, MapPin, AlertTriangle, Upload } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters.'),
@@ -40,24 +40,16 @@ const formSchema = z.object({
     path: ['otherCategory'],
 });
 
-
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" className="w-full md:w-auto" disabled={pending}>
-      {pending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-      Submit Issue
-    </Button>
-  );
-}
+type ReportIssueFormValues = z.infer<typeof formSchema>;
 
 export function ReportIssueForm() {
-  const initialState = { message: null, errors: {} };
-  const [state, dispatch] = useActionState(submitIssue, initialState);
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
+  const [serverError, setServerError] = useState<{message: string | null, isDuplicate?: boolean}>({ message: null });
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<ReportIssueFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: '',
@@ -83,33 +75,51 @@ export function ReportIssueForm() {
         },
         (error) => {
           console.error("Error getting location:", error);
-          alert("Could not get your location. Please enter it manually.");
+          toast({
+            variant: "destructive",
+            title: "Location Error",
+            description: "Could not get your location. Please enter it manually.",
+          });
           setIsLocating(false);
         }
       );
     } else {
-      alert("Geolocation is not supported by this browser.");
+       toast({
+            variant: "destructive",
+            title: "Location Error",
+            description: "Geolocation is not supported by this browser.",
+        });
     }
   };
 
-  useEffect(() => {
-    if (state.errors) {
-        Object.entries(state.errors).forEach(([key, value]) => {
-            if (value) {
-                form.setError(key as keyof z.infer<typeof formSchema>, { type: 'manual', message: value.join(', ') });
-            }
-        });
+  async function onSubmit(data: ReportIssueFormValues) {
+    setIsSubmitting(true);
+    setServerError({ message: null });
+    const formData = new FormData();
+    Object.keys(data).forEach(key => {
+        const value = data[key as keyof ReportIssueFormValues];
+        if (value !== undefined && value !== null) {
+            formData.append(key, value);
+        }
+    });
+
+    const result = await submitIssue(undefined, formData);
+    
+    if (result?.message) {
+      setServerError({ message: result.message, isDuplicate: result.isDuplicate });
     }
-  }, [state, form]);
+
+    setIsSubmitting(false);
+  }
 
   return (
     <Form {...form}>
-      <form action={dispatch} className="space-y-8">
-        {state.message && state.isDuplicate && (
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        {serverError.message && serverError.isDuplicate && (
           <Alert variant="destructive">
             <AlertTriangle className="h-4 w-4" />
             <AlertTitle>Duplicate Issue Detected</AlertTitle>
-            <AlertDescription>{state.message}</AlertDescription>
+            <AlertDescription>{serverError.message}</AlertDescription>
           </Alert>
         )}
         <FormField
@@ -147,7 +157,7 @@ export function ReportIssueForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Category</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select a category" />
@@ -217,7 +227,7 @@ export function ReportIssueForm() {
                             ) : (
                                 <>
                                     <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-                                    <p className="text-xs text-muted-foreground">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+                                    <p className="text-xs text-muted-foreground">SVG, PNG, JPG or GIF</p>
                                 </>
                             )}
                         </div>
@@ -225,26 +235,23 @@ export function ReportIssueForm() {
                             id="dropzone-file"
                             type="file"
                             className="hidden"
-                            // Use a temporary name for the file input to avoid conflict
-                            name="file-upload" 
+                            accept="image/*"
                             onChange={(e) => {
                                 const file = e.target.files?.[0];
                                 if (file) {
                                     const reader = new FileReader();
                                     reader.onload = (loadEvent) => {
-                                        // Update the hidden image field with the base64 string
-                                        form.setValue('image', loadEvent.target?.result as string);
+                                        const base64 = loadEvent.target?.result as string;
+                                        field.onChange(base64);
                                         setFileName(file.name);
                                     }
                                     reader.readAsDataURL(file);
                                 } else {
-                                    form.setValue('image', '');
+                                    field.onChange('');
                                     setFileName(null);
                                 }
                             }}
                         />
-                         {/* Hidden input to hold the base64 string for the form submission */}
-                        <input type="hidden" {...form.register('image')} />
                     </label>
                 </div>
               </FormControl>
@@ -253,7 +260,10 @@ export function ReportIssueForm() {
             </FormItem>
           )}
         />
-        <SubmitButton />
+        <Button type="submit" className="w-full md:w-auto" disabled={isSubmitting}>
+          {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          Submit Issue
+        </Button>
       </form>
     </Form>
   );
