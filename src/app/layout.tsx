@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider } from '@/components/ui/sidebar';
-import { ThemeProvider } from '@/components/theme-provider';
 import { AppShell } from '@/components/layout/app-shell';
 
 export const metadata: Metadata = {
@@ -23,19 +22,12 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-        >
-            <SidebarProvider>
-              <AppShell>
-                {children}
-              </AppShell>
-              <Toaster />
-            </SidebarProvider>
-        </ThemeProvider>
+        <SidebarProvider>
+          <AppShell>
+            {children}
+          </AppShell>
+          <Toaster />
+        </SidebarProvider>
       </body>
     </html>
   );

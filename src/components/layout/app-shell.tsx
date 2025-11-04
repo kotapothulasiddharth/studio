@@ -5,6 +5,7 @@ import { AppHeader } from '@/components/layout/app-header';
 import { YuktiBot } from '@/components/bot/yukti-bot';
 import { SidebarInset } from '@/components/ui/sidebar';
 import { useEffect, useState } from 'react';
+import { ThemeProvider } from '@/components/theme-provider';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
     const [isClient, setIsClient] = useState(false);
@@ -18,7 +19,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
 
     return (
-        <>
+        <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+        >
             <AppSidebar />
             <SidebarInset>
                 <AppHeader />
@@ -27,6 +33,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </main>
             </SidebarInset>
             <YuktiBot />
-        </>
+        </ThemeProvider>
     );
 }
