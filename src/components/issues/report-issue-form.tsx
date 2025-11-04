@@ -147,7 +147,7 @@ export function ReportIssueForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Category</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value} name="category">
+                <Select onValueChange={field.onChange} defaultValue={field.value} name={field.name}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select a category" />
@@ -225,21 +225,26 @@ export function ReportIssueForm() {
                             id="dropzone-file"
                             type="file"
                             className="hidden"
+                            // Use a temporary name for the file input to avoid conflict
+                            name="file-upload" 
                             onChange={(e) => {
                                 const file = e.target.files?.[0];
                                 if (file) {
                                     const reader = new FileReader();
                                     reader.onload = (loadEvent) => {
-                                        field.onChange(loadEvent.target?.result);
+                                        // Update the hidden image field with the base64 string
+                                        form.setValue('image', loadEvent.target?.result as string);
                                         setFileName(file.name);
                                     }
                                     reader.readAsDataURL(file);
                                 } else {
-                                    field.onChange(undefined);
+                                    form.setValue('image', '');
                                     setFileName(null);
                                 }
                             }}
                         />
+                         {/* Hidden input to hold the base64 string for the form submission */}
+                        <input type="hidden" {...form.register('image')} />
                     </label>
                 </div>
               </FormControl>
