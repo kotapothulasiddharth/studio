@@ -13,10 +13,10 @@ type IssueCardProps = {
     issue: Issue;
 };
 
-const statusColors = {
-    Reported: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
-    'In Progress': 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
-    Resolved: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+const statusColors: Record<Issue['status'], string> = {
+    Reported: 'border-blue-500/50 text-blue-500 bg-blue-500/10 hover:bg-blue-500/20',
+    'In Progress': 'border-yellow-500/50 text-yellow-500 bg-yellow-500/10 hover:bg-yellow-500/20',
+    Resolved: 'border-green-500/50 text-green-500 bg-green-500/10 hover:bg-green-500/20',
 };
 
 export function IssueCard({ issue }: IssueCardProps) {
@@ -43,7 +43,7 @@ export function IssueCard({ issue }: IssueCardProps) {
     }
 
     return (
-        <Card className="overflow-hidden transition-shadow hover:shadow-lg">
+        <Card className="overflow-hidden transition-shadow hover:shadow-lg bg-card">
             <div className="grid md:grid-cols-3">
                 <div className="md:col-span-1">
                     <div className="relative h-48 md:h-full w-full">
@@ -56,17 +56,17 @@ export function IssueCard({ issue }: IssueCardProps) {
                         />
                     </div>
                 </div>
-                <div className="md:col-span-2">
+                <div className="md:col-span-2 flex flex-col">
                     <CardHeader>
                         <div className="flex flex-wrap items-start justify-between gap-2">
                             <div>
                                 <Badge variant="secondary" className="mb-2">{issue.category}</Badge>
                                 <CardTitle className="font-headline text-xl">{issue.title}</CardTitle>
                             </div>
-                            <Badge className={statusColors[issue.status]}>{issue.status}</Badge>
+                            <Badge variant="outline" className={statusColors[issue.status]}>{issue.status}</Badge>
                         </div>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="flex-grow">
                         <p className="text-muted-foreground line-clamp-2">{issue.description}</p>
                         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-sm text-muted-foreground">
                             <div className="flex items-center gap-2">
@@ -88,7 +88,7 @@ export function IssueCard({ issue }: IssueCardProps) {
                             </div>
                         </div>
                     </CardContent>
-                    <CardFooter className="flex items-center justify-between">
+                    <CardFooter className="flex items-center justify-between mt-auto">
                         <Button variant="ghost" className="text-primary hover:text-primary" onClick={handleUpvote}>
                             <ThumbsUp className={`mr-2 h-4 w-4 ${hasUpvoted ? 'fill-primary' : ''}`} /> {upvotes}
                         </Button>

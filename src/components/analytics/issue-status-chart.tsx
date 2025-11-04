@@ -6,7 +6,7 @@ import { Bar, BarChart, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import type { Issue } from '@/lib/types';
-import { BarList, Cell } from 'recharts';
+import { Cell } from 'recharts';
 
 type IssueStatusChartProps = {
   issues: Issue[];
@@ -16,17 +16,17 @@ const chartConfig = {
   count: {
     label: 'Issues',
   },
-  Reported: {
-    label: 'Reported',
+  Resolved: {
+    label: 'Resolved',
     color: 'hsl(var(--chart-1))',
   },
   'In Progress': {
     label: 'In Progress',
     color: 'hsl(var(--chart-2))',
   },
-  Resolved: {
-    label: 'Resolved',
-    color: 'hsl(var(--chart-5))',
+  Reported: {
+    label: 'Reported',
+    color: 'hsl(var(--chart-3))',
   },
 } as const;
 
@@ -46,11 +46,13 @@ export function IssueStatusChart({ issues }: IssueStatusChartProps) {
       {} as Record<Issue['status'], number>
     );
 
-    return Object.entries(statusCounts).map(([status, count]) => ({
-      name: status,
-      value: count,
-      fill: chartConfig[status as keyof typeof chartConfig]?.color || 'hsl(var(--muted))'
-    }));
+    return (Object.keys(chartConfig) as Array<keyof typeof chartConfig>)
+      .filter(key => key !== 'count')
+      .map((status) => ({
+        name: status,
+        value: statusCounts[status] || 0,
+        fill: chartConfig[status].color
+      }));
   }, [issues]);
 
   if (!isClient) {
@@ -69,7 +71,7 @@ export function IssueStatusChart({ issues }: IssueStatusChartProps) {
                     type="category"
                     tickLine={false}
                     axisLine={false}
-                    tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                    tick={{ fill: 'hsl(var(--foreground))', fontSize: 12 }}
                     width={80}
                 />
                 <ChartTooltip
