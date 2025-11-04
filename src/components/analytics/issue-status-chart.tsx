@@ -2,16 +2,20 @@
 
 import * as React from 'react';
 import { TrendingUp } from 'lucide-react';
-import { Bar, BarChart, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { Bar, BarChart, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import type { Issue } from '@/lib/types';
+import { BarList, Cell } from 'recharts';
 
 type IssueStatusChartProps = {
   issues: Issue[];
 };
 
 const chartConfig = {
+  count: {
+    label: 'Issues',
+  },
   Reported: {
     label: 'Reported',
     color: 'hsl(var(--chart-1))',
@@ -22,9 +26,9 @@ const chartConfig = {
   },
   Resolved: {
     label: 'Resolved',
-    color: 'hsl(var(--chart-3))',
+    color: 'hsl(var(--chart-5))',
   },
-};
+} as const;
 
 export function IssueStatusChart({ issues }: IssueStatusChartProps) {
     const [isClient, setIsClient] = React.useState(false);
@@ -43,8 +47,9 @@ export function IssueStatusChart({ issues }: IssueStatusChartProps) {
     );
 
     return Object.entries(statusCounts).map(([status, count]) => ({
-      status,
-      count,
+      name: status,
+      value: count,
+      fill: chartConfig[status as keyof typeof chartConfig]?.color || 'hsl(var(--muted))'
     }));
   }, [issues]);
 
@@ -54,29 +59,31 @@ export function IssueStatusChart({ issues }: IssueStatusChartProps) {
 
   return (
     <div className="h-[250px] w-full">
-        <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={data} layout="vertical" margin={{ left: 10, right: 30 }}>
-            <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-            <XAxis type="number" hide />
-            <YAxis
-                dataKey="status"
-                type="category"
-                tickLine={false}
-                axisLine={false}
-                tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
-                width={80}
-            />
-            <Tooltip
-                cursor={{ fill: 'hsl(var(--accent))' }}
-                content={<ChartTooltipContent />}
-            />
-            <Bar dataKey="count" layout="vertical" radius={5}>
-                {data.map((entry) => (
-                <div key={entry.status} style={{ backgroundColor: chartConfig[entry.status as keyof typeof chartConfig].color }} />
-                ))}
-            </Bar>
-            </BarChart>
-        </ResponsiveContainer>
+        <ChartContainer config={chartConfig} className="w-full h-full">
+            <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={data} layout="vertical" margin={{ left: 10, right: 30 }}>
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                <XAxis type="number" hide />
+                <YAxis
+                    dataKey="name"
+                    type="category"
+                    tickLine={false}
+                    axisLine={false}
+                    tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                    width={80}
+                />
+                <ChartTooltip
+                    cursor={{ fill: 'hsl(var(--accent))' }}
+                    content={<ChartTooltipContent />}
+                />
+                <Bar dataKey="value" layout="vertical" radius={5}>
+                    {data.map((entry) => (
+                        <Cell key={entry.name} fill={entry.fill} />
+                    ))}
+                </Bar>
+                </BarChart>
+            </ResponsiveContainer>
+        </ChartContainer>
     </div>
   );
 }
