@@ -97,11 +97,9 @@ export function YuktiBot() {
     }
     
     const element = msg.text as React.ReactElement;
-    // Check if the element and its children are valid before trying to clone
-    if (element && element.props && element.props.children && Array.isArray(element.props.children)) {
+    if (React.isValidElement(element) && element.props && Array.isArray(element.props.children)) {
       return React.cloneElement(element, {
         children: element.props.children.map((child: React.ReactElement) => {
-          // Ensure child is a valid element with props and inner text for the key and onClick
           if (React.isValidElement(child) && child.props && typeof child.props.children === 'string') {
             return React.cloneElement(child, {
               key: child.props.children,
@@ -123,11 +121,12 @@ export function YuktiBot() {
   return (
     <>
       <Button
+        variant="default"
         className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg"
         size="icon"
         onClick={() => setIsOpen(true)}
       >
-        <Bot className="h-8 w-8" />
+        <Bot className="h-8 w-8 text-primary-foreground" />
         <span className="sr-only">Open YUKTI Bot</span>
       </Button>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
