@@ -20,7 +20,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { submitIssue } from '@/lib/actions';
-import { Loader2, MapPin, AlertTriangle, Upload } from 'lucide-react';
+import { Loader2, MapPin, AlertTriangle, Upload, CheckCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 
@@ -49,7 +49,7 @@ export function ReportIssueForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
-  const [serverError, setServerError] = useState<{message: string | null, isDuplicate?: boolean}>({ message: null });
+  const [serverFeedback, setServerFeedback] = useState<{message: string | null, isDuplicate?: boolean, success?: boolean}>({ message: null });
 
   const form = useForm<ReportIssueFormValues>({
     resolver: zodResolver(formSchema),
@@ -96,7 +96,7 @@ export function ReportIssueForm() {
 
   async function onSubmit(data: ReportIssueFormValues) {
     setIsSubmitting(true);
-    setServerError({ message: null });
+    setServerFeedback({ message: null });
     
     const formData = new FormData();
     Object.entries(data).forEach(([key, value]) => {
@@ -108,15 +108,14 @@ export function ReportIssueForm() {
     const result = await submitIssue(undefined, formData);
     
     if (result.success) {
-        toast({
-            title: "Issue Submitted!",
-            description: "Thank you for your contribution to the community.",
-        });
-        router.push('/');
+        setServerFeedback({ message: result.message, success: true });
+        setTimeout(() => {
+          router.push('/');
+        }, 2000);
     } else if (result?.message) {
-      setServerError({ message: result.message, isDuplicate: result.isDuplicate });
+      setServerFeedback({ message: result.message, isDuplicate: result.isDuplicate, success: false });
     } else {
-        setServerError({ message: "An unknown error occurred. Please try again."})
+        setServerFeedback({ message: "An unknown error occurred. Please try again.", success: false})
     }
 
     setIsSubmitting(false);
@@ -125,18 +124,25 @@ export function ReportIssueForm() {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-        {serverError.message && serverError.isDuplicate && (
+        {serverFeedback.message && serverFeedback.success && (
+          <Alert variant="success">
+            <CheckCircle className="h-4 w-4" />
+            <AlertTitle>Issue Submitted</AlertTitle>
+            <AlertDescription>{serverFeedback.message}</AlertDescription>
+          </Alert>
+        )}
+        {serverFeedback.message && !serverFeedback.success && serverFeedback.isDuplicate && (
           <Alert variant="destructive">
             <AlertTriangle className="h-4 w-4" />
             <AlertTitle>Duplicate Issue Detected</AlertTitle>
-            <AlertDescription>{serverError.message}</AlertDescription>
+            <AlertDescription>{serverFeedback.message}</AlertDescription>
           </Alert>
         )}
-         {serverError.message && !serverError.isDuplicate && (
+         {serverFeedback.message && !serverFeedback.success && !serverFeedback.isDuplicate && (
           <Alert variant="destructive">
             <AlertTriangle className="h-4 w-4" />
             <AlertTitle>Submission Error</AlertTitle>
-            <AlertDescription>{serverError.message}</AlertDescription>
+            <AlertDescription>{serverFeedback.message}</AlertDescription>
           </Alert>
         )}
         <FormField
@@ -277,7 +283,7 @@ export function ReportIssueForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full md:w-auto" disabled={isSubmitting}>
+        <Button type="submit" className="w-full md:w-auto" disabled={isSubmitting || serverFeedback.success}>
           {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Submit Issue
         </Button>
