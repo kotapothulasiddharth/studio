@@ -10,7 +10,7 @@ import {
   SheetDescription,
   SheetFooter,
 } from '@/components/ui/sheet';
-import { MessageSquare, Bot, User, Flag, BarChart3, Megaphone } from 'lucide-react';
+import { MessageSquare, Bot, User, Flag, BarChart3, Megaphone, LifeBuoy, FileQuestion, SmilePlus } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
@@ -22,15 +22,15 @@ type Message = {
 const initialMessages: Message[] = [
   {
     sender: 'bot',
-    text: "Hello! I'm YUKTI, your assistant for INDIA INSIGHTS. How can I help you today?",
+    text: "Hey there! I’m YUKTI — your smart assistant. I can help you report civic issues, check government data, guide you through the app, or take your feedback. What would you like to do today?",
   },
   {
     sender: 'bot',
     text: (
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline" onClick={() => {}}>Report an Issue</Button>
-        <Button size="sm" variant="outline" onClick={() => {}}>View My League Status</Button>
-        <Button size="sm" variant="outline" onClick={() => {}}>Browse Issues</Button>
+        <Button size="sm" variant="outline">How do I report an issue?</Button>
+        <Button size="sm" variant="outline">Explain 'My League'</Button>
+        <Button size="sm" variant="outline">Give Feedback</Button>
       </div>
     ),
   },
@@ -47,33 +47,47 @@ export function YuktiBot() {
 
   const handleOptionClick = (option: string) => {
     let botResponse = '';
-    let userMessage = '';
+    let userMessage = option;
     let icon = null;
     
     switch (option) {
-        case 'Report an Issue':
-            userMessage = 'How do I report an issue?';
+        case 'How do I report an issue?':
+            botResponse = 'Simple! Just go to the "Report Issue" page from the sidebar. You\'ll be asked for details like the title, a description, category, and location. Adding a photo helps a lot!';
+            icon = <Megaphone className="mr-2 h-4 w-4" />;
+            break;
+        case 'Explain \'My League\'':
+            botResponse = 'The "My League" page is where you can see your rank, points, and any certificates you\'ve earned by reporting issues. It’s a fun way to track your contributions to the community!';
+            icon = <BarChart3 className="mr-2 h-4 w-4" />;
+            break;
+        case 'Give Feedback':
+            botResponse = 'That\'s great! Your feedback is very important for improving INDIA INSIGHTS. What are your thoughts or suggestions?';
+            icon = <SmilePlus className="mr-2 h-4 w-4" />;
+            break;
+        case 'Report an Issue': // Kept for backward compatibility if old buttons are cached
+             userMessage = 'How do I report an issue?';
             botResponse = 'You can report an issue by navigating to the "Report Issue" page from the sidebar. You\'ll be asked for details like title, description, and location.';
             icon = <Megaphone className="mr-2 h-4 w-4" />;
             break;
-        case 'View My League Status':
-            userMessage = 'Where can I see my league status?';
+        case 'View My League Status': // Kept for backward compatibility
+             userMessage = 'Where can I see my league status?';
             botResponse = 'Your league status, points, and certificates are available on the "My League" page. Keep reporting to climb the ranks!';
             icon = <BarChart3 className="mr-2 h-4 w-4" />;
             break;
-        case 'Browse Issues':
-            userMessage = 'How can I see all reported issues?';
+        case 'Browse Issues': // Kept for backward compatibility
+             userMessage = 'How can I see all reported issues?';
             botResponse = 'Visit the "All Issues" page to see a list of all issues reported by the community. You can filter and sort them as you like.';
             icon = <Flag className="mr-2 h-4 w-4" />;
             break;
         default:
-            return;
+            botResponse = "I'm sorry, I didn't understand that. Let me find that for you or connect you with support.";
+            icon = <FileQuestion className="mr-2 h-4 w-4" />;
+            break;
     }
 
     setMessages([
         ...messages,
         { sender: 'user', text: userMessage },
-        { sender: 'bot', text: <div className="flex items-center">{icon}{botResponse}</div> },
+        { sender: 'bot', text: <div className="flex items-start">{icon}{botResponse}</div> },
     ]);
   }
 
@@ -88,7 +102,7 @@ export function YuktiBot() {
         size="icon"
         onClick={() => setIsOpen(true)}
       >
-        <MessageSquare className="h-8 w-8" />
+        <Bot className="h-8 w-8" />
         <span className="sr-only">Open YUKTI Bot</span>
       </Button>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -96,10 +110,10 @@ export function YuktiBot() {
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2 font-headline">
               <Bot />
-              YUKTI Bot
+              YUKTI
             </SheetTitle>
             <SheetDescription>
-              Your guide to navigating INDIA INSIGHTS.
+              Your guide to INDIA INSIGHTS.
             </SheetDescription>
           </SheetHeader>
           <ScrollArea className="flex-1 my-4 pr-4">
@@ -107,13 +121,13 @@ export function YuktiBot() {
               {messages.map((msg, index) => (
                 <div key={index} className={`flex items-start gap-3 ${msg.sender === 'user' ? 'justify-end' : ''}`}>
                   {msg.sender === 'bot' && (
-                    <Avatar className="h-8 w-8">
+                    <Avatar className="h-8 w-8 bg-primary text-primary-foreground">
                       <AvatarFallback>
                         <Bot className="h-5 w-5" />
                       </AvatarFallback>
                     </Avatar>
                   )}
-                  <div className={`rounded-lg p-3 text-sm max-w-[80%] ${
+                  <div className={`rounded-lg p-3 text-sm max-w-[85%] ${
                       msg.sender === 'bot'
                         ? 'bg-muted text-muted-foreground'
                         : 'bg-primary text-primary-foreground'
@@ -121,13 +135,19 @@ export function YuktiBot() {
                   >
                     {typeof msg.text === 'string' ? msg.text : 
                         React.cloneElement(msg.text as React.ReactElement, {
-                            onClick: (e: React.MouseEvent<HTMLButtonElement>) => handleOptionClick(e.currentTarget.innerText)
+                            // This replaces the button's own onClick with our handler
+                             children: (msg.text as React.ReactElement).props.children.map((child: React.ReactElement) => 
+                                React.cloneElement(child, {
+                                    key: child.props.children,
+                                    onClick: (e: React.MouseEvent<HTMLButtonElement>) => handleOptionClick(e.currentTarget.innerText)
+                                })
+                            )
                         })
                     }
                   </div>
                   {msg.sender === 'user' && (
                     <Avatar className="h-8 w-8">
-                      <AvatarFallback>
+                       <AvatarFallback>
                         <User className="h-5 w-5" />
                       </AvatarFallback>
                     </Avatar>
@@ -137,7 +157,7 @@ export function YuktiBot() {
             </div>
           </ScrollArea>
           <SheetFooter>
-            <p className="text-xs text-muted-foreground text-center w-full">YUKTI is an automated assistant.</p>
+            <p className="text-xs text-muted-foreground text-center w-full">YUKTI is an AI assistant. Let's make our communities better, together!</p>
           </SheetFooter>
         </SheetContent>
       </Sheet>
