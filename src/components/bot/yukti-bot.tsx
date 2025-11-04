@@ -91,6 +91,31 @@ export function YuktiBot() {
     ]);
   }
 
+  const renderMessageContent = (msg: Message) => {
+    if (typeof msg.text === 'string') {
+      return msg.text;
+    }
+    
+    const element = msg.text as React.ReactElement;
+    // Check if the element and its children are valid before trying to clone
+    if (element && element.props && element.props.children && Array.isArray(element.props.children)) {
+      return React.cloneElement(element, {
+        children: element.props.children.map((child: React.ReactElement) => {
+          // Ensure child is a valid element with props and inner text for the key and onClick
+          if (React.isValidElement(child) && child.props && typeof child.props.children === 'string') {
+            return React.cloneElement(child, {
+              key: child.props.children,
+              onClick: (e: React.MouseEvent<HTMLButtonElement>) => handleOptionClick(e.currentTarget.innerText)
+            });
+          }
+          return child;
+        })
+      });
+    }
+
+    return element;
+  };
+
   if (!isClient) {
     return null;
   }
@@ -133,17 +158,7 @@ export function YuktiBot() {
                         : 'bg-primary text-primary-foreground'
                     }`}
                   >
-                    {typeof msg.text === 'string' ? msg.text : 
-                        React.cloneElement(msg.text as React.ReactElement, {
-                            // This replaces the button's own onClick with our handler
-                             children: (msg.text as React.ReactElement).props.children.map((child: React.ReactElement) => 
-                                React.cloneElement(child, {
-                                    key: child.props.children,
-                                    onClick: (e: React.MouseEvent<HTMLButtonElement>) => handleOptionClick(e.currentTarget.innerText)
-                                })
-                            )
-                        })
-                    }
+                    {renderMessageContent(msg)}
                   </div>
                   {msg.sender === 'user' && (
                     <Avatar className="h-8 w-8">
