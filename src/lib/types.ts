@@ -36,6 +36,7 @@ export interface Poll {
 }
 
 export interface CaseStudy {
+  id?: string; // Optional because it's the doc ID in Firestore
   case_id: string;
   title: string;
   location: string;

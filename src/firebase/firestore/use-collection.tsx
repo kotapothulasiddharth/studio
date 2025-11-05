@@ -78,7 +78,21 @@ export function useCollection<T = any>(
       (snapshot: QuerySnapshot<DocumentData>) => {
         const results: ResultItemType[] = [];
         for (const doc of snapshot.docs) {
-          results.push({ ...(doc.data() as T), id: doc.id });
+          const docData = doc.data() as T;
+
+          // Convert Firestore Timestamps to JS Date objects
+          const convertedData = Object.keys(docData).reduce((acc, key) => {
+            const value = docData[key as keyof T];
+            if (value && typeof value === 'object' && 'toDate' in value) {
+              acc[key as keyof T] = value.toDate();
+            } else {
+              acc[key as keyof T] = value;
+            }
+            return acc;
+          }, {} as T);
+
+
+          results.push({ ...(convertedData as T), id: doc.id });
         }
         setData(results);
         setError(null);

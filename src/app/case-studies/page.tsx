@@ -4,15 +4,21 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowRight, BarChart, Users } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ArrowRight, BarChart, Users, UploadCloud } from 'lucide-react';
 import type { CaseStudy } from '@/lib/types';
 import { useCollection } from '@/firebase';
 import { useFirestore, useMemoFirebase } from '@/firebase/provider';
 import { collection } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
+import { seedCaseStudies } from '@/lib/seed-database';
+import { useToast } from '@/hooks/use-toast';
+import { useState } from 'react';
 
 export default function CaseStudiesPage() {
   const firestore = useFirestore();
+  const { toast } = useToast();
+  const [isSeeding, setIsSeeding] = useState(false);
 
   const caseStudiesQuery = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -21,12 +27,57 @@ export default function CaseStudiesPage() {
 
   const { data: caseStudies, isLoading } = useCollection<CaseStudy>(caseStudiesQuery);
 
+  const handleSeed = async () => {
+    if (!firestore) {
+      toast({
+        title: 'Error',
+        description: 'Firestore is not available.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    setIsSeeding(true);
+    try {
+      await seedCaseStudies(firestore);
+      toast({
+        title: 'Success!',
+        description: 'Case studies have been added to your database.',
+      });
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: 'Error Seeding Database',
+        description: 'Could not add case studies. Check the console for details.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSeeding(false);
+    }
+  };
+
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold tracking-tight font-headline">Case Studies</h1>
         <p className="text-muted-foreground">In-depth analysis of key civic issues and their impact.</p>
       </div>
+
+      {caseStudies && caseStudies.length === 0 && !isLoading && (
+         <Card className="text-center">
+          <CardHeader>
+            <CardTitle>No Case Studies Found</CardTitle>
+            <CardDescription>
+              Your database is currently empty. Click the button below to populate it with sample case studies.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button onClick={handleSeed} disabled={isSeeding}>
+              <UploadCloud className="mr-2 h-4 w-4" />
+              {isSeeding ? 'Seeding...' : 'Seed Case Studies'}
+            </Button>
+          </CardContent>
+        </Card>
+      )}
 
       <div className="grid grid-cols-1 gap-8">
         {isLoading && [...Array(3)].map((_, i) => <CaseStudyCardSkeleton key={i} />)}
@@ -106,5 +157,3 @@ function CaseStudyCardSkeleton() {
     </Card>
   );
 }
-
-    

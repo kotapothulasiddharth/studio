@@ -7,6 +7,7 @@ import {
   DocumentData,
   FirestoreError,
   DocumentSnapshot,
+  doc,
 } from 'firebase/firestore';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
@@ -63,7 +64,21 @@ export function useDoc<T = any>(
       memoizedDocRef,
       (snapshot: DocumentSnapshot<DocumentData>) => {
         if (snapshot.exists()) {
-          setData({ ...(snapshot.data() as T), id: snapshot.id });
+          const docData = snapshot.data() as T;
+
+          // Convert Firestore Timestamps to JS Date objects
+          const convertedData = Object.keys(docData).reduce((acc, key) => {
+            const value = docData[key as keyof T];
+            if (value && typeof value === 'object' && 'toDate' in value) {
+              acc[key as keyof T] = value.toDate();
+            } else {
+              acc[key as keyof T] = value;
+            }
+            return acc;
+          }, {} as T);
+
+
+          setData({ ...convertedData, id: snapshot.id });
         } else {
           // Document does not exist
           setData(null);
