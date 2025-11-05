@@ -1,12 +1,26 @@
+'use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { caseStudies } from '@/lib/case-studies';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight, BarChart, Users } from 'lucide-react';
+import type { CaseStudy } from '@/lib/types';
+import { useCollection } from '@/firebase';
+import { useFirestore, useMemoFirebase } from '@/firebase/provider';
+import { collection } from 'firebase/firestore';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function CaseStudiesPage() {
+  const firestore = useFirestore();
+
+  const caseStudiesQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'case-studies');
+  }, [firestore]);
+
+  const { data: caseStudies, isLoading } = useCollection<CaseStudy>(caseStudiesQuery);
+
   return (
     <div className="space-y-8">
       <div>
@@ -15,8 +29,9 @@ export default function CaseStudiesPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-8">
-        {caseStudies.map((study) => (
-          <Link href={`/case-studies/${study.case_id}`} key={study.case_id} className="block group">
+        {isLoading && [...Array(3)].map((_, i) => <CaseStudyCardSkeleton key={i} />)}
+        {caseStudies?.map((study) => (
+          <Link href={`/case-studies/${study.id}`} key={study.id} className="block group">
             <Card className="overflow-hidden transition-all duration-300 group-hover:shadow-xl group-hover:border-primary/50">
               <div className="grid md:grid-cols-12">
                 <div className="md:col-span-4 lg:col-span-3">
@@ -63,3 +78,33 @@ export default function CaseStudiesPage() {
     </div>
   );
 }
+
+
+function CaseStudyCardSkeleton() {
+  return (
+    <Card className="overflow-hidden">
+      <div className="grid md:grid-cols-12">
+        <div className="md:col-span-4 lg:col-span-3">
+          <Skeleton className="h-48 md:h-full w-full" />
+        </div>
+        <div className="md:col-span-8 lg:col-span-9 flex flex-col">
+          <CardHeader>
+            <Skeleton className="h-5 w-24 mb-2" />
+            <Skeleton className="h-7 w-3/4 mb-1" />
+            <Skeleton className="h-5 w-1/2" />
+          </CardHeader>
+          <CardContent>
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-5/6 mt-2" />
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+              <Skeleton className="h-5 w-32" />
+              <Skeleton className="h-5 w-28" />
+            </div>
+          </CardContent>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+    

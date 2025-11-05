@@ -1,16 +1,32 @@
+'use client';
 
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { caseStudies } from '@/lib/case-studies';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ChevronsLeft, Users, FileText, BarChart, LineChart, ExternalLink } from 'lucide-react';
+import { ChevronsLeft, Users, FileText, BarChart, LineChart, ExternalLink, Loader2 } from 'lucide-react';
 import { MonthlyTrendChart } from '@/components/analytics/monthly-trend-chart';
+import { useDoc } from '@/firebase';
+import { useFirestore, useMemoFirebase } from '@/firebase/provider';
+import { doc } from 'firebase/firestore';
+import type { CaseStudy } from '@/lib/types';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function CaseStudyDetailPage({ params }: { params: { id: string } }) {
-  const study = caseStudies.find((s) => s.case_id === params.id);
+  const firestore = useFirestore();
+
+  const caseStudyRef = useMemoFirebase(() => {
+    if (!firestore || !params.id) return null;
+    return doc(firestore, 'case-studies', params.id);
+  }, [firestore, params.id]);
+
+  const { data: study, isLoading } = useDoc<CaseStudy>(caseStudyRef);
+
+  if (isLoading) {
+    return <CaseStudyDetailSkeleton />;
+  }
 
   if (!study) {
     notFound();
@@ -128,3 +144,55 @@ export default function CaseStudyDetailPage({ params }: { params: { id: string }
     </div>
   );
 }
+
+function CaseStudyDetailSkeleton() {
+  return (
+    <div className="space-y-8">
+      <Skeleton className="h-10 w-48" />
+      <Card className="overflow-hidden">
+        <Skeleton className="h-64 md:h-80 w-full" />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border">
+          {[...Array(4)].map((_, i) => (
+            <div key={i} className="bg-card p-4 text-center space-y-2">
+              <Skeleton className="h-7 w-16 mx-auto" />
+              <Skeleton className="h-4 w-24 mx-auto" />
+            </div>
+          ))}
+        </div>
+      </Card>
+      <div className="grid lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2 space-y-8">
+          <Card>
+            <CardHeader><Skeleton className="h-8 w-1/2" /></CardHeader>
+            <CardContent className="space-y-4">
+              <Skeleton className="h-5 w-full" />
+              <Skeleton className="h-24 w-full" />
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader><Skeleton className="h-8 w-1/2" /></CardHeader>
+            <CardContent><Skeleton className="h-24 w-full" /></CardContent>
+          </Card>
+        </div>
+        <div className="lg:col-span-1 space-y-8">
+          <Card>
+            <CardHeader><Skeleton className="h-8 w-3/4" /></CardHeader>
+            <CardContent className="space-y-2">
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-6 w-full" />
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader><Skeleton className="h-8 w-3/4" /></CardHeader>
+            <CardContent className="space-y-2">
+              <Skeleton className="h-5 w-full" />
+              <Skeleton className="h-5 w-full" />
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}
+    

@@ -221,5 +221,18 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if isExistingOwner();
     }
+
+    /**
+     * @description Controls access to case studies.
+     * @path /case-studies/{caseId}
+     * @allow (get, list) Any user can retrieve case study details.
+     * @deny (create, update, delete) No user can modify case studies (admin only).
+     * @principle Allows public read access; restricts write access.
+     */
+    match /case-studies/{caseId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // Admin-only
+    }
   }
 }
+    
