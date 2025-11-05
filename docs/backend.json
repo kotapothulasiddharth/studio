@@ -1,0 +1,385 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user in the system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user.",
+          "format": "uuid"
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "username": {
+          "type": "string",
+          "description": "The user's chosen user name."
+        },
+        "registrationDate": {
+          "type": "string",
+          "description": "Date and time when the user registered.",
+          "format": "date-time"
+        },
+        "leagueId": {
+          "type": "string",
+          "description": "Reference to League. (Relationship: League 1:N User)"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "username",
+        "registrationDate"
+      ]
+    },
+    "IssueReport": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "IssueReport",
+      "type": "object",
+      "description": "Represents an issue reported by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the issue report.",
+          "format": "uuid"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N IssueReport)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the issue."
+        },
+        "location": {
+          "type": "string",
+          "description": "Geolocation of the issue (e.g., latitude, longitude)."
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "URLs of the images associated with the issue report.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reportDate": {
+          "type": "string",
+          "description": "Date and time when the issue was reported.",
+          "format": "date-time"
+        },
+        "governmentDeadline": {
+          "type": "string",
+          "description": "Deadline given by the government for resolving the issue.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "description",
+        "location",
+        "reportDate"
+      ]
+    },
+    "Poll": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Poll",
+      "type": "object",
+      "description": "Represents a poll generated based on frequently reported issues.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the poll.",
+          "format": "uuid"
+        },
+        "issueReportIds": {
+          "type": "array",
+          "description": "References to IssueReports. (Relationship: IssueReport 1:N Poll)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start date of the poll.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End date of the poll.",
+          "format": "date-time"
+        },
+        "result": {
+          "type": "string",
+          "description": "The winning result of the poll."
+        }
+      },
+      "required": [
+        "id",
+        "issueReportIds",
+        "startDate",
+        "endDate"
+      ]
+    },
+    "Vote": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Vote",
+      "type": "object",
+      "description": "Represents a vote in a poll by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the vote.",
+          "format": "uuid"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Vote)"
+        },
+        "pollId": {
+          "type": "string",
+          "description": "Reference to Poll. (Relationship: Poll 1:N Vote)"
+        },
+        "voteDate": {
+          "type": "string",
+          "description": "Date and time when the vote was cast.",
+          "format": "date-time"
+        },
+        "choice": {
+          "type": "string",
+          "description": "The user's choice in the vote."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "pollId",
+        "voteDate",
+        "choice"
+      ]
+    },
+    "League": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "League",
+      "type": "object",
+      "description": "Represents a league in the league system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the league.",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the league."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the league."
+        },
+        "criteria": {
+          "type": "string",
+          "description": "Criteria for ranking in the league."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "Certificate": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Certificate",
+      "type": "object",
+      "description": "Represents a certificate awarded to a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the certificate.",
+          "format": "uuid"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Certificate)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the certificate."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the certificate."
+        },
+        "issueDate": {
+          "type": "string",
+          "description": "Date when the certificate was issued.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "description",
+        "issueDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Path-based ownership ensures only the user can access their profile.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/issue_reports/{issueReportId}",
+        "definition": {
+          "entityName": "IssueReport",
+          "schema": {
+            "$ref": "#/backend/entities/IssueReport"
+          },
+          "description": "Stores issue reports created by users. This path ensures only the user can manage their own issue reports.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "issueReportId",
+              "description": "The unique identifier of the issue report."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/leagues/{leagueId}",
+        "definition": {
+          "entityName": "League",
+          "schema": {
+            "$ref": "#/backend/entities/League"
+          },
+          "description": "Stores league information. Open access for reading league details.",
+          "params": [
+            {
+              "name": "leagueId",
+              "description": "The unique identifier of the league."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/leagues/{leagueId}/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "This is a DBAC and path based ownership model. Existence of the document under this path grants the user access to the league.",
+          "params": [
+            {
+              "name": "leagueId",
+              "description": "The unique identifier of the league."
+            },
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/polls/{pollId}",
+        "definition": {
+          "entityName": "Poll",
+          "schema": {
+            "$ref": "#/backend/entities/Poll"
+          },
+          "description": "Stores poll data. Publicly accessible for reading.",
+          "params": [
+            {
+              "name": "pollId",
+              "description": "The unique identifier of the poll."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/polls/{pollId}/votes/{voteId}",
+        "definition": {
+          "entityName": "Vote",
+          "schema": {
+            "$ref": "#/backend/entities/Vote"
+          },
+          "description": "Stores user votes for each poll. Path-based ownership is used to control access to votes.",
+          "params": [
+            {
+              "name": "pollId",
+              "description": "The unique identifier of the poll."
+            },
+            {
+              "name": "voteId",
+              "description": "The unique identifier of the vote."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/certificates/{certificateId}",
+        "definition": {
+          "entityName": "Certificate",
+          "schema": {
+            "$ref": "#/backend/entities/Certificate"
+          },
+          "description": "Stores certificates. Certificates are stored in a top-level collection with the `userId` denormalized, so security rules can easily filter and authorize based on the certificate's `userId`.",
+          "params": [
+            {
+              "name": "certificateId",
+              "description": "The unique identifier of the certificate."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Documents in this collection indicate admin roles. Existence of a document grants admin privileges.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support the INDIA INSIGHTS application, focusing on issue reporting, poll generation, and a league/certificate system. The design emphasizes authorization independence, clarity, and scalability.  Authorization Independence is achieved through path-based ownership for user-specific data and denormalization where necessary, avoiding `get()` calls in security rules. Structural Segregation ensures that each collection has a homogeneous security posture. QAPs (Rules are not Filters) are supported by segregating data with different access requirements into separate collections. Radically Consistent naming conventions and explicit state modeling enhance debuggability.  \n\nSpecifically:\n\n*   **/users/{userId}/**: Stores user profiles. Path-based ownership ensures only the user can access their profile.\n*   **/users/{userId}/issue_reports/{issueReportId}**: Stores issue reports created by users. This path ensures only the user can manage their own issue reports.\n*   **/leagues/{leagueId}**: Stores league information. Open access for reading league details.\n*   **/leagues/{leagueId}/users/{userId}**:  Instead of storing `leagueId` inside `User`, we invert the relation. This is a DBAC and path based ownership model. Existence of the document under this path grants the user access to the league.\n*   **/polls/{pollId}**: Stores poll data. Publicly accessible for reading.\n*   **/polls/{pollId}/votes/{voteId}**: Stores user votes for each poll. Path-based ownership is used to control access to votes.\n*   **/certificates/{certificateId}**: Stores certificates. Certificates are stored in a top-level collection with the `userId` denormalized, so security rules can easily filter and authorize based on the certificate's `userId`.\n*   **/roles_admin/{userId}**: Documents in this collection indicate admin roles. Existence of a document grants admin privileges."
+  }
+}
