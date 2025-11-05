@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ThumbsUp, MapPin, CalendarClock, User, ChevronsRight } from "lucide-react";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 type IssueCardProps = {
     issue: Issue;
@@ -28,7 +29,8 @@ export function IssueCard({ issue }: IssueCardProps) {
         setIsClient(true);
     }, []);
     
-    const handleUpvote = () => {
+    const handleUpvote = (e: React.MouseEvent) => {
+        e.preventDefault();
         if (hasUpvoted) {
             setUpvotes(prev => prev - 1);
         } else {
@@ -92,8 +94,10 @@ export function IssueCard({ issue }: IssueCardProps) {
                         <Button variant="ghost" className="text-primary hover:text-primary" onClick={handleUpvote}>
                             <ThumbsUp className={`mr-2 h-4 w-4 ${hasUpvoted ? 'fill-primary' : ''}`} /> {upvotes}
                         </Button>
-                        <Button variant="link">
-                            View Details <ChevronsRight className="ml-2 h-4 w-4" />
+                        <Button variant="link" asChild>
+                            <Link href={`/issues/${issue.id}`}>
+                                View Details <ChevronsRight className="ml-2 h-4 w-4" />
+                            </Link>
                         </Button>
                     </CardFooter>
                 </div>
