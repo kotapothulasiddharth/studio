@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -10,27 +10,33 @@ import {
   SheetDescription,
   SheetFooter,
 } from '@/components/ui/sheet';
-import { MessageSquare, Bot, User, Flag, BarChart3, Megaphone, LifeBuoy, FileQuestion, SmilePlus } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { MessageSquare, Bot, User, Flag, BarChart3, Megaphone, LifeBuoy, FileQuestion, SmilePlus, Send, Loader2 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { yuktiAssistant } from '@/ai/flows/yukti-assistant-flow';
 
 type Message = {
+  id: string;
   sender: 'bot' | 'user';
   text: string | React.ReactNode;
+  isTyping?: boolean;
 };
 
 const initialMessages: Message[] = [
   {
+    id: 'init-1',
     sender: 'bot',
-    text: "Hey there! I’m YUKTI — your smart assistant. I can help you report civic issues, check government data, guide you through the app, or take your feedback. What would you like to do today?",
+    text: "Hey there! I’m YUKTI — your smart assistant. I can help you understand case studies, summarize reports, or answer questions about the India Insights platform. How can I help you today?",
   },
   {
+    id: 'init-2',
     sender: 'bot',
     text: (
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline">How do I report an issue?</Button>
+        <Button size="sm" variant="outline">Summarize the latest issues</Button>
         <Button size="sm" variant="outline">Explain 'My League'</Button>
-        <Button size="sm" variant="outline">Give Feedback</Button>
+        <Button size="sm" variant="outline">How do I report an issue?</Button>
       </div>
     ),
   },
@@ -39,65 +45,89 @@ const initialMessages: Message[] = [
 export function YuktiBot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [input, setInput] = useState('');
   const [isClient, setIsClient] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
-  const handleOptionClick = (option: string) => {
-    let botResponse = '';
-    let userMessage = option;
-    let icon = null;
-    
-    switch (option) {
-        case 'How do I report an issue?':
-            botResponse = 'Simple! Just go to the "Report Issue" page from the sidebar. You\'ll be asked for details like the title, a description, category, and location. Adding a photo helps a lot!';
-            icon = <Megaphone className="mr-2 h-4 w-4" />;
-            break;
-        case 'Explain \'My League\'':
-            botResponse = 'The "My League" page is where you can see your rank, points, and any certificates you\'ve earned by reporting issues. It’s a fun way to track your contributions to the community!';
-            icon = <BarChart3 className="mr-2 h-4 w-4" />;
-            break;
-        case 'Give Feedback':
-            botResponse = 'That\'s great! Your feedback is very important for improving INDIA INSIGHTS. What are your thoughts or suggestions?';
-            icon = <SmilePlus className="mr-2 h-4 w-4" />;
-            break;
-        case 'Report an Issue': // Kept for backward compatibility if old buttons are cached
-             userMessage = 'How do I report an issue?';
-            botResponse = 'You can report an issue by navigating to the "Report Issue" page from the sidebar. You\'ll be asked for details like title, description, and location.';
-            icon = <Megaphone className="mr-2 h-4 w-4" />;
-            break;
-        case 'View My League Status': // Kept for backward compatibility
-             userMessage = 'Where can I see my league status?';
-            botResponse = 'Your league status, points, and certificates are available on the "My League" page. Keep reporting to climb the ranks!';
-            icon = <BarChart3 className="mr-2 h-4 w-4" />;
-            break;
-        case 'Browse Issues': // Kept for backward compatibility
-             userMessage = 'How can I see all reported issues?';
-            botResponse = 'Visit the "All Issues" page to see a list of all issues reported by the community. You can filter and sort them as you like.';
-            icon = <Flag className="mr-2 h-4 w-4" />;
-            break;
-        default:
-            botResponse = "I'm sorry, I didn't understand that. Let me find that for you or connect you with support.";
-            icon = <FileQuestion className="mr-2 h-4 w-4" />;
-            break;
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+      scrollAreaRef.current.scrollTo({
+        top: scrollAreaRef.current.scrollHeight,
+        behavior: 'smooth',
+      });
     }
+  }, [messages]);
 
-    setMessages([
-        ...messages,
-        { sender: 'user', text: userMessage },
-        { sender: 'bot', text: <div className="flex items-start">{icon}{botResponse}</div> },
-    ]);
+  const handleSendMessage = async (messageText?: string) => {
+    const query = messageText || input;
+    if (!query.trim()) return;
+
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      sender: 'user',
+      text: query,
+    };
+    
+    setMessages(prev => [...prev, userMessage]);
+    setInput('');
+    setIsSubmitting(true);
+    
+    const typingMessageId = (Date.now() + 1).toString();
+    const typingMessage: Message = {
+      id: typingMessageId,
+      sender: 'bot',
+      text: '...',
+      isTyping: true,
+    };
+    setMessages(prev => [...prev, typingMessage]);
+    
+    try {
+      const result = await yuktiAssistant({ query });
+      const botResponse: Message = {
+        id: (Date.now() + 2).toString(),
+        sender: 'bot',
+        text: result.response,
+      };
+      setMessages(prev => prev.filter(m => m.id !== typingMessageId));
+      setMessages(prev => [...prev, botResponse]);
+    } catch (error) {
+      console.error("YUKTI Assistant Error:", error);
+      const errorResponse: Message = {
+        id: (Date.now() + 2).toString(),
+        sender: 'bot',
+        text: "I'm sorry, something went wrong. Let me find that for you or connect you with support.",
+      };
+       setMessages(prev => prev.filter(m => m.id !== typingMessageId));
+      setMessages(prev => [...prev, errorResponse]);
+    } finally {
+        setIsSubmitting(false);
+    }
+  };
+
+  const handleOptionClick = (option: string) => {
+    handleSendMessage(option);
   }
 
   const renderMessageContent = (msg: Message) => {
+    if (msg.isTyping) {
+        return <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse [animation-delay:-0.3s]"></span>
+            <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse [animation-delay:-0.15s]"></span>
+            <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse"></span>
+        </div>;
+    }
+
     if (typeof msg.text === 'string') {
       return msg.text;
     }
     
     const element = msg.text as React.ReactElement;
-    if (React.isValidElement(element) && element.props && Array.isArray(element.props.children)) {
+    if (React.isValidElement(element) && element.props?.children && Array.isArray(element.props.children)) {
       return React.cloneElement(element, {
         children: element.props.children.map((child: React.ReactElement) => {
           if (React.isValidElement(child) && child.props && typeof child.props.children === 'string') {
@@ -140,10 +170,10 @@ export function YuktiBot() {
               Your guide to INDIA INSIGHTS.
             </SheetDescription>
           </SheetHeader>
-          <ScrollArea className="flex-1 my-4 pr-4">
+          <ScrollArea className="flex-1 my-4 pr-4" ref={scrollAreaRef}>
             <div className="space-y-4">
               {messages.map((msg, index) => (
-                <div key={index} className={`flex items-start gap-3 ${msg.sender === 'user' ? 'justify-end' : ''}`}>
+                <div key={msg.id} className={`flex items-start gap-3 ${msg.sender === 'user' ? 'justify-end' : ''}`}>
                   {msg.sender === 'bot' && (
                     <Avatar className="h-8 w-8 bg-primary text-primary-foreground">
                       <AvatarFallback>
@@ -170,6 +200,21 @@ export function YuktiBot() {
               ))}
             </div>
           </ScrollArea>
+           <form
+            className="flex w-full items-center space-x-2"
+            onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }}
+          >
+            <Input
+              type="text"
+              placeholder="Ask me anything..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              disabled={isSubmitting}
+            />
+            <Button type="submit" size="icon" disabled={isSubmitting}>
+              {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+            </Button>
+          </form>
           <SheetFooter>
             <p className="text-xs text-muted-foreground text-center w-full">YUKTI is an AI assistant. Let's make our communities better, together!</p>
           </SheetFooter>
