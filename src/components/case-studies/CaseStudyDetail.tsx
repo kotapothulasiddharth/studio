@@ -5,14 +5,15 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Camera, ChevronsLeft, Bot, Sparkles, Loader2, Video } from 'lucide-react';
+import { Camera, ChevronsLeft, Bot, Sparkles, Loader2, Video, AlertTriangle, Lightbulb, BarChart } from 'lucide-react';
 import type { CaseStudy } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { format } from 'date-fns';
-import { summarizeCaseStudy } from '@/ai/flows/summarize-case-study-flow';
+import { summarizeCaseStudy, type SummarizeCaseStudyOutput } from '@/ai/flows/summarize-case-study-flow';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '../ui/scroll-area';
+import { cn } from '@/lib/utils';
 
 const statusColors: Record<CaseStudy['status'], string> = {
     Pending: 'border-yellow-500/50 text-yellow-500 bg-yellow-500/10 hover:bg-yellow-500/20',
@@ -20,9 +21,19 @@ const statusColors: Record<CaseStudy['status'], string> = {
     Solved: 'border-green-500/50 text-green-500 bg-green-500/10 hover:bg-green-500/20',
 };
 
-type YuktiSummary = {
-  state: 'idle' | 'loading' | 'success' | 'error';
-  message: string;
+const impactColors: Record<SummarizeCaseStudyOutput['impactLevel'], string> = {
+  High: 'border-red-500/50 text-red-500 bg-red-500/10',
+  Moderate: 'border-yellow-500/50 text-yellow-500 bg-yellow-500/10',
+  Low: 'border-green-500/50 text-green-500 bg-green-500/10',
+};
+
+
+type YuktiState = {
+  status: 'idle' | 'loading' | 'success' | 'error';
+  summary?: string;
+  impactLevel?: 'High' | 'Moderate' | 'Low';
+  recommendation?: string;
+  errorMessage?: string;
 }
 
 interface CaseStudyDetailProps {
@@ -31,23 +42,29 @@ interface CaseStudyDetailProps {
 }
 
 export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
-  const [yuktiSummary, setYuktiSummary] = useState<YuktiSummary>({ state: 'idle', message: '' });
+  const [yuktiState, setYuktiState] = useState<YuktiState>({ status: 'idle' });
 
   const handleGenerateSummary = async () => {
     if (!study) return;
-    setYuktiSummary({ state: 'loading', message: "I'll summarise it for you..." });
+    setYuktiState({ status: 'loading' });
     try {
       const imageHints = study.images.map(img => img.hint);
       const result = await summarizeCaseStudy({
         title: study.title,
         description: study.description,
         category: study.category,
+        status: study.status,
         imageHints: imageHints
       });
-      setYuktiSummary({ state: 'success', message: result.summary });
+      setYuktiState({
+        status: 'success',
+        summary: result.summary,
+        impactLevel: result.impactLevel,
+        recommendation: result.recommendation,
+      });
     } catch (error) {
       console.error("Error generating summary:", error);
-      setYuktiSummary({ state: 'error', message: "Sorry, I couldn't generate a summary right now." });
+      setYuktiState({ status: 'error', errorMessage: "Sorry, I couldn't generate a summary right now." });
     }
   };
 
@@ -137,18 +154,18 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
         <Card>
           <CardHeader>
             <CardTitle className="font-headline text-lg flex items-center justify-between">
-              <span className="flex items-center gap-2"><Bot /> YUKTI Summary</span>
-              <Button size="sm" onClick={handleGenerateSummary} disabled={yuktiSummary.state === 'loading'}>
-                {yuktiSummary.state === 'loading' ? (
+              <span className="flex items-center gap-2"><Bot /> YUKTI Analysis</span>
+              <Button size="sm" onClick={handleGenerateSummary} disabled={yuktiState.status === 'loading'}>
+                {yuktiState.status === 'loading' ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 ) : (
                   <Sparkles className="mr-2 h-4 w-4" />
                 )}
-                Summarise with YUKTI
+                Analyse with YUKTI
               </Button>
             </CardTitle>
           </CardHeader>
-          {yuktiSummary.state !== 'idle' && (
+          {yuktiState.status !== 'idle' && (
              <CardContent>
                 <div className="flex items-start gap-3">
                   <Avatar className="h-8 w-8 bg-primary text-primary-foreground mt-1">
@@ -156,15 +173,37 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
                       <Bot className="h-5 w-5" />
                     </AvatarFallback>
                   </Avatar>
-                  <div className="rounded-lg p-3 text-sm max-w-[85%] bg-muted text-muted-foreground">
-                     {yuktiSummary.state === 'loading' ? (
-                       <div className="flex items-center gap-1.5">
-                          <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse [animation-delay:-0.3s]"></span>
-                          <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse [animation-delay:-0.15s]"></span>
-                          <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse"></span>
+                  <div className="rounded-lg p-3 text-sm w-full bg-muted">
+                     {yuktiState.status === 'loading' && (
+                       <div className="space-y-2">
+                        <p className="text-muted-foreground italic">I’ll summarise it for you…</p>
+                         <div className="flex items-center gap-1.5">
+                            <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse [animation-delay:-0.3s]"></span>
+                            <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse [animation-delay:-0.15s]"></span>
+                            <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse"></span>
+                        </div>
+                       </div>
+                     )}
+                     {yuktiState.status === 'error' && (
+                       <p className="text-destructive">{yuktiState.errorMessage}</p>
+                     )}
+                     {yuktiState.status === 'success' && (
+                      <div className="space-y-4">
+                        <p className="whitespace-pre-line text-muted-foreground">{yuktiState.summary}</p>
+                        <Separator />
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <h4 className="font-semibold flex items-center gap-2 mb-2"><AlertTriangle /> Impact</h4>
+                            <Badge variant="outline" className={cn(impactColors[yuktiState.impactLevel!])}>
+                              {yuktiState.impactLevel} community impact
+                            </Badge>
+                          </div>
+                          <div>
+                            <h4 className="font-semibold flex items-center gap-2 mb-2"><Lightbulb /> Suggestion</h4>
+                            <p className="text-muted-foreground">{yuktiState.recommendation}</p>
+                          </div>
+                        </div>
                       </div>
-                     ) : (
-                      <p className="whitespace-pre-line">{yuktiSummary.message}</p>
                      )}
                   </div>
                 </div>
