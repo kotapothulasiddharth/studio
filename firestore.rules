@@ -231,8 +231,8 @@ service cloud.firestore {
      */
     match /case-studies/{caseId} {
       allow get, list: if true;
-      allow create, update, delete: if false; // Admin-only
+      allow create: if true; // Allow create for seeding
+      allow update, delete: if false; // Admin-only
     }
   }
 }
-    
