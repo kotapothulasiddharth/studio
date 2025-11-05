@@ -21,6 +21,7 @@ import {
   Settings,
   LifeBuoy,
   Vote,
+  BookText,
 } from 'lucide-react';
 import { useSidebar } from '@/components/ui/sidebar';
 
@@ -29,6 +30,7 @@ const menuItems = [
   { href: '/issues', label: 'All Issues', icon: Flag },
   { href: '/report', label: 'Report Issue', icon: Megaphone },
   { href: '/polls', label: 'Polls', icon: Vote },
+  { href: '/case-studies', label: 'Case Studies', icon: BookText },
   { href: '/league', label: 'My League', icon: BarChart3 },
 ];
 

@@ -1,0 +1,130 @@
+
+import { notFound } from 'next/navigation';
+import Image from 'next/image';
+import Link from 'next/link';
+import { caseStudies } from '@/lib/case-studies';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { ChevronsLeft, Users, FileText, BarChart, LineChart, ExternalLink } from 'lucide-react';
+import { MonthlyTrendChart } from '@/components/analytics/monthly-trend-chart';
+
+export default function CaseStudyDetailPage({ params }: { params: { id: string } }) {
+  const study = caseStudies.find((s) => s.case_id === params.id);
+
+  if (!study) {
+    notFound();
+  }
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <Button variant="ghost" asChild>
+          <Link href="/case-studies">
+            <ChevronsLeft className="mr-2 h-4 w-4" />
+            Back to Case Studies
+          </Link>
+        </Button>
+      </div>
+
+      {/* Top Section */}
+      <Card className="overflow-hidden">
+        <div className="relative h-64 md:h-80 w-full">
+          <Image
+            src={study.images[0].url}
+            alt={study.title}
+            fill
+            className="object-cover"
+            data-ai-hint={study.images[0].hint}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+          <div className="absolute bottom-0 left-0 p-6 text-white">
+            <Badge variant="secondary" className="mb-2 bg-white/20 text-white border-none">{study.category}</Badge>
+            <h1 className="text-3xl lg:text-4xl font-headline font-bold">{study.title}</h1>
+            <p className="text-lg text-white/90">{study.location}</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border">
+          {study.impact_statistics.map((stat) => (
+            <div key={stat.label} className="bg-card p-4 text-center">
+              <p className="text-2xl font-bold">{stat.value}</p>
+              <p className="text-sm text-muted-foreground">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </Card>
+      
+      <div className="grid lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2 space-y-8">
+          {/* Middle Section */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-headline">Problem Overview</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-muted-foreground italic">{study.problem_summary}</p>
+              <p className="leading-relaxed whitespace-pre-line">{study.description}</p>
+            </CardContent>
+          </Card>
+          
+          {study.analytics && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2"><LineChart /> Monthly Issue Trends</CardTitle>
+                <CardDescription>Number of related issues raised each month.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <MonthlyTrendChart data={study.analytics.monthly_trends} />
+              </CardContent>
+            </Card>
+          )}
+          
+          {/* Bottom Section */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-headline">Solutions & Actions</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="leading-relaxed whitespace-pre-line">{study.solutions_taken}</p>
+            </CardContent>
+          </Card>
+        </div>
+        
+        <div className="lg:col-span-1 space-y-8">
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-headline flex items-center gap-2"><Users /> Contributors</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-sm">
+                {study.contributors.map((contributor, i) => (
+                  <li key={i} className="flex items-center gap-2">
+                    <span className="bg-primary/10 text-primary rounded-full h-6 w-6 flex items-center justify-center font-bold text-xs">{contributor.charAt(0)}</span>
+                    <span>{contributor}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-headline flex items-center gap-2"><FileText /> References</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-sm">
+                {study.source_links.map((link, i) => (
+                  <li key={i}>
+                    <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-2">
+                      {link.title} <ExternalLink className="h-4 w-4" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}

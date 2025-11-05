@@ -19,6 +19,12 @@
       "imageHint": "person portrait"
     },
     {
+      "id": "case-study-1",
+      "description": "Plastic waste in a slum",
+      "imageUrl": "https://images.unsplash.com/photo-1628217596025-a13a79d32b8e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwbGFzdGljJTIwd2FzdGUlMjBzbHVtfGVufDB8fHx8MTc2MjA4NTkzNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "plastic waste"
+    },
+    {
       "id": "issue1",
       "description": "Pothole in road",
       "imageUrl": "https://images.unsplash.com/photo-1542291771-64f962701184?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cG90aG9sZSUyMHJvYWR8ZW58MHx8fHwxNzYxODE2Mjc5fDA&ixlib=rb-4.1.0&q=80&w=1080",

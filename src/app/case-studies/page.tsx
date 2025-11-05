@@ -1,0 +1,64 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import { caseStudies } from '@/lib/case-studies';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { ArrowRight, BarChart, Users } from 'lucide-react';
+
+export default function CaseStudiesPage() {
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight font-headline">Case Studies</h1>
+        <p className="text-muted-foreground">In-depth analysis of key civic issues and their impact.</p>
+      </div>
+
+      <div className="grid gap-6">
+        {caseStudies.map((study) => (
+          <Link href={`/case-studies/${study.case_id}`} key={study.case_id} className="block group">
+            <Card className="overflow-hidden transition-all duration-300 group-hover:shadow-xl group-hover:border-primary/50">
+              <div className="grid md:grid-cols-12">
+                <div className="md:col-span-4">
+                  <div className="relative h-48 md:h-full w-full">
+                    <Image
+                      src={study.images[0].url}
+                      alt={study.title}
+                      fill
+                      className="object-cover"
+                      data-ai-hint={study.images[0].hint}
+                    />
+                  </div>
+                </div>
+                <div className="md:col-span-8 flex flex-col">
+                  <CardHeader>
+                    <div className="flex justify-between items-start">
+                        <div>
+                            <Badge variant="secondary" className="mb-2">{study.category}</Badge>
+                            <CardTitle className="font-headline text-xl mb-1">{study.title}</CardTitle>
+                            <CardDescription>{study.location}</CardDescription>
+                        </div>
+                        <ArrowRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground line-clamp-3">{study.problem_summary}</p>
+                    <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+                        <div className="flex items-center gap-2">
+                            <BarChart className="h-4 w-4 text-primary" />
+                            <span>{study.issues_raised_total.toLocaleString()} issues raised</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Users className="h-4 w-4 text-primary" />
+                            <span>{study.contributors.length} contributors</span>
+                        </div>
+                    </div>
+                  </CardContent>
+                </div>
+              </div>
+            </Card>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
