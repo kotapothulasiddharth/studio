@@ -16,11 +16,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function CaseStudyDetailPage({ params }: { params: { id: string } }) {
   const firestore = useFirestore();
+  const { id } = params;
 
   const caseStudyRef = useMemoFirebase(() => {
-    if (!firestore || !params.id) return null;
-    return doc(firestore, 'case-studies', params.id);
-  }, [firestore, params.id]);
+    if (!firestore || !id) return null;
+    return doc(firestore, 'case-studies', id);
+  }, [firestore, id]);
 
   const { data: study, isLoading } = useDoc<CaseStudy>(caseStudyRef);
 
@@ -123,22 +124,24 @@ export default function CaseStudyDetailPage({ params }: { params: { id: string }
             </CardContent>
           </Card>
           
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline flex items-center gap-2"><FileText /> References</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2 text-sm">
-                {study.source_links.map((link, i) => (
-                  <li key={i}>
-                    <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-2">
-                      {link.title} <ExternalLink className="h-4 w-4" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
+          {study.source_links && study.source_links.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2"><FileText /> References</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm">
+                  {study.source_links.map((link, i) => (
+                    <li key={i}>
+                      <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-2">
+                        {link.title} <ExternalLink className="h-4 w-4" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
     </div>
@@ -195,4 +198,3 @@ function CaseStudyDetailSkeleton() {
     </div>
   );
 }
-    
