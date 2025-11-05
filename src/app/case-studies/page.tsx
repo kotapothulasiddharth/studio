@@ -78,7 +78,7 @@ export default function CaseStudiesPage() {
       <div className="grid grid-cols-1 gap-8">
         {isLoading && [...Array(3)].map((_, i) => <CaseStudyCardSkeleton key={i} />)}
         {caseStudies?.map((study) => (
-          <Link href={`/case-studies/${study.id}`} key={study.id} className="block group">
+          <Link href={`/case-studies/${study.case_id}`} key={study.case_id} className="block group">
             <Card className="overflow-hidden transition-all duration-300 group-hover:shadow-xl group-hover:border-primary/50">
               <div className="grid md:grid-cols-12">
                 <div className="md:col-span-4 lg:col-span-3">
