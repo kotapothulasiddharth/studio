@@ -1,3 +1,5 @@
+'use client';
+
 import { IssueList } from '@/components/issues/issue-list';
 import { issues } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
