@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { caseStudies } from '@/lib/case-studies';
@@ -13,12 +14,12 @@ export default function CaseStudiesPage() {
         <p className="text-muted-foreground">In-depth analysis of key civic issues and their impact.</p>
       </div>
 
-      <div className="grid gap-6">
+      <div className="grid grid-cols-1 gap-8">
         {caseStudies.map((study) => (
           <Link href={`/case-studies/${study.case_id}`} key={study.case_id} className="block group">
             <Card className="overflow-hidden transition-all duration-300 group-hover:shadow-xl group-hover:border-primary/50">
               <div className="grid md:grid-cols-12">
-                <div className="md:col-span-4">
+                <div className="md:col-span-4 lg:col-span-3">
                   <div className="relative h-48 md:h-full w-full">
                     <Image
                       src={study.images[0].url}
@@ -29,7 +30,7 @@ export default function CaseStudiesPage() {
                     />
                   </div>
                 </div>
-                <div className="md:col-span-8 flex flex-col">
+                <div className="md:col-span-8 lg:col-span-9 flex flex-col">
                   <CardHeader>
                     <div className="flex justify-between items-start">
                         <div>
