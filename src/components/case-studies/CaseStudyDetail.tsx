@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Camera, ChevronsLeft, Bot, Sparkles, Loader2, Video, BarChart, Users, FileText, Link as LinkIcon, MessageCircle } from 'lucide-react';
+import { Camera, ChevronsLeft, Bot, Sparkles, Loader2, Video } from 'lucide-react';
 import type { CaseStudy } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { format } from 'date-fns';
@@ -21,7 +21,7 @@ const statusColors: Record<CaseStudy['status'], string> = {
 };
 
 type YuktiSummary = {
-  state: 'idle' | 'loading' | 'streaming' | 'success' | 'error';
+  state: 'idle' | 'loading' | 'success' | 'error';
   message: string;
 }
 
@@ -37,9 +37,12 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
     if (!study) return;
     setYuktiSummary({ state: 'loading', message: "I'll summarise it for you..." });
     try {
+      const imageHints = study.images.map(img => img.hint);
       const result = await summarizeCaseStudy({
         title: study.title,
         description: study.description,
+        category: study.category,
+        imageHints: imageHints
       });
       setYuktiSummary({ state: 'success', message: result.summary });
     } catch (error) {

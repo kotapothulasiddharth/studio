@@ -14,8 +14,10 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const SummarizeCaseStudyInputSchema = z.object({
-  title: z.string().describe('The title of the case study.'),
-  description: z.string().describe('The full description of the case study.'),
+  title: z.string().describe("The title of the case study."),
+  description: z.string().describe("The full description of the case study."),
+  category: z.string().describe("The category of the issue."),
+  imageHints: z.array(z.string()).describe("A list of short descriptions for the images associated with the case study.")
 });
 export type SummarizeCaseStudyInput = z.infer<typeof SummarizeCaseStudyInputSchema>;
 
@@ -35,13 +37,22 @@ const summarizeCaseStudyPrompt = ai.definePrompt({
   input: {schema: SummarizeCaseStudyInputSchema},
   output: {schema: SummarizeCaseStudyOutputSchema},
   prompt: `You are YUKTI, an AI assistant for the India Insights platform.
-Your task is to summarize a case study in 3-4 lines using simple language so any citizen can understand it.
-Focus on the main issue, its cause, and its impact.
+Your task is to summarize a case study in 3-4 lines using simple, easy-to-understand language so any citizen can understand it.
+Focus on the main issue, its cause, and its impact. Keep the tone factual, neutral, and civic-oriented. Do not use technical words.
 
 Case Study Title: {{{title}}}
-Case Study Description: {{{description}}}
+Category: {{{category}}}
+Description: {{{description}}}
 
-Generate the summary.`,
+{{#if imageHints}}
+The case study includes images showing:
+{{#each imageHints}}
+- {{{this}}}
+{{/each}}
+{{/if}}
+
+Generate the summary. Start with "📝 Summary:" and then provide your summary.
+`,
 });
 
 const summarizeCaseStudyFlow = ai.defineFlow(
