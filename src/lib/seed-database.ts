@@ -1,20 +1,18 @@
 
 import { Firestore, collection, writeBatch, doc } from 'firebase/firestore';
 import { CASE_STUDIES } from './case-studies-data';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 export async function seedCaseStudies(db: Firestore) {
   const caseStudiesCollection = collection(db, 'case-studies');
   const batch = writeBatch(db);
 
   CASE_STUDIES.forEach(study => {
-    // In Firestore, you often use the document's own ID mechanism,
-    // so we can omit `case_id` from the data we're setting unless you
-    // want to enforce your own `case_id`. Here we use `case_id` as the doc ID.
     const docRef = doc(caseStudiesCollection, study.case_id);
 
     const dataToSet = {
       ...study,
-      // Convert date strings to Firestore Timestamps for proper querying
       created_at: new Date(study.created_at),
       updated_at: new Date(study.updated_at),
     };
@@ -22,6 +20,18 @@ export async function seedCaseStudies(db: Firestore) {
     batch.set(docRef, dataToSet);
   });
 
-  await batch.commit();
-  console.log('Case studies have been seeded to Firestore.');
+  // Use a .catch block to handle permission errors specifically
+  batch.commit().catch(error => {
+    // We can't know which specific doc in the batch failed,
+    // so we'll report the error on the collection path.
+    const contextualError = new FirestorePermissionError({
+      operation: 'create', // Batch writes are 'create' or 'update' operations
+      path: caseStudiesCollection.path,
+      requestResourceData: { note: 'Batch write to multiple documents' },
+    });
+
+    errorEmitter.emit('permission-error', contextualError);
+    // Also re-throw the original error to be caught by the component's try/catch
+    throw error;
+  });
 }
