@@ -134,9 +134,17 @@ export default function CaseStudiesPage() {
       </div>
 
        <Sheet open={!!selectedStudy} onOpenChange={(open) => !open && handleCloseDetails()}>
-        <SheetContent className="w-full sm:max-w-3xl overflow-y-auto">
+        <SheetContent className="w-full sm:max-w-3xl overflow-y-auto p-0">
           {selectedStudy && (
-            <CaseStudyDetail study={selectedStudy} onClose={handleCloseDetails} />
+            <>
+              <SheetHeader className="sr-only">
+                <SheetTitle>{selectedStudy.title}</SheetTitle>
+                <SheetDescription>
+                  Detailed view of the case study: {selectedStudy.title}.
+                </SheetDescription>
+              </SheetHeader>
+              <CaseStudyDetail study={selectedStudy} onClose={handleCloseDetails} />
+            </>
           )}
         </SheetContent>
       </Sheet>

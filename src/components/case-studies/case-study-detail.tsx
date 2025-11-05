@@ -54,9 +54,9 @@ export function CaseStudyDetail({ study, onClose }: CaseStudyDetailProps) {
   
   return (
     <ScrollArea className="h-screen pb-16">
-        <div className="p-1 sm:p-4 space-y-6">
+        <div className="p-6 space-y-6">
             {/* Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-sm -mx-6 -mt-6 px-6 py-4 border-b z-10">
                 <Button variant="ghost" onClick={onClose}>
                     <ChevronsLeft className="mr-2 h-4 w-4" />
                     Back to Case Studies
