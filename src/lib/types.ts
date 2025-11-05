@@ -47,7 +47,7 @@ export interface CaseStudy {
   issues_raised_this_year: number;
   impact_statistics: { label: string; value: string }[];
   images: { url: string; hint: string }[];
-  videos: string[];
+  videos?: string[];
   solutions_taken: string;
   contributors: string[];
   source_links: { title: string; url: string }[];

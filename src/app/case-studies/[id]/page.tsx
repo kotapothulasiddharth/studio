@@ -6,13 +6,14 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ChevronsLeft, Users, FileText, BarChart, LineChart, ExternalLink, Loader2 } from 'lucide-react';
+import { ChevronsLeft, Users, FileText, LineChart, ExternalLink, MessageCircle, ThumbsUp, Film, Camera } from 'lucide-react';
 import { MonthlyTrendChart } from '@/components/analytics/monthly-trend-chart';
 import { useDoc } from '@/firebase';
 import { useFirestore, useMemoFirebase } from '@/firebase/provider';
 import { doc } from 'firebase/firestore';
 import type { CaseStudy } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 export default function CaseStudyDetailPage() {
   const firestore = useFirestore();
@@ -33,6 +34,8 @@ export default function CaseStudyDetailPage() {
   if (!study) {
     notFound();
   }
+
+  const hasMultipleImages = study.images.length > 1;
 
   return (
     <div className="space-y-8">
@@ -84,7 +87,52 @@ export default function CaseStudyDetailPage() {
               <p className="leading-relaxed whitespace-pre-line">{study.description}</p>
             </CardContent>
           </Card>
-          
+
+          {hasMultipleImages && (
+            <Card>
+              <CardHeader>
+                  <CardTitle className="font-headline flex items-center gap-2"><Camera /> Image Gallery</CardTitle>
+              </CardHeader>
+              <CardContent>
+                  <Carousel className="w-full max-w-full">
+                      <CarouselContent>
+                          {study.images.map((image, index) => (
+                              <CarouselItem key={index}>
+                                  <div className="relative aspect-video w-full rounded-lg overflow-hidden">
+                                      <Image src={image.url} alt={`${study.title} - Image ${index + 1}`} fill className="object-cover" data-ai-hint={image.hint} />
+                                  </div>
+                              </CarouselItem>
+                          ))}
+                      </CarouselContent>
+                      <CarouselPrevious className="left-2" />
+                      <CarouselNext className="right-2" />
+                  </Carousel>
+              </CardContent>
+            </Card>
+          )}
+
+          {study.videos && study.videos.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2"><Film /> Videos</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {study.videos.map((videoUrl, index) => (
+                  <div key={index} className="aspect-video">
+                    <iframe
+                      className="w-full h-full rounded-lg"
+                      src={videoUrl.replace("watch?v=", "embed/")}
+                      title={`YouTube video player for ${study.title}`}
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    ></iframe>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
+
           {study.analytics && (
             <Card>
               <CardHeader>
@@ -109,6 +157,26 @@ export default function CaseStudyDetailPage() {
         </div>
         
         <div className="lg:col-span-1 space-y-8">
+          {study.analytics && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-headline">Engagement</CardTitle>
+              </CardHeader>
+              <CardContent className="flex justify-around text-center">
+                  <div className="space-y-1">
+                      <ThumbsUp className="h-6 w-6 text-primary mx-auto" />
+                      <p className="text-2xl font-bold">{study.analytics.likes.toLocaleString()}</p>
+                      <p className="text-sm text-muted-foreground">Likes</p>
+                  </div>
+                   <div className="space-y-1">
+                      <MessageCircle className="h-6 w-6 text-primary mx-auto" />
+                      <p className="text-2xl font-bold">{study.analytics.comments_count.toLocaleString()}</p>
+                      <p className="text-sm text-muted-foreground">Comments</p>
+                  </div>
+              </CardContent>
+            </Card>
+          )}
+
           <Card>
             <CardHeader>
               <CardTitle className="font-headline flex items-center gap-2"><Users /> Contributors</CardTitle>
@@ -175,10 +243,21 @@ function CaseStudyDetailSkeleton() {
           </Card>
           <Card>
             <CardHeader><Skeleton className="h-8 w-1/2" /></CardHeader>
+            <CardContent><Skeleton className="h-48 w-full" /></CardContent>
+          </Card>
+          <Card>
+            <CardHeader><Skeleton className="h-8 w-1/2" /></CardHeader>
             <CardContent><Skeleton className="h-24 w-full" /></CardContent>
           </Card>
         </div>
         <div className="lg:col-span-1 space-y-8">
+           <Card>
+            <CardHeader><Skeleton className="h-8 w-3/4" /></CardHeader>
+            <CardContent className="flex justify-around">
+               <div className="space-y-2 items-center flex flex-col"><Skeleton className="h-7 w-7 rounded-full" /><Skeleton className="h-6 w-12" /><Skeleton className="h-4 w-16" /></div>
+               <div className="space-y-2 items-center flex flex-col"><Skeleton className="h-7 w-7 rounded-full" /><Skeleton className="h-6 w-12" /><Skeleton className="h-4 w-16" /></div>
+            </CardContent>
+          </Card>
           <Card>
             <CardHeader><Skeleton className="h-8 w-3/4" /></CardHeader>
             <CardContent className="space-y-2">
@@ -199,5 +278,3 @@ function CaseStudyDetailSkeleton() {
     </div>
   );
 }
-
-    
