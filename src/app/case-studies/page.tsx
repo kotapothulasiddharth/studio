@@ -63,20 +63,16 @@ export default function CaseStudiesPage() {
       </div>
 
       {caseStudies && caseStudies.length === 0 && !isLoading && (
-         <Card className="text-center">
-          <CardHeader>
-            <CardTitle>No Case Studies Found</CardTitle>
-            <CardDescription>
+         <div className="flex flex-col items-center justify-center rounded-lg border border-dashed shadow-sm py-12 text-center">
+            <h3 className="text-2xl font-bold tracking-tight">No Case Studies Found</h3>
+            <p className="text-sm text-muted-foreground mt-2 mb-4">
               Your database is currently empty. Click the button below to populate it with sample case studies.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+            </p>
             <Button onClick={handleSeed} disabled={isSeeding}>
               <UploadCloud className="mr-2 h-4 w-4" />
               {isSeeding ? 'Seeding...' : 'Seed Case Studies'}
             </Button>
-          </CardContent>
-        </Card>
+        </div>
       )}
 
       <div className="grid grid-cols-1 gap-8">
