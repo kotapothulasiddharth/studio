@@ -1,6 +1,6 @@
 'use client';
 
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -14,14 +14,15 @@ import { doc } from 'firebase/firestore';
 import type { CaseStudy } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 
-export default function CaseStudyDetailPage({ params }: { params: { id: string } }) {
+export default function CaseStudyDetailPage() {
   const firestore = useFirestore();
+  const params = useParams();
+  const id = params.id as string;
 
   const caseStudyRef = useMemoFirebase(() => {
-    const id = params?.id;
     if (!firestore || !id) return null;
     return doc(firestore, 'case-studies', id);
-  }, [firestore, params]);
+  }, [firestore, id]);
 
   const { data: study, isLoading } = useDoc<CaseStudy>(caseStudyRef);
 
@@ -198,3 +199,5 @@ function CaseStudyDetailSkeleton() {
     </div>
   );
 }
+
+    
