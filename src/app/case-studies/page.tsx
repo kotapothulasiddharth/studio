@@ -92,28 +92,26 @@ export default function CaseStudiesPage() {
                     />
                   </div>
                 </div>
-                <div className="md:col-span-8 lg:col-span-9 flex flex-col">
+                <div className="md:col-span-8 lg:col-span-9 flex flex-col justify-between">
                   <CardHeader>
-                    <div className="flex justify-between items-start">
-                        <div>
-                            <Badge variant="secondary" className="mb-2">{study.category}</Badge>
-                            <CardTitle className="font-headline text-xl mb-1">{study.title}</CardTitle>
-                            <CardDescription>{study.location}</CardDescription>
-                        </div>
-                        <ArrowRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1" />
-                    </div>
+                      <Badge variant="secondary" className="mb-2 w-fit">{study.category}</Badge>
+                      <CardTitle className="font-headline text-xl mb-1">{study.title}</CardTitle>
+                      <CardDescription>{study.location}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-muted-foreground line-clamp-3">{study.problem_summary}</p>
-                    <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-2">
-                            <BarChart className="h-4 w-4 text-primary" />
-                            <span>{study.issues_raised_total.toLocaleString()} issues raised</span>
+                    <p className="text-sm text-muted-foreground line-clamp-2">{study.problem_summary}</p>
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm text-muted-foreground">
+                        <div className="flex items-center gap-4">
+                            <div className="flex items-center gap-2">
+                                <BarChart className="h-4 w-4 text-primary" />
+                                <span>{study.issues_raised_total.toLocaleString()} issues raised</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <Users className="h-4 w-4 text-primary" />
+                                <span>{study.contributors.length} contributors</span>
+                            </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                            <Users className="h-4 w-4 text-primary" />
-                            <span>{study.contributors.length} contributors</span>
-                        </div>
+                        <ArrowRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1" />
                     </div>
                   </CardContent>
                 </div>
