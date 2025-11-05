@@ -41,6 +41,7 @@ export interface CaseStudy {
   title: string;
   location: string;
   category: string;
+  status: 'Under Review' | 'Solved' | 'Pending';
   description: string;
   problem_summary: string;
   issues_raised_total: number;
@@ -58,4 +59,16 @@ export interface CaseStudy {
     comments_count: number;
     likes: number;
   };
+}
+
+export interface CaseStudyComment {
+  id: string;
+  caseStudyId: string;
+  user: {
+    name: string;
+    avatarUrl: string;
+    avatarHint: string;
+  };
+  date: Date;
+  text: string;
 }

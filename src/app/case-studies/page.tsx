@@ -15,6 +15,7 @@ import { seedCaseStudies } from '@/lib/seed-database';
 import { useToast } from '@/hooks/use-toast';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { CaseStudyDetail } from '@/components/case-studies/case-study-detail';
+import Link from 'next/link';
 
 export default function CaseStudiesPage() {
   const firestore = useFirestore();
@@ -133,19 +134,9 @@ export default function CaseStudiesPage() {
       </div>
 
        <Sheet open={!!selectedStudy} onOpenChange={(open) => !open && handleCloseDetails()}>
-        <SheetContent className="w-full sm:max-w-2xl overflow-y-auto">
+        <SheetContent className="w-full sm:max-w-3xl overflow-y-auto">
           {selectedStudy && (
-            <>
-              <SheetHeader>
-                <SheetTitle className="font-headline text-2xl">{selectedStudy.title}</SheetTitle>
-                <SheetDescription>
-                  <span className="flex items-center gap-2">
-                    {selectedStudy.location} - <Badge variant="outline">{selectedStudy.category}</Badge>
-                  </span>
-                </SheetDescription>
-              </SheetHeader>
-              <CaseStudyDetail study={selectedStudy} />
-            </>
+            <CaseStudyDetail study={selectedStudy} onClose={handleCloseDetails} />
           )}
         </SheetContent>
       </Sheet>
