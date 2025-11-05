@@ -1,0 +1,174 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Camera, ChevronsLeft, Bot, Sparkles, Loader2, Video, BarChart, Users, FileText, Link as LinkIcon, MessageCircle } from 'lucide-react';
+import type { CaseStudy } from '@/lib/types';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { format } from 'date-fns';
+import { summarizeCaseStudy } from '@/ai/flows/summarize-case-study-flow';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Separator } from '@/components/ui/separator';
+import { ScrollArea } from '../ui/scroll-area';
+
+const statusColors: Record<CaseStudy['status'], string> = {
+    Pending: 'border-yellow-500/50 text-yellow-500 bg-yellow-500/10 hover:bg-yellow-500/20',
+    'Under Review': 'border-blue-500/50 text-blue-500 bg-blue-500/10 hover:bg-blue-500/20',
+    Solved: 'border-green-500/50 text-green-500 bg-green-500/10 hover:bg-green-500/20',
+};
+
+type YuktiSummary = {
+  state: 'idle' | 'loading' | 'streaming' | 'success' | 'error';
+  message: string;
+}
+
+interface CaseStudyDetailProps {
+  study: CaseStudy;
+  onBack: () => void;
+}
+
+export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
+  const [yuktiSummary, setYuktiSummary] = useState<YuktiSummary>({ state: 'idle', message: '' });
+
+  const handleGenerateSummary = async () => {
+    if (!study) return;
+    setYuktiSummary({ state: 'loading', message: "I'll summarise it for you..." });
+    try {
+      const result = await summarizeCaseStudy({
+        title: study.title,
+        description: study.description,
+      });
+      setYuktiSummary({ state: 'success', message: result.summary });
+    } catch (error) {
+      console.error("Error generating summary:", error);
+      setYuktiSummary({ state: 'error', message: "Sorry, I couldn't generate a summary right now." });
+    }
+  };
+
+  return (
+    <ScrollArea className="h-screen">
+      <div className="p-6 space-y-6">
+        {/* Header */}
+        <div>
+          <Button variant="ghost" onClick={onBack}>
+              <ChevronsLeft className="mr-2 h-4 w-4" />
+              Back to Case Studies
+          </Button>
+        </div>
+
+        <header className="space-y-2">
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-mono text-muted-foreground">Case ID: {study.case_id}</p>
+            <Badge variant="outline" className={statusColors[study.status]}>{study.status}</Badge>
+          </div>
+          <h1 className="text-3xl font-headline font-bold">{study.title}</h1>
+          <p className="text-muted-foreground">
+            Reported by: {study.contributors.slice(0,2).join(', ')} | Date: {format(new Date(study.created_at), 'dd MMM, yyyy')}
+          </p>
+        </header>
+        <Separator />
+
+        {/* Description Section */}
+        <Card>
+          <CardHeader>
+              <CardTitle className="font-headline text-xl">Problem Details</CardTitle>
+          </CardHeader>
+          <CardContent>
+              <p className="leading-relaxed whitespace-pre-line">{study.description}</p>
+              <div className="mt-4">
+                <Badge variant="secondary">{study.category}</Badge>
+              </div>
+          </CardContent>
+        </Card>
+        
+         {/* Media: Image Carousel */}
+        {study.images && study.images.length > 0 && (
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline flex items-center gap-2 text-lg"><Camera /> Image Gallery</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <Carousel className="w-full max-w-full">
+                        <CarouselContent>
+                            {study.images.map((image, index) => (
+                                <CarouselItem key={index}>
+                                    <div className="relative aspect-video w-full rounded-lg overflow-hidden border">
+                                        <Image src={image.url} alt={`${study.title} - Image ${index + 1}`} fill className="object-cover" data-ai-hint={image.hint} />
+                                    </div>
+                                </CarouselItem>
+                            ))}
+                        </CarouselContent>
+                        <CarouselPrevious className="translate-x-1/2 sm:translate-x-0" />
+                        <CarouselNext className="-translate-x-1/2 sm:translate-x-0" />
+                    </Carousel>
+                </CardContent>
+            </Card>
+        )}
+
+        {/* Media: Videos */}
+        {study.videos && study.videos.length > 0 && (
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline flex items-center gap-2 text-lg"><Video /> Videos</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    {study.videos.map((videoUrl, index) => (
+                        <div key={index} className="aspect-video w-full">
+                            <iframe 
+                                src={videoUrl} 
+                                title={`Case Study Video ${index + 1}`}
+                                className="w-full h-full rounded-lg border"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowFullScreen>
+                            </iframe>
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
+        )}
+
+        {/* AI Summary Section */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="font-headline text-lg flex items-center justify-between">
+              <span className="flex items-center gap-2"><Bot /> YUKTI Summary</span>
+              <Button size="sm" onClick={handleGenerateSummary} disabled={yuktiSummary.state === 'loading'}>
+                {yuktiSummary.state === 'loading' ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : (
+                  <Sparkles className="mr-2 h-4 w-4" />
+                )}
+                Summarise with YUKTI
+              </Button>
+            </CardTitle>
+          </CardHeader>
+          {yuktiSummary.state !== 'idle' && (
+             <CardContent>
+                <div className="flex items-start gap-3">
+                  <Avatar className="h-8 w-8 bg-primary text-primary-foreground mt-1">
+                    <AvatarFallback>
+                      <Bot className="h-5 w-5" />
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="rounded-lg p-3 text-sm max-w-[85%] bg-muted text-muted-foreground">
+                     {yuktiSummary.state === 'loading' ? (
+                       <div className="flex items-center gap-1.5">
+                          <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse [animation-delay:-0.3s]"></span>
+                          <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse [animation-delay:-0.15s]"></span>
+                          <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse"></span>
+                      </div>
+                     ) : (
+                      <p className="whitespace-pre-line">{yuktiSummary.message}</p>
+                     )}
+                  </div>
+                </div>
+             </CardContent>
+          )}
+        </Card>
+      </div>
+    </ScrollArea>
+  );
+}
