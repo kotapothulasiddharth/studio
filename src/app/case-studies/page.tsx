@@ -1,11 +1,11 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, BarChart, Users, UploadCloud, ChevronsRight } from 'lucide-react';
+import { BarChart, Users, UploadCloud, ChevronsRight } from 'lucide-react';
 import type { CaseStudy } from '@/lib/types';
 import { useCollection } from '@/firebase';
 import { useFirestore, useMemoFirebase } from '@/firebase/provider';
@@ -138,7 +138,11 @@ export default function CaseStudiesPage() {
             <>
               <SheetHeader>
                 <SheetTitle className="font-headline text-2xl">{selectedStudy.title}</SheetTitle>
-                <SheetDescription>{selectedStudy.location} - <Badge variant="outline">{selectedStudy.category}</Badge></SheetDescription>
+                <SheetDescription>
+                  <div className="flex items-center gap-2">
+                    {selectedStudy.location} - <Badge variant="outline">{selectedStudy.category}</Badge>
+                  </div>
+                </SheetDescription>
               </SheetHeader>
               <CaseStudyDetail study={selectedStudy} />
             </>
