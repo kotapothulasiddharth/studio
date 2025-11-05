@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { AppShell } from '@/components/layout/app-shell';
-import { FirebaseClientProvider } from '@/firebase';
+import { Providers } from '@/components/providers';
 
 export const metadata: Metadata = {
   title: 'INDIA INSIGHTS',
@@ -22,11 +22,11 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <FirebaseClientProvider>
+        <Providers>
           <AppShell>
               {children}
           </AppShell>
-        </FirebaseClientProvider>
+        </Providers>
         <Toaster />
       </body>
     </html>
