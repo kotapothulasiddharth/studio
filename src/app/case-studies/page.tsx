@@ -139,9 +139,9 @@ export default function CaseStudiesPage() {
               <SheetHeader>
                 <SheetTitle className="font-headline text-2xl">{selectedStudy.title}</SheetTitle>
                 <SheetDescription>
-                  <div className="flex items-center gap-2">
+                  <span className="flex items-center gap-2">
                     {selectedStudy.location} - <Badge variant="outline">{selectedStudy.category}</Badge>
-                  </div>
+                  </span>
                 </SheetDescription>
               </SheetHeader>
               <CaseStudyDetail study={selectedStudy} />
