@@ -13,15 +13,19 @@ import { collection } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
 import { seedCaseStudies } from '@/lib/seed-database';
 import { useToast } from '@/hooks/use-toast';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
-import { CaseStudyDetail } from '@/components/case-studies/case-study-detail';
 import Link from 'next/link';
+
+const statusColors: Record<CaseStudy['status'], string> = {
+    Pending: 'border-yellow-500/50 text-yellow-500 bg-yellow-500/10 hover:bg-yellow-500/20',
+    'Under Review': 'border-blue-500/50 text-blue-500 bg-blue-500/10 hover:bg-blue-500/20',
+    Solved: 'border-green-500/50 text-green-500 bg-green-500/10 hover:bg-green-500/20',
+};
+
 
 export default function CaseStudiesPage() {
   const firestore = useFirestore();
   const { toast } = useToast();
   const [isSeeding, setIsSeeding] = useState(false);
-  const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
 
   const caseStudiesQuery = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -58,15 +62,6 @@ export default function CaseStudiesPage() {
     }
   };
 
-  const handleOpenDetails = (study: CaseStudy) => {
-    setSelectedStudy(study);
-  };
-
-  const handleCloseDetails = () => {
-    setSelectedStudy(null);
-  };
-
-
   return (
     <div className="space-y-8">
       <div>
@@ -90,64 +85,53 @@ export default function CaseStudiesPage() {
       <div className="grid grid-cols-1 gap-8">
         {isLoading && [...Array(3)].map((_, i) => <CaseStudyCardSkeleton key={i} />)}
         {caseStudies?.map((study) => (
-          <Card key={study.id} className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-primary/50">
-            <div className="grid md:grid-cols-12">
-              <div className="md:col-span-4 lg:col-span-3">
-                <div className="relative h-48 md:h-full w-full">
-                  <Image
-                    src={study.images[0].url}
-                    alt={study.title}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={study.images[0].hint}
-                  />
+          <Link key={study.id} href={`/case-studies/${study.case_id}`} className="group block">
+            <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-primary/50">
+              <div className="grid md:grid-cols-12">
+                <div className="md:col-span-4 lg:col-span-3">
+                  <div className="relative h-48 md:h-full w-full">
+                    <Image
+                      src={study.images[0].url}
+                      alt={study.title}
+                      fill
+                      className="object-cover"
+                      data-ai-hint={study.images[0].hint}
+                    />
+                  </div>
+                </div>
+                <div className="md:col-span-8 lg:col-span-9 flex flex-col justify-between">
+                  <CardHeader>
+                      <div className="flex justify-between items-start">
+                        <Badge variant="secondary" className="mb-2 w-fit">{study.category}</Badge>
+                        <Badge variant="outline" className={statusColors[study.status]}>{study.status}</Badge>
+                      </div>
+                      <CardTitle className="font-headline text-xl mb-1">{study.title}</CardTitle>
+                      <CardDescription>{study.location}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground line-clamp-2">{study.problem_summary}</p>
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm text-muted-foreground">
+                        <div className="flex items-center gap-4">
+                            <div className="flex items-center gap-2">
+                                <BarChart className="h-4 w-4 text-primary" />
+                                <span>{study.issues_raised_total.toLocaleString()} issues</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <Users className="h-4 w-4 text-primary" />
+                                <span>{study.contributors.length} contributors</span>
+                            </div>
+                        </div>
+                        <div className="flex items-center text-primary font-semibold group-hover:underline">
+                          Show Details Screen <ChevronsRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1" />
+                        </div>
+                    </div>
+                  </CardContent>
                 </div>
               </div>
-              <div className="md:col-span-8 lg:col-span-9 flex flex-col justify-between">
-                <CardHeader>
-                    <Badge variant="secondary" className="mb-2 w-fit">{study.category}</Badge>
-                    <CardTitle className="font-headline text-xl mb-1">{study.title}</CardTitle>
-                    <CardDescription>{study.location}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground line-clamp-2">{study.problem_summary}</p>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm text-muted-foreground">
-                      <div className="flex items-center gap-4">
-                          <div className="flex items-center gap-2">
-                              <BarChart className="h-4 w-4 text-primary" />
-                              <span>{study.issues_raised_total.toLocaleString()} issues raised</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                              <Users className="h-4 w-4 text-primary" />
-                              <span>{study.contributors.length} contributors</span>
-                          </div>
-                      </div>
-                      <Button variant="link" onClick={() => handleOpenDetails(study)} className="group">
-                        Show Details Screen <ChevronsRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1" />
-                      </Button>
-                  </div>
-                </CardContent>
-              </div>
-            </div>
-          </Card>
+            </Card>
+          </Link>
         ))}
       </div>
-
-       <Sheet open={!!selectedStudy} onOpenChange={(open) => !open && handleCloseDetails()}>
-        <SheetContent className="w-full sm:max-w-3xl overflow-y-auto p-0">
-          {selectedStudy && (
-            <>
-              <SheetHeader className="sr-only">
-                <SheetTitle>{selectedStudy.title}</SheetTitle>
-                <SheetDescription>
-                  Detailed view of the case study: {selectedStudy.title}.
-                </SheetDescription>
-              </SheetHeader>
-              <CaseStudyDetail study={selectedStudy} onClose={handleCloseDetails} />
-            </>
-          )}
-        </SheetContent>
-      </Sheet>
     </div>
   );
 }

@@ -16,6 +16,7 @@ import {z} from 'genkit';
 const SummarizeCaseStudyInputSchema = z.object({
   title: z.string().describe('The title of the case study.'),
   description: z.string().describe('The full description of the case study.'),
+  images: z.string().describe('Comma-separated keywords from the images provided.'),
 });
 export type SummarizeCaseStudyInput = z.infer<typeof SummarizeCaseStudyInputSchema>;
 
@@ -36,10 +37,12 @@ const summarizeCaseStudyPrompt = ai.definePrompt({
   output: {schema: SummarizeCaseStudyOutputSchema},
   prompt: `You are YUKTI, an AI assistant for the India Insights platform.
 Your task is to summarize a case study in 3-4 lines using simple language so any citizen can understand it.
-Focus on the main issue and its impact.
+Focus on the main issue, its cause, and its impact.
+Summarise this case study including all visible details and images in a simple and clear way so any citizen can understand it.
 
 Case Study Title: {{{title}}}
 Case Study Description: {{{description}}}
+Image Keywords: {{{images}}}
 
 Generate the summary.`,
 });
