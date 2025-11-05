@@ -19,10 +19,58 @@
       "imageHint": "person portrait"
     },
     {
-      "id": "case-study-1",
+      "id": "case-study-mumbai-plastic",
       "description": "Plastic waste in a slum",
       "imageUrl": "https://images.unsplash.com/photo-1628217596025-a13a79d32b8e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwbGFzdGljJTIwd2FzdGUlMjBzbHVtfGVufDB8fHx8MTc2MjA4NTkzNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "plastic waste"
+    },
+    {
+      "id": "case-study-yamuna-water",
+      "description": "Polluted Yamuna river with foam",
+      "imageUrl": "https://images.unsplash.com/photo-1637581335349-8051877f6b0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxZYW11bmElMjByaXZlciUyMHBvbGx1dGlvbnxlbnwwfHx8fDE3MjI1MTA5ODR8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "river pollution"
+    },
+    {
+      "id": "case-study-delhi-air",
+      "description": "Smog and air pollution in Delhi",
+      "imageUrl": "https://images.unsplash.com/photo-1599408131341-9a744233de86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxEZWxoaSUyMHNtb2d8ZW58MHx8fHwxNzIyNTEwOTg0fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "city smog"
+    },
+    {
+      "id": "case-study-chennai-floods",
+      "description": "Flooded street in Chennai",
+      "imageUrl": "https://images.unsplash.com/photo-1567690187548-402b53472328?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxDaGVubmFpJTIwZmxvb2RzfGVufDB8fHx8MTcyMjUxMDk4NHww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "city flood"
+    },
+    {
+      "id": "case-study-aravalli-deforestation",
+      "description": "Deforestation in Aravalli hills",
+      "imageUrl": "https://images.unsplash.com/photo-1542365738-0348a27a8d56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkZWZvcmVzdGF0aW9ufGVufDB8fHx8MTcyMjUxMDk4NHww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "forest cut"
+    },
+    {
+      "id": "case-study-bengaluru-ewaste",
+      "description": "Pile of electronic waste",
+      "imageUrl": "https://images.unsplash.com/photo-1604198350325-a96dc560c550?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlLXdhc3RlfGVufDB8fHx8MTcyMjUxMDk4NHww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "electronic waste"
+    },
+    {
+      "id": "case-study-swachh-bharat-sanitation",
+      "description": "Rural sanitation initiative",
+      "imageUrl": "https://images.unsplash.com/photo-1581092921462-684813e47322?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzYW5pdGF0aW9uJTIwaW5kaWF8ZW58MHx8fHwxNzIyNTEwOTg0fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "public toilet"
+    },
+    {
+      "id": "case-study-gujarat-solar",
+      "description": "Large solar panel park",
+      "imageUrl": "https://images.unsplash.com/photo-1558260112-9a40738527b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2xhciUyMHBhcmslMjBpbmRpYXxlbnwwfHx8fDE3MjI1MTEyNjZ8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "solar park"
+    },
+    {
+      "id": "case-study-landfill-management",
+      "description": "Large landfill site",
+      "imageUrl": "https://images.unsplash.com/photo-1611289425784-5a4e5e48c267?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsYW5kZmlsbCUyMG1hbmFnZW1lbnR8ZW58MHx8fHwxNzIyNTEwOTg0fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "landfill site"
     },
     {
       "id": "issue1",
