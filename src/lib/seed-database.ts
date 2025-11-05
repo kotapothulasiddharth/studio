@@ -1,4 +1,5 @@
-import { Firestore, collection, writeBatch } from 'firebase/firestore';
+
+import { Firestore, collection, writeBatch, doc } from 'firebase/firestore';
 import { CASE_STUDIES } from './case-studies-data';
 
 export async function seedCaseStudies(db: Firestore) {
