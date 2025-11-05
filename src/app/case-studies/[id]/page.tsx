@@ -16,12 +16,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function CaseStudyDetailPage({ params }: { params: { id: string } }) {
   const firestore = useFirestore();
-  const id = params.id;
 
   const caseStudyRef = useMemoFirebase(() => {
+    const id = params?.id;
     if (!firestore || !id) return null;
     return doc(firestore, 'case-studies', id);
-  }, [firestore, id]);
+  }, [firestore, params]);
 
   const { data: study, isLoading } = useDoc<CaseStudy>(caseStudyRef);
 
