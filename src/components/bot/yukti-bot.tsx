@@ -15,7 +15,7 @@ import { Input } from '@/components/ui/input';
 import { Bot, User, Send, Loader2 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { yuktiAssistant } from '@/ai/flows/yukti-assistant-flow';
+import { medhaSupportAssistant } from '@/ai/flows/medha-support-assistant';
 
 type Message = {
   id: string;
@@ -90,7 +90,7 @@ export function YuktiBot() {
     setMessages(prev => [...prev, typingMessage]);
     
     try {
-      const result = await yuktiAssistant({ query });
+      const result = await medhaSupportAssistant({ query });
       const botResponse: Message = {
         id: (Date.now() + 2).toString(),
         sender: 'bot',

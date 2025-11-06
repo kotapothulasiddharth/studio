@@ -6,32 +6,32 @@
  * This file defines the Genkit flow for Medha, the support AI assistant for the
  * India Insights platform. It helps users with feedback, technical issues, and platform usage.
  *
- * @exports yuktiAssistant - The function to interact with the Medha assistant.
- * @exports YuktiAssistantInput - The input type for the yuktiAssistant function.
- * @exports YuktiAssistantOutput - The output type for the yuktiAssistant function.
+ * @exports medhaSupportAssistant - The function to interact with the Medha assistant.
+ * @exports MedhaSupportAssistantInput - The input type for the medhaSupportAssistant function.
+ * @exports MedhaSupportAssistantOutput - The output type for the medhaSupportAssistant function.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const YuktiAssistantInputSchema = z.object({
+const MedhaSupportAssistantInputSchema = z.object({
   query: z.string().describe('The user\'s question or prompt for Medha.'),
 });
-export type YuktiAssistantInput = z.infer<typeof YuktiAssistantInputSchema>;
+export type MedhaSupportAssistantInput = z.infer<typeof MedhaSupportAssistantInputSchema>;
 
-const YuktiAssistantOutputSchema = z.object({
+const MedhaSupportAssistantOutputSchema = z.object({
   response: z.string().describe('Medha\'s generated response.'),
 });
-export type YuktiAssistantOutput = z.infer<typeof YuktiAssistantOutputSchema>;
+export type MedhaSupportAssistantOutput = z.infer<typeof MedhaSupportAssistantOutputSchema>;
 
-export async function yuktiAssistant(input: YuktiAssistantInput): Promise<YuktiAssistantOutput> {
-  return yuktiAssistantFlow(input);
+export async function medhaSupportAssistant(input: MedhaSupportAssistantInput): Promise<MedhaSupportAssistantOutput> {
+  return medhaSupportAssistantFlow(input);
 }
 
-const yuktiAssistantPrompt = ai.definePrompt({
-  name: 'yuktiAssistantPrompt',
-  input: {schema: YuktiAssistantInputSchema},
-  output: {schema: YuktiAssistantOutputSchema},
+const medhaSupportAssistantPrompt = ai.definePrompt({
+  name: 'medhaSupportAssistantPrompt',
+  input: {schema: MedhaSupportAssistantInputSchema},
+  output: {schema: MedhaSupportAssistantOutputSchema},
   prompt: `You are Medha, the Support AI Assistant for India Insights.
 Your job is to help users with anything related to support — feedback, technical issues, or questions about using the platform. 
 Be kind, calm, and professional, just like a real human support representative.
@@ -53,14 +53,14 @@ User Query: {{{query}}}
 Generate a helpful and conversational response to the user's query.`,
 });
 
-const yuktiAssistantFlow = ai.defineFlow(
+const medhaSupportAssistantFlow = ai.defineFlow(
   {
-    name: 'yuktiAssistantFlow',
-    inputSchema: YuktiAssistantInputSchema,
-    outputSchema: YuktiAssistantOutputSchema,
+    name: 'medhaSupportAssistantFlow',
+    inputSchema: MedhaSupportAssistantInputSchema,
+    outputSchema: MedhaSupportAssistantOutputSchema,
   },
   async input => {
-    const {output} = await yuktiAssistantPrompt(input);
+    const {output} = await medhaSupportAssistantPrompt(input);
     return output!;
   }
 );
