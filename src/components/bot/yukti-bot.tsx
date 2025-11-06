@@ -27,7 +27,7 @@ const initialMessages: Message[] = [
   {
     id: 'init-1',
     sender: 'bot',
-    text: "Hi there 👋 I’m YUKTI, your AI assistant for India Insights. I can help you understand any feature or data on the platform. What would you like to know?",
+    text: 'Hi there 👋 I’m Yukti — your AI guide here at India Insights! Ask me anything about our reports, insights, or issues — or I can summarise any case study or topic for you. What would you like to explore today?',
   },
   {
     id: 'init-2',
