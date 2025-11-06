@@ -27,16 +27,17 @@ const initialMessages: Message[] = [
   {
     id: 'init-1',
     sender: 'bot',
-    text: "Hey there! I’m YUKTI — your smart assistant. I can help you understand case studies, summarize reports, or answer questions about the India Insights platform. How can I help you today?",
+    text: "Hi there 👋 I’m your Support Assistant! How can I help you today? You can ask me anything about using our platform — from reporting issues to tracking updates.",
   },
   {
     id: 'init-2',
     sender: 'bot',
     text: (
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline">Summarize the latest issues</Button>
-        <Button size="sm" variant="outline">Explain 'My League'</Button>
         <Button size="sm" variant="outline">How do I report an issue?</Button>
+        <Button size="sm" variant="outline">Track my issue</Button>
+        <Button size="sm" variant="outline">Reset my password</Button>
+        <Button size="sm" variant="outline">Contact the team</Button>
       </div>
     ),
   },
@@ -156,15 +157,15 @@ export function YuktiBot() {
         size="icon"
         onClick={() => setIsOpen(true)}
       >
-        <Bot className="h-8 w-8 text-primary-foreground" />
-        <span className="sr-only">Open YUKTI Bot</span>
+        <LifeBuoy className="h-8 w-8 text-primary-foreground" />
+        <span className="sr-only">Open Support Assistant</span>
       </Button>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetContent className="flex flex-col">
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2 font-headline">
               <Bot />
-              YUKTI
+              Support Assistant
             </SheetTitle>
             <SheetDescription>
               Your guide to INDIA INSIGHTS.
@@ -216,7 +217,7 @@ export function YuktiBot() {
             </Button>
           </form>
           <SheetFooter>
-            <p className="text-xs text-muted-foreground text-center w-full">YUKTI is an AI assistant. Let's make our communities better, together!</p>
+            <p className="text-xs text-muted-foreground text-center w-full">Let's make our communities better, together!</p>
           </SheetFooter>
         </SheetContent>
       </Sheet>
