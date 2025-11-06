@@ -20,7 +20,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { CircleUser, Home, LogOut, Settings, BarChart, LifeBuoy } from 'lucide-react';
+import { CircleUser, Home, LogOut, Settings, BarChart, Bot } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { currentUser } from '@/lib/data';
@@ -100,7 +100,7 @@ export function AppHeader() {
             <Settings /> Settings
           </DropdownMenuItem>
            <DropdownMenuItem>
-             <LifeBuoy /> Support
+             <Bot /> YUKTI Assistant
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem>

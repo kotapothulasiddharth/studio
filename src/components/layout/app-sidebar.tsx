@@ -19,7 +19,7 @@ import {
   BarChart3,
   LogOut,
   Settings,
-  LifeBuoy,
+  Bot,
   Vote,
   BookText,
 } from 'lucide-react';
@@ -70,9 +70,9 @@ export function AppSidebar() {
       <SidebarFooter className="mt-auto">
         <SidebarMenu>
           <SidebarMenuItem>
-              <SidebarMenuButton tooltip={{ children: 'Support', side: 'right' }}>
-                <LifeBuoy />
-                <span>Support</span>
+              <SidebarMenuButton tooltip={{ children: 'YUKTI Assistant', side: 'right' }}>
+                <Bot />
+                <span>YUKTI Assistant</span>
               </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>

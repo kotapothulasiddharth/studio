@@ -11,8 +11,8 @@ import {
   SheetFooter,
 } from '@/components/ui/sheet';
 import { Input } from '@/components/ui/input';
-import { MessageSquare, Bot, User, Flag, BarChart3, Megaphone, LifeBuoy, FileQuestion, SmilePlus, Send, Loader2 } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Bot, User, Send, Loader2 } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { yuktiAssistant } from '@/ai/flows/yukti-assistant-flow';
 
@@ -27,17 +27,16 @@ const initialMessages: Message[] = [
   {
     id: 'init-1',
     sender: 'bot',
-    text: "Hi there 👋 I’m your Support Assistant! How can I help you today? You can ask me anything about using our platform — from reporting issues to tracking updates.",
+    text: "Hi there 👋 I’m YUKTI, your AI assistant for India Insights. I can help you understand any feature or data on the platform. What would you like to know?",
   },
   {
     id: 'init-2',
     sender: 'bot',
     text: (
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline">How do I report an issue?</Button>
-        <Button size="sm" variant="outline">Track my issue</Button>
-        <Button size="sm" variant="outline">Reset my password</Button>
-        <Button size="sm" variant="outline">Contact the team</Button>
+        <Button size="sm" variant="outline">Explain Case Studies</Button>
+        <Button size="sm" variant="outline">How do Polls work?</Button>
+        <Button size="sm" variant="outline">What is the League system?</Button>
       </div>
     ),
   },
@@ -101,7 +100,7 @@ export function YuktiBot() {
       const errorResponse: Message = {
         id: (Date.now() + 2).toString(),
         sender: 'bot',
-        text: "I'm sorry, something went wrong. Let me find that for you or connect you with support.",
+        text: "I'm sorry, something went wrong. I'm having trouble connecting right now. Please try again in a moment.",
       };
        setMessages(prev => prev.filter(m => m.id !== typingMessageId));
       setMessages(prev => [...prev, errorResponse]);
@@ -157,15 +156,15 @@ export function YuktiBot() {
         size="icon"
         onClick={() => setIsOpen(true)}
       >
-        <LifeBuoy className="h-8 w-8 text-primary-foreground" />
-        <span className="sr-only">Open Support Assistant</span>
+        <Bot className="h-8 w-8 text-primary-foreground" />
+        <span className="sr-only">Open YUKTI Assistant</span>
       </Button>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetContent className="flex flex-col">
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2 font-headline">
               <Bot />
-              Support Assistant
+              YUKTI Assistant
             </SheetTitle>
             <SheetDescription>
               Your guide to INDIA INSIGHTS.
