@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -27,7 +28,7 @@ const initialMessages: Message[] = [
   {
     id: 'init-1',
     sender: 'bot',
-    text: 'Hi there 👋 I’m Medha, your Support Assistant! How can I help you today? You can ask me anything about using our platform — from reporting issues to tracking updates.',
+    text: 'Hey there 👋 I’m Medha — your friendly support assistant at India Insights! I can help you share feedback, fix issues, or guide you through our features. What would you like help with today?',
   },
   {
     id: 'init-2',
