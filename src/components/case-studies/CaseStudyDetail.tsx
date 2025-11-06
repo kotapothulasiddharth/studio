@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -14,6 +15,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '../ui/scroll-area';
 import { cn } from '@/lib/utils';
+import { CaseStudyComments } from './case-study-comments';
 
 const statusColors: Record<CaseStudy['status'], string> = {
     Pending: 'border-yellow-500/50 text-yellow-500 bg-yellow-500/10 hover:bg-yellow-500/20',
@@ -210,6 +212,9 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
              </CardContent>
           )}
         </Card>
+
+        {/* Comments Section */}
+        <CaseStudyComments caseStudyId={study.case_id} />
       </div>
     </ScrollArea>
   );
