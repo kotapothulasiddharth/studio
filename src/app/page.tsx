@@ -16,12 +16,12 @@ export default function DashboardPage() {
           <h1 className="text-3xl font-bold tracking-tight font-headline">Dashboard</h1>
           <p className="text-muted-foreground">Overview of community issues and activities.</p>
         </div>
-        <Button asChild>
-          <Link href="/report">
+        <Link href="/report" passHref>
+          <Button>
             <PlusCircle />
             Report an Issue
-          </Link>
-        </Button>
+          </Button>
+        </Link>
       </div>
 
       <div>
