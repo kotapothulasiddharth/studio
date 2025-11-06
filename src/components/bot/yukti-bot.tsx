@@ -35,9 +35,11 @@ const initialMessages: Message[] = [
     sender: 'bot',
     text: (
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline">How do I report an issue?</Button>
-        <Button size="sm" variant="outline">Reset my password</Button>
-        <Button size="sm" variant="outline">Contact the team</Button>
+        <Button size="sm" variant="outline">Report an issue 🧾</Button>
+        <Button size="sm" variant="outline">Give feedback 💭</Button>
+        <Button size="sm" variant="outline">Contact support team 📞</Button>
+        <Button size="sm" variant="outline">How to use the app ❓</Button>
+        <Button size="sm" variant="outline">Back to Home 🏠</Button>
       </div>
     ),
   },
