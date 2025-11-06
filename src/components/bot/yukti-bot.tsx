@@ -27,16 +27,16 @@ const initialMessages: Message[] = [
   {
     id: 'init-1',
     sender: 'bot',
-    text: 'Hi there 👋 I’m Yukti — your AI guide here at India Insights! Ask me anything about our reports, insights, or issues — or I can summarise any case study or topic for you. What would you like to explore today?',
+    text: 'Hi there 👋 I’m Medha, your Support Assistant! How can I help you today? You can ask me anything about using our platform — from reporting issues to tracking updates.',
   },
   {
     id: 'init-2',
     sender: 'bot',
     text: (
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline">Explain Case Studies</Button>
-        <Button size="sm" variant="outline">How do Polls work?</Button>
-        <Button size="sm" variant="outline">What is the League system?</Button>
+        <Button size="sm" variant="outline">How do I report an issue?</Button>
+        <Button size="sm" variant="outline">Reset my password</Button>
+        <Button size="sm" variant="outline">Contact the team</Button>
       </div>
     ),
   },
@@ -96,7 +96,7 @@ export function YuktiBot() {
       setMessages(prev => prev.filter(m => m.id !== typingMessageId));
       setMessages(prev => [...prev, botResponse]);
     } catch (error) {
-      console.error("YUKTI Assistant Error:", error);
+      console.error("Medha Assistant Error:", error);
       const errorResponse: Message = {
         id: (Date.now() + 2).toString(),
         sender: 'bot',
@@ -157,17 +157,17 @@ export function YuktiBot() {
         onClick={() => setIsOpen(true)}
       >
         <Bot className="h-8 w-8 text-primary-foreground" />
-        <span className="sr-only">Open YUKTI Assistant</span>
+        <span className="sr-only">Open Medha Support Assistant</span>
       </Button>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetContent className="flex flex-col">
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2 font-headline">
               <Bot />
-              YUKTI Assistant
+              Medha Support Assistant
             </SheetTitle>
             <SheetDescription>
-              Your guide to INDIA INSIGHTS.
+              Here to help with your support questions.
             </SheetDescription>
           </SheetHeader>
           <ScrollArea className="flex-1 my-4 pr-4" ref={scrollAreaRef}>
@@ -206,7 +206,7 @@ export function YuktiBot() {
           >
             <Input
               type="text"
-              placeholder="Ask me anything..."
+              placeholder="Ask for help..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={isSubmitting}
