@@ -27,6 +27,8 @@ const formSchema = z.object({
   password: z.string().min(1, { message: 'Please enter your password.' }),
 });
 
+type LoginFormValues = z.infer<typeof formSchema>;
+
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
@@ -47,7 +49,7 @@ export function LoginForm() {
     }
   }, [state, router]);
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<LoginFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       email: '',
@@ -55,16 +57,16 @@ export function LoginForm() {
     },
   });
 
+  const onSubmit = (data: LoginFormValues) => {
+    const formData = new FormData();
+    formData.append('email', data.email);
+    formData.append('password', data.password);
+    dispatch(formData);
+  };
+
   return (
     <Form {...form}>
-      <form
-        action={dispatch}
-        className="grid gap-4"
-        onSubmit={(evt) => {
-          // @ts-ignore-next-line
-          form.handleSubmit(() => dispatch(new FormData(evt.currentTarget)))(evt);
-        }}
-      >
+      <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4">
         <FormField
           control={form.control}
           name="email"

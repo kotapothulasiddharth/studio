@@ -27,6 +27,8 @@ const formSchema = z.object({
   password: z.string().min(8, { message: 'Password must be at least 8 characters.' }),
 });
 
+type RegisterFormValues = z.infer<typeof formSchema>;
+
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
@@ -47,7 +49,7 @@ export function RegisterForm() {
     }
   }, [state, router]);
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<RegisterFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
@@ -56,16 +58,17 @@ export function RegisterForm() {
     },
   });
 
+  const onSubmit = (data: RegisterFormValues) => {
+    const formData = new FormData();
+    formData.append('name', data.name);
+    formData.append('email', data.email);
+    formData.append('password', data.password);
+    dispatch(formData);
+  };
+
   return (
     <Form {...form}>
-      <form
-        action={dispatch}
-        className="grid gap-4"
-        onSubmit={(evt) => {
-          // @ts-ignore-next-line
-          form.handleSubmit(() => dispatch(new FormData(evt.currentTarget)))(evt);
-        }}
-      >
+      <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4">
         <FormField
           control={form.control}
           name="name"
