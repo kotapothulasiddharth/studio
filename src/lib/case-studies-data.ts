@@ -11,7 +11,7 @@ const findImage = (id: string) => {
   return { imageUrl: found.imageUrl, imageHint: found.imageHint };
 };
 
-export const CASE_STUDIES: Omit<CaseStudy, 'case_id'>[] = [
+export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
   {
     case_title: "The Plastic Waste Crisis in Mumbai's Slums",
     location: "Mumbai, Maharashtra",
@@ -325,7 +325,7 @@ export const CASE_STUDIES: Omit<CaseStudy, 'case_id'>[] = [
   }
 ];
 
-// Add case_id to each study
+// Add id to each study
 CASE_STUDIES.forEach((study, index) => {
-  (study as CaseStudy).case_id = `CS${(index + 1).toString().padStart(3, '0')}`;
+  (study as CaseStudy).id = `CS${(index + 1).toString().padStart(3, '0')}`;
 });

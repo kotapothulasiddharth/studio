@@ -21,21 +21,26 @@ import {
   LogOut,
   Settings,
   Bot,
-  Vote
+  Vote,
+  BookCopy,
+  LifeBuoy,
 } from 'lucide-react';
 import { useSidebar } from '@/components/ui/sidebar';
+import { useMedhaBot } from '@/context/medha-bot-context';
 
 const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/issues', label: 'All Issues', icon: Flag },
   { href: '/report', label: 'Report Issue', icon: Megaphone },
-  { href: '/polls', label: 'Polls', icon: Vote },
+  { href: '/polls', label: 'Polls & Insights', icon: Vote },
+  { href: '/case-studies', label: 'Case Studies', icon: BookCopy },
   { href: '/league', label: 'My League', icon: BarChart3 },
 ];
 
 export function AppSidebar() {
   const pathname = usePathname();
   const { state } = useSidebar();
+  const { setMedhaOpen } = useMedhaBot();
   
   const isActive = (href: string) => {
     return href === '/' ? pathname === href : pathname.startsWith(href);
@@ -68,10 +73,13 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="mt-auto">
         <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton tooltip={{ children: 'Yukti AI', side: 'right' }}>
-              <Bot />
-              <span>Yukti AI</span>
+           <SidebarMenuItem>
+            <SidebarMenuButton 
+                onClick={() => setMedhaOpen(true)}
+                tooltip={{ children: 'Medha Support', side: 'right' }}
+            >
+              <LifeBuoy />
+              <span>Medha Support</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>

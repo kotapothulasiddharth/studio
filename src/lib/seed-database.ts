@@ -10,7 +10,7 @@ export async function seedCaseStudies(db: Firestore) {
   const batch = writeBatch(db);
 
   CASE_STUDIES.forEach(study => {
-    const docRef = doc(caseStudiesCollection, (study as CaseStudy).case_id);
+    const docRef = doc(caseStudiesCollection, (study as CaseStudy).id);
 
     const dataToSet = {
       ...study,
@@ -22,7 +22,7 @@ export async function seedCaseStudies(db: Firestore) {
   });
 
   // Use a .catch block to handle permission errors specifically
-  batch.commit().catch(error => {
+  return batch.commit().catch(error => {
     // We can't know which specific doc in the batch failed,
     // so we'll report the error on the collection path.
     const contextualError = new FirestorePermissionError({

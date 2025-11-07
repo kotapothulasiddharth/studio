@@ -35,3 +35,49 @@ export interface Poll {
   totalVotes: number;
   endsAt: Date;
 }
+
+export interface CaseStudy {
+  id: string;
+  case_title: string;
+  location: string;
+  category: string;
+  status: 'Pending' | 'Under Review' | 'Solved';
+  case_description: string;
+  problem_summary: string;
+  issues_raised_total: number;
+  issues_raised_this_year: number;
+  impact_statistics: { label: string; value: string }[];
+  images: { case_image_url: string; hint: string }[];
+  videos: string[];
+  solutions_taken: string;
+  contributors: string[];
+  source_links: { title: string; url: string }[];
+  created_at: Date;
+  updated_at: Date;
+  analytics: {
+    monthly_trends: { month: string; issues: number }[];
+    comments_count: number;
+    likes: number;
+  };
+}
+
+export interface CaseStudyComment {
+    id: string;
+    caseStudyId: string;
+    user: {
+        name: string;
+        avatarUrl: string;
+        avatarHint: string;
+    };
+    date: Date;
+    text: string;
+}
+
+
+export type SummarizeCaseStudyInput = {
+  prompt: string;
+};
+
+export type SummarizeCaseStudyOutput = {
+  summary: string;
+};

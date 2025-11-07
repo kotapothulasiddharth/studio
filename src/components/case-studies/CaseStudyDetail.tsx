@@ -10,7 +10,7 @@ import { Camera, ChevronsLeft, Bot, Sparkles, Loader2, Video, AlertTriangle, Lig
 import type { CaseStudy } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { format } from 'date-fns';
-import { summarizeCaseStudy, type SummarizeCaseStudyOutput } from '@/ai/flows/summarize-case-study-flow';
+import { summarizeCaseStudy } from '@/ai/flows/summarize-case-study-flow';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '../ui/scroll-area';
@@ -199,7 +199,7 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
         </div>
 
         {/* Comments Section */}
-        <CaseStudyComments caseStudyId={study.case_id} />
+        <CaseStudyComments caseStudyId={study.id} />
       </div>
     </ScrollArea>
   );
