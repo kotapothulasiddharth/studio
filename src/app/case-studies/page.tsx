@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -5,7 +6,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { BarChart, Users, UploadCloud, ChevronsRight } from 'lucide-react';
+import { BarChart, Users, UploadCloud, ChevronsRight, CameraOff } from 'lucide-react';
 import type { CaseStudy } from '@/lib/types';
 import { useCollection } from '@/firebase';
 import { useFirestore, useMemoFirebase } from '@/firebase/provider';
@@ -90,14 +91,20 @@ export default function CaseStudiesPage() {
           <Card key={study.case_id} className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-primary/50 group cursor-pointer" onClick={() => setSelectedStudy(study)}>
             <div className="grid md:grid-cols-12">
               <div className="md:col-span-4 lg:col-span-3">
-                <div className="relative h-48 md:h-full w-full">
-                  <Image
-                    src={study.images[0].case_image_url}
-                    alt={study.case_title}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={study.images[0].hint}
-                  />
+                <div className="relative h-48 md:h-full w-full bg-muted">
+                  {study.images && study.images.length > 0 && study.images[0].case_image_url ? (
+                    <Image
+                      src={study.images[0].case_image_url}
+                      alt={study.case_title}
+                      fill
+                      className="object-cover"
+                      data-ai-hint={study.images[0].hint}
+                    />
+                  ) : (
+                    <div className="flex items-center justify-center h-full">
+                        <CameraOff className="h-12 w-12 text-muted-foreground" />
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="md:col-span-8 lg:col-span-9 flex flex-col justify-between">
@@ -177,3 +184,5 @@ function CaseStudyCardSkeleton() {
     </Card>
   );
 }
+
+    
