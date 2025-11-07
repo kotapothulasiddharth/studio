@@ -12,10 +12,11 @@ import {
   SheetFooter,
 } from '@/components/ui/sheet';
 import { Input } from '@/components/ui/input';
-import { Bot, User, Send, Loader2 } from 'lucide-react';
+import { User, Send, Loader2 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { yuktiAssistant } from '@/ai/flows/yukti-assistant-flow';
+import { YuktiBotIcon } from '../icons/yukti-bot-icon';
 
 type Message = {
   id: string;
@@ -153,18 +154,18 @@ export function YuktiBot() {
     <>
       <Button
         variant="default"
-        className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg"
+        className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg p-0"
         size="icon"
         onClick={() => setIsOpen(true)}
       >
-        <Bot className="h-8 w-8 text-primary-foreground" />
+        <YuktiBotIcon className="h-12 w-12" />
         <span className="sr-only">Open YUKTI Assistant</span>
       </Button>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetContent className="flex flex-col">
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2 font-headline">
-              <Bot />
+              <YuktiBotIcon className="h-6 w-6" />
               YUKTI Assistant
             </SheetTitle>
             <SheetDescription>
@@ -178,7 +179,7 @@ export function YuktiBot() {
                   {msg.sender === 'bot' && (
                     <Avatar className="h-8 w-8 bg-primary text-primary-foreground">
                       <AvatarFallback>
-                        <Bot className="h-5 w-5" />
+                        <YuktiBotIcon className="h-5 w-5" />
                       </AvatarFallback>
                     </Avatar>
                   )}
