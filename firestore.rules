@@ -56,22 +56,16 @@ service cloud.firestore {
     }
 
     /**
-     * @description Controls access to issue reports created by users.
+     * @description Controls access to issue reports. Allows anonymous creation.
      * @path /reports/{reportId}
-     * @allow (create) Authenticated user creates an issue report.
-     * @allow (get) Any user can retrieve an issue report.
-     * @allow (list) Any user can list issue reports.
-     * @deny (update) No user can update reports (requires admin privileges).
-     * @deny (delete) No user can delete reports (requires admin privileges).
-     * @principle Allows public read access; restricts writes to authenticated users.
+     * @allow (create) Any user (including anonymous) can create an issue report.
+     * @allow (get, list) Any user can retrieve and list issue reports.
+     * @deny (update, delete) No user can update or delete reports (admin only).
+     * @principle Allows public read and anonymous creation; restricts modification.
      */
     match /reports/{reportId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
       allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow create: if true; // Allow anyone to create a report
       allow update, delete: if false; // TODO: Add admin/owner check
     }
 
@@ -241,3 +235,5 @@ service cloud.firestore {
     }
   }
 }
+
+    

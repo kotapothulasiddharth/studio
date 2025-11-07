@@ -51,7 +51,7 @@
         },
         "userId": {
           "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N IssueReport)"
+          "description": "Reference to User. (Relationship: User 1:N IssueReport). Can be 'anonymous'."
         },
         "title": {
           "type": "string",
@@ -237,6 +237,46 @@
         "description",
         "issueDate"
       ]
+    },
+    "Feedback": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Feedback",
+      "type": "object",
+      "description": "Represents user feedback for the platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the feedback.",
+          "format": "uuid"
+        },
+        "user_id": {
+          "type": "string",
+          "description": "The UID of the user who submitted the feedback, or 'anonymous'."
+        },
+        "name": {
+          "type": "string",
+          "description": "The display name of the user, or 'Anonymous'."
+        },
+        "feedback_text": {
+          "type": "string",
+          "description": "The main content of the feedback."
+        },
+        "rating": {
+          "type": "number",
+          "description": "A numerical rating from 1 to 5."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The server-side timestamp of when the feedback was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "user_id",
+        "name",
+        "feedback_text",
+        "timestamp"
+      ]
     }
   },
   "auth": {
@@ -270,7 +310,7 @@
           "schema": {
             "$ref": "#/backend/entities/IssueReport"
           },
-          "description": "Stores issue reports created by users. The `userId` is denormalized on the document to allow for user-based security rules.",
+          "description": "Stores issue reports. Allows for anonymous creation. The `userId` is denormalized to link to a user if they are authenticated.",
           "params": [
             {
               "name": "reportId",
@@ -382,8 +422,26 @@
             }
           ]
         }
+      },
+      {
+        "path": "/feedbacks/{feedbackId}",
+        "definition": {
+          "entityName": "Feedback",
+          "schema": {
+            "$ref": "#/backend/entities/Feedback"
+          },
+          "description": "Stores user feedback submissions. Allows for anonymous creation.",
+          "params": [
+            {
+              "name": "feedbackId",
+              "description": "The unique identifier of the feedback."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore structure is designed to support the INDIA INSIGHTS application, focusing on issue reporting, poll generation, and a league/certificate system. The design emphasizes authorization independence, clarity, and scalability.  Authorization Independence is achieved through path-based ownership for user-specific data and denormalization where necessary, avoiding `get()` calls in security rules. Structural Segregation ensures that each collection has a homogeneous security posture. QAPs (Rules are not Filters) are supported by segregating data with different access requirements into separate collections. Radically Consistent naming conventions and explicit state modeling enhance debuggability.  \n\nSpecifically:\n\n*   **/users/{userId}/**: Stores user profiles. Path-based ownership ensures only the user can access their profile.\n*   **/reports/{reportId}**: Stores issue reports created by users. The `userId` is denormalized on the document to allow for user-based security rules.\n*   **/leagues/{leagueId}**: Stores league information. Open access for reading league details.\n*   **/leagues/{leagueId}/users/{userId}**:  Instead of storing `leagueId` inside `User`, we invert the relation. This is a DBAC and path based ownership model. Existence of the document under this path grants the user access to the league.\n*   **/polls/{pollId}**: Stores poll data. Publicly accessible for reading.\n*   **/polls/{pollId}/votes/{voteId}**: Stores user votes for each poll. Path-based ownership is used to control access to votes.\n*   **/certificates/{certificateId}**: Stores certificates. Certificates are stored in a top-level collection with the `userId` denormalized, so security rules can easily filter and authorize based on the certificate's `userId`.\n*   **/roles_admin/{userId}**: Documents in this collection indicate admin roles. Existence of a document grants admin privileges."
+    "reasoning": "The Firestore structure is designed to support the INDIA INSIGHTS application, focusing on issue reporting, poll generation, and a league/certificate system. The design emphasizes authorization independence, clarity, and scalability.  Authorization Independence is achieved through path-based ownership for user-specific data and denormalization where necessary, avoiding `get()` calls in security rules. Structural Segregation ensures that each collection has a homogeneous security posture. QAPs (Rules are not Filters) are supported by segregating data with different access requirements into separate collections. Radically Consistent naming conventions and explicit state modeling enhance debuggability.  \n\nSpecifically:\n\n*   **/users/{userId}/**: Stores user profiles. Path-based ownership ensures only the user can access their profile.\n*   **/reports/{reportId}**: Stores issue reports. Allows for anonymous creation.\n*   **/leagues/{leagueId}**: Stores league information. Open access for reading league details.\n*   **/leagues/{leagueId}/users/{userId}**:  Instead of storing `leagueId` inside `User`, we invert the relation. This is a DBAC and path based ownership model. Existence of the document under this path grants the user access to the league.\n*   **/polls/{pollId}**: Stores poll data. Publicly accessible for reading.\n*   **/polls/{pollId}/votes/{voteId}**: Stores user votes for each poll. Path-based ownership is used to control access to votes.\n*   **/certificates/{certificateId}**: Stores certificates. Certificates are stored in a top-level collection with the `userId` denormalized, so security rules can easily filter and authorize based on the certificate's `userId`.\n*   **/roles_admin/{userId}**: Documents in this collection indicate admin roles. Existence of a document grants admin privileges.\n*   **/feedbacks/{feedbackId}**: Stores user feedback, allowing for anonymous submissions."
   }
 }
+
+    
