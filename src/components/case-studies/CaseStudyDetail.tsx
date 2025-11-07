@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Camera, ChevronsLeft, Bot, Sparkles, Loader2, Video, AlertTriangle, Lightbulb, BarChart } from 'lucide-react';
+import { Camera, ChevronsLeft, Bot, Sparkles, Loader2, Video, AlertTriangle, Lightbulb } from 'lucide-react';
 import type { CaseStudy } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { format } from 'date-fns';
