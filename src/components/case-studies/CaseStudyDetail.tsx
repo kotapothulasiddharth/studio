@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -5,7 +6,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Camera, ChevronsLeft, Bot, Sparkles, Loader2, Video, AlertTriangle, Lightbulb, Play, Pause } from 'lucide-react';
+import { Camera, ChevronsLeft, Bot, Sparkles, Loader2, Video, AlertTriangle, Lightbulb, Play, Pause, CameraOff } from 'lucide-react';
 import type { CaseStudy } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { format } from 'date-fns';
@@ -42,7 +43,6 @@ interface CaseStudyDetailProps {
 export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
   const [yuktiState, setYuktiState] = useState<YuktiState>({ status: 'idle' });
   const [isPlaying, setIsPlaying] = useState(false);
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   useEffect(() => {
     // Cleanup speechSynthesis on component unmount
@@ -76,20 +76,26 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
   };
 
   const handleReadAloud = () => {
-    if (!yuktiState.analysis?.summary) return;
+    const textToSpeak = yuktiState.analysis?.summary;
+    if (!textToSpeak) return;
 
     if (isPlaying) {
       window.speechSynthesis.cancel();
       setIsPlaying(false);
     } else {
       const synth = window.speechSynthesis;
-      const utter = new SpeechSynthesisUtterance(yuktiState.analysis.summary);
+      // Cancel any ongoing speech before starting a new one
+      synth.cancel();
+      
+      const utter = new SpeechSynthesisUtterance(textToSpeak);
       utter.lang = "en-IN";
       utter.rate = 1.0;
       utter.onstart = () => setIsPlaying(true);
       utter.onend = () => setIsPlaying(false);
-      utter.onerror = () => setIsPlaying(false);
-      utteranceRef.current = utter;
+      utter.onerror = () => {
+        console.error("Speech synthesis error");
+        setIsPlaying(false);
+      };
       synth.speak(utter);
     }
   };
@@ -142,8 +148,14 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
                         <CarouselContent>
                             {study.images.map((image, index) => (
                                 <CarouselItem key={index}>
-                                    <div className="relative aspect-video w-full rounded-lg overflow-hidden border">
+                                    <div className="relative aspect-video w-full rounded-lg overflow-hidden border bg-muted">
+                                      {image.case_image_url ? (
                                         <Image src={image.case_image_url} alt={`${study.case_title} - Image ${index + 1}`} fill className="object-cover" data-ai-hint={image.hint} />
+                                      ) : (
+                                        <div className="flex items-center justify-center h-full">
+                                            <CameraOff className="h-12 w-12 text-muted-foreground" />
+                                        </div>
+                                      )}
                                     </div>
                                 </CarouselItem>
                             ))}
@@ -180,7 +192,7 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
         {/* AI Summary Section */}
         <Card>
           <CardHeader>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between flex-wrap gap-2">
                 <CardTitle className="font-headline text-lg flex items-center gap-2">
                   <Bot /> YUKTI's Analysis
                 </CardTitle>
@@ -190,6 +202,7 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
                             size="sm"
                             variant="outline"
                             onClick={handleReadAloud}
+                            disabled={!yuktiState.analysis?.summary}
                         >
                           {isPlaying ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
                           {isPlaying ? 'Stop' : 'Read Aloud'}
