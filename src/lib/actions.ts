@@ -1,7 +1,7 @@
 'use server';
 
 import { z } from 'zod';
-import { detectDuplicateIssues } from '@/ai/flows/detect-duplicate-issues';
+import { detectDuplicateIssuesTool } from '@/ai/flows/detect-duplicate-issues';
 import { revalidatePath } from 'next/cache';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, serverTimestamp } from 'firebase/firestore';
@@ -51,7 +51,7 @@ export async function submitIssue(
   const { description, location, ...issueData } = validatedFields.data;
 
   try {
-    const duplicateResult = await detectDuplicateIssues({
+    const duplicateResult = await detectDuplicateIssuesTool({
       location,
       description,
     });
