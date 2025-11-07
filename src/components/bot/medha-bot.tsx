@@ -21,7 +21,8 @@ import { Textarea } from '../ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { useUser, useFirestore } from '@/firebase';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
-import { collection } from 'firebase/firestore';
+import { collection, serverTimestamp } from 'firebase/firestore';
+import { cn } from '@/lib/utils';
 
 type Message = {
   id: string;
@@ -194,16 +195,17 @@ function FeedbackSection() {
     const { user } = useUser();
     const firestore = useFirestore();
     const [rating, setRating] = useState(0);
-    const [hoverRating, setHoverRating] = useState(0);
     const [feedbackText, setFeedbackText] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitted, setSubmitted] = useState(false);
+
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!feedbackText.trim() || rating === 0) {
+        if (!feedbackText.trim()) {
             toast({
                 title: "Incomplete Feedback",
-                description: "Please provide a rating and some text for your feedback.",
+                description: "Please provide some text for your feedback.",
                 variant: "destructive"
             });
             return;
@@ -214,20 +216,14 @@ function FeedbackSection() {
             user_id: user?.uid || 'anonymous',
             feedback_text: feedbackText,
             rating: rating,
-            timestamp: new Date(),
+            timestamp: serverTimestamp(),
         };
 
         try {
             if (!firestore) throw new Error("Firestore not available");
             const feedbacksCollection = collection(firestore, 'feedbacks');
             await addDocumentNonBlocking(feedbacksCollection, feedbackData);
-            toast({
-                title: "Feedback Submitted!",
-                description: "Thanks for your valuable feedback! We’ll make sure our team reviews it.",
-                variant: 'success'
-            });
-            setFeedbackText('');
-            setRating(0);
+            setSubmitted(true);
         } catch (error) {
             console.error("Error submitting feedback:", error);
              toast({
@@ -240,33 +236,47 @@ function FeedbackSection() {
         }
     };
 
+    if (submitted) {
+        return <p className="text-green-500 text-center mt-4">Thanks for your feedback! 🙏</p>;
+    }
+
     return (
-        <form onSubmit={handleSubmit} className="p-4 space-y-6">
-            <div className="space-y-2">
-                <label className="text-sm font-medium">Your Feedback</label>
-                <Textarea 
-                    placeholder="Please tell us your feedback or suggestions for improving India Insights."
-                    value={feedbackText}
-                    onChange={(e) => setFeedbackText(e.target.value)}
-                    className="min-h-[120px]"
-                />
+        <form onSubmit={handleSubmit} className="p-4 space-y-4 bg-card text-card-foreground rounded-xl shadow-lg border">
+             <div>
+                <h2 className="text-xl font-semibold text-primary mb-1">📝 Give Feedback</h2>
+                <p className="text-sm text-muted-foreground">Your thoughts help us improve India Insights.</p>
             </div>
-             <div className="space-y-2">
-                <label className="text-sm font-medium">Rate your experience</label>
-                <div className="flex items-center gap-1" onMouseLeave={() => setHoverRating(0)}>
-                    {[1, 2, 3, 4, 5].map((star) => (
-                        <Star
-                            key={star}
-                            className={`h-8 w-8 cursor-pointer transition-colors ${
-                                (hoverRating || rating) >= star ? 'text-yellow-400 fill-yellow-400' : 'text-muted-foreground/50'
-                            }`}
-                            onClick={() => setRating(star)}
-                            onMouseEnter={() => setHoverRating(star)}
-                        />
-                    ))}
-                </div>
+            <Textarea
+                placeholder="Type your feedback here..."
+                value={feedbackText}
+                onChange={(e) => setFeedbackText(e.target.value)}
+                className="w-full p-3 bg-background border-border rounded-lg"
+                rows={4}
+            />
+
+            <div className="flex items-center gap-2 mt-3">
+                <span className="text-sm text-muted-foreground">Rating:</span>
+                {[1, 2, 3, 4, 5].map((num) => (
+                    <button
+                        type="button"
+                        key={num}
+                        onClick={() => setRating(num)}
+                        className={cn("p-2 rounded-lg border text-lg transition-colors",
+                            rating >= num 
+                            ? "bg-primary text-primary-foreground border-primary" 
+                            : "bg-muted text-muted-foreground hover:bg-accent"
+                        )}
+                    >
+                        ⭐
+                    </button>
+                ))}
             </div>
-            <Button type="submit" className="w-full" disabled={isSubmitting}>
+
+            <Button
+                type="submit"
+                className="w-full font-semibold"
+                disabled={isSubmitting}
+            >
                 {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Submit Feedback
             </Button>
