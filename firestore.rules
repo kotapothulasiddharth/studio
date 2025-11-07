@@ -234,5 +234,18 @@ service cloud.firestore {
       allow create: if true; // Allow create for seeding
       allow update, delete: if false; // Admin-only
     }
+
+    /**
+     * @description Controls access to user feedback.
+     * @path /feedbacks/{feedbackId}
+     * @allow (create) Any user (including anonymous) can submit feedback.
+     * @deny (get, list, update, delete) No one can read or modify feedback directly.
+     * @principle Allows public write access for feedback submission.
+     */
+    match /feedbacks/{feedbackId} {
+      allow get, list, update, delete: if false;
+      allow create: if true;
+    }
   }
 }
+
