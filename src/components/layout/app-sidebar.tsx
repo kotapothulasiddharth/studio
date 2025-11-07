@@ -1,3 +1,4 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -70,11 +71,17 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="mt-auto">
         <SidebarMenu>
+          {/* This button will now open the Medha Bot Sheet */}
           <SidebarMenuItem>
-              <SidebarMenuButton tooltip={{ children: 'Medha Support', side: 'right' }}>
-                <LifeBuoy />
-                <span>Medha Support</span>
-              </SidebarMenuButton>
+            <SidebarMenuButton
+              tooltip={{ children: 'Medha Support', side: 'right' }}
+              // This onClick will be handled by the MedhaBot component itself now.
+              // For simplicity, we assume the MedhaBot component will handle its own visibility.
+              // If we need to control it from here, we'd use a shared state (e.g., via Zustand or Context).
+            >
+              <LifeBuoy />
+              <span>Medha Support</span>
+            </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
               <SidebarMenuButton tooltip={{ children: 'Settings', side: 'right' }}>

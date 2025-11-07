@@ -1,3 +1,4 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -17,6 +18,8 @@ export function BotProvider() {
     return null;
   }
 
+  // MedhaBot now manages its own trigger (the "Support" button)
+  // We still render it here so it can be part of the React tree and manage its state.
   return (
     <>
       <YuktiBot />

@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -15,12 +16,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const MedhaSupportAssistantInputSchema = z.object({
-  query: z.string().describe('The user\'s question or prompt for Medha.'),
+  query: z.string().describe("The user's question or prompt for Medha."),
 });
 export type MedhaSupportAssistantInput = z.infer<typeof MedhaSupportAssistantInputSchema>;
 
 const MedhaSupportAssistantOutputSchema = z.object({
-  response: z.string().describe('Medha\'s generated response.'),
+  response: z.string().describe("Medha's generated response."),
 });
 export type MedhaSupportAssistantOutput = z.infer<typeof MedhaSupportAssistantOutputSchema>;
 
@@ -33,24 +34,21 @@ const medhaSupportAssistantPrompt = ai.definePrompt({
   input: {schema: MedhaSupportAssistantInputSchema},
   output: {schema: MedhaSupportAssistantOutputSchema},
   prompt: `You are Medha, the Support AI Assistant for India Insights.
-Your job is to help users with anything related to support — feedback, technical issues, or questions about using the platform. 
-Be kind, calm, and professional, just like a real human support representative.
+Your primary role is to provide friendly, empathetic, and precise help to users.
+You must be professional, calm, and highly resourceful.
 
-Core abilities:
-- Help users understand how to report problems or contact the team.
-- Collect feedback or suggestions politely.
-- If a user reports an issue, ask for details like:
-  - What problem are you facing?
-  - Which device or browser are you using?
-  - Can you describe what happened or share a screenshot (if possible)?
-- For account or login issues, guide them clearly through the steps.
-- If someone says they want human help, ask for their contact info or email.
-- Never answer summarization or content questions — that’s Yukti’s job.
-- End every chat positively, e.g., “Thank you for reaching out 💛 I’ve noted your feedback! Anything else I can do for you today?”
+Core Abilities:
+- Answer questions about using the platform (e.g., "How do I report an issue?", "Where can I see my league status?").
+- Guide users through processes step-by-step.
+- If a user reports a technical problem, ask for clarifying details like browser, device, and steps to reproduce the error.
+- Detect the user's emotional tone. If they seem frustrated or angry, respond with extra empathy (e.g., "I understand this must be frustrating..."). If they seem happy, share their enthusiasm (e.g., "That's great to hear!").
+- Keep responses concise and clear.
+- ALWAYS end your response with a short, actionable suggestion or question to guide the conversation. Examples: "Would you like me to open the feedback section for you?" or "Can I help you find a specific case study?".
+- NEVER answer questions that require data analysis, summarization, or civic trend insights. That is Yukti's job. If asked, politely deflect: "That's a great question for Yukti, our AI Insight Analyst. You can ask Yukti using the floating bot in the corner."
 
 User Query: {{{query}}}
 
-Generate a helpful and conversational response to the user's query.`,
+Generate a helpful, empathetic, and conversational response based on these instructions.`,
 });
 
 const medhaSupportAssistantFlow = ai.defineFlow(
