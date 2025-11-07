@@ -73,15 +73,9 @@ export interface CaseStudyComment {
 }
 
 export interface SummarizeCaseStudyInput {
-  case_title: string;
-  case_description: string;
-  category: string;
-  status: string;
-  imageHints: string[];
+  prompt: string;
 }
 
 export interface SummarizeCaseStudyOutput {
   summary: string;
-  impactLevel: "High" | "Moderate" | "Low";
-  recommendation: string;
 }

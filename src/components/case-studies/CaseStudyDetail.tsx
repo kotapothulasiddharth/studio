@@ -23,12 +23,6 @@ const statusColors: Record<CaseStudy['status'], string> = {
     Solved: 'border-green-500/50 text-green-500 bg-green-500/10 hover:bg-green-500/20',
 };
 
-const impactColors: Record<NonNullable<SummarizeCaseStudyOutput['impactLevel']>, string> = {
-  High: 'border-red-500/50 text-red-500 bg-red-500/10',
-  Moderate: 'border-yellow-500/50 text-yellow-500 bg-yellow-500/10',
-  Low: 'border-green-500/50 text-green-500 bg-green-500/10',
-};
-
 type YuktiState = {
   status: 'idle' | 'loading' | 'success' | 'error';
   analysis?: SummarizeCaseStudyOutput;
@@ -57,14 +51,16 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
     if (!study) return;
     setYuktiState({ status: 'loading' });
     try {
-      const imageHints = study.images.map(img => img.hint);
-      const result = await summarizeCaseStudy({
-        case_title: study.case_title,
-        case_description: study.case_description,
-        category: study.category,
-        status: study.status,
-        imageHints: imageHints
-      });
+      const prompt = `
+        Summarise the following civic issue:
+        Title: ${study.case_title}
+        Category: ${study.category}
+        Description: ${study.case_description}
+        Reported by: ${study.contributors.join(', ')}
+        Date: ${format(new Date(study.created_at), 'dd MMM, yyyy')}
+        Status: ${study.status}
+      `;
+      const result = await summarizeCaseStudy({ prompt });
       setYuktiState({
         status: 'success',
         analysis: result,
@@ -245,20 +241,7 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
                       <div className="space-y-4">
                         <div>
                           <h4 className="font-semibold flex items-center gap-2 mb-2">📝 Summary</h4>
-                          <p className="whitespace-pre-line text-muted-foreground">{yuktiState.analysis.summary}</p>
-                        </div>
-                        <Separator />
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                           <div>
-                            <h4 className="font-semibold flex items-center gap-2 mb-2"><AlertTriangle /> Impact</h4>
-                            <Badge variant="outline" className={cn(impactColors[yuktiState.analysis.impactLevel!])}>
-                              {yuktiState.analysis.impactLevel} community impact
-                            </Badge>
-                          </div>
-                          <div>
-                            <h4 className="font-semibold flex items-center gap-2 mb-2"><Lightbulb /> Suggestion</h4>
-                            <p className="text-muted-foreground">{yuktiState.analysis.recommendation}</p>
-                          </div>
+                          <p className="whitespace-pre-line text-muted-foreground" dangerouslySetInnerHTML={{ __html: yuktiState.analysis.summary.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }}></p>
                         </div>
                       </div>
                      )}

@@ -2,9 +2,8 @@
 
 /**
  * @fileOverview A Genkit flow to summarize case studies.
- * This flow takes a case study's title and description and returns a short,
- * easy-to-understand summary suitable for the general public, along with
- * an impact analysis and recommendations.
+ * This flow takes a detailed prompt about a case study and returns a
+ * concise summary.
  *
  * @exports summarizeCaseStudy - The function to initiate the case study summarization.
  * @exports SummarizeCaseStudyInput - The input type for the function.
@@ -25,71 +24,32 @@ export async function summarizeCaseStudy(
 }
 
 const SummarizeCaseStudyInputSchema = z.object({
-  case_title: z.string().describe('The title of the case study.'),
-  case_description: z
-    .string()
-    .describe('The full description of the case study.'),
-  category: z.string().describe('The category of the issue.'),
-  status: z
-    .string()
-    .describe('The current status of the case (e.g., Under Review, Solved).'),
-  imageHints: z
-    .array(z.string())
-    .describe(
-      'A list of short descriptions for the images associated with the case study.'
-    ),
+  prompt: z.string().describe("A detailed prompt containing all information about the case study to be summarized."),
 });
 
 const SummarizeCaseStudyOutputSchema = z.object({
   summary: z.string().describe('The AI-generated summary of the case study.'),
-  impactLevel: z
-    .enum(['High', 'Moderate', 'Low'])
-    .describe("The AI-analyzed impact level of the issue."),
-  recommendation: z
-    .string()
-    .describe('The AI-generated recommendation for solving the issue.'),
 });
 
 const summarizeCaseStudyPrompt = ai.definePrompt({
   name: 'summarizeCaseStudyPrompt',
   input: {schema: SummarizeCaseStudyInputSchema},
   output: {schema: SummarizeCaseStudyOutputSchema},
-  prompt: `You are YUKTI, an AI assistant for the India Insights platform.
-Your task is to analyze a case study and provide a clear, multi-part overview for a citizen.
+  prompt: `You are YUKTI, an AI Insight Analyst for the INDIA INSIGHTS platform.
+Your task is to analyze the provided case study information and generate a concise, visually structured summary in 3-5 short paragraphs.
 
-**Instructions:**
+The summary should cover:
+- Problem overview
+- Impact on citizens
+- Government response or existing schemes
+- Suggested solutions or insights
 
-1.  **Summarize the Issue:**
-    *   Read the case data: Title, Category, Description, and Status.
-    *   Write a 3-4 line summary in simple, easy-to-understand language. Focus on the main issue, its cause, and its impact.
-    *   If images are mentioned, incorporate their descriptions naturally (e.g., "The attached photos show...").
-    *   Keep the tone factual, neutral, and civic-oriented. Do not use technical words.
-    *   This will be the value for the 'summary' field.
+Please bold important civic terms like "waste management", "municipal authority", etc.
 
-2.  **Analyze Impact:**
-    *   Based on the description, category, and potential effect on citizens, determine the impact level.
-    *   Assign one of a ', "Moderate", or "Low".
+Case Study Information:
+{{{prompt}}}
 
-3.  **Generate a Recommendation:**
-    *   Provide a short, practical suggestion on how the issue could be addressed or what the next steps might be.
-    *   This will be the value for the 'recommendation' field.
-
-**Case Study Data:**
-
-*   **Title:** {{{case_title}}}
-*   **Category:** {{{category}}}
-*   **Status:** {{{status}}}
-*   **Description:** {{{case_description}}}
-*   **Image Hints:**
-    {{#if imageHints}}
-      {{#each imageHints}}
-      - {{{this}}}
-      {{/each}}
-    {{else}}
-      No images provided.
-    {{/if}}
-
-Generate the full analysis based on these instructions.
+Generate the summary based on these instructions.
 `,
 });
 
