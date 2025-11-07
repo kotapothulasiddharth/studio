@@ -2,6 +2,8 @@
 
 import { ThemeProvider } from '@/components/theme-provider';
 import { ClientOnly } from './client-only';
+import { FirebaseClientProvider } from '@/firebase';
+import { MedhaBotProvider } from '@/context/medha-bot-context';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -12,7 +14,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
       disableTransitionOnChange
     >
       <ClientOnly>
-        {children}
+        <FirebaseClientProvider>
+          <MedhaBotProvider>
+            {children}
+          </MedhaBotProvider>
+        </FirebaseClientProvider>
       </ClientOnly>
     </ThemeProvider>
   );
