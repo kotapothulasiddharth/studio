@@ -10,7 +10,6 @@ import type { CaseStudy } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { format } from 'date-fns';
 import { summarizeCaseStudy, type SummarizeCaseStudyOutput } from '@/ai/flows/summarize-case-study-flow';
-import { textToSpeech } from '@/ai/flows/text-to-speech-flow';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '../ui/scroll-area';
@@ -35,12 +34,6 @@ type YuktiState = {
   errorMessage?: string;
 }
 
-type AudioState = {
-    status: 'idle' | 'loading' | 'success' | 'error';
-    audioDataUri?: string;
-    isPlaying: boolean;
-}
-
 interface CaseStudyDetailProps {
   study: CaseStudy;
   onBack: () => void;
@@ -48,9 +41,17 @@ interface CaseStudyDetailProps {
 
 export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
   const [yuktiState, setYuktiState] = useState<YuktiState>({ status: 'idle' });
-  const [audioState, setAudioState] = useState<AudioState>({ status: 'idle', isPlaying: false });
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
+  useEffect(() => {
+    // Cleanup speechSynthesis on component unmount
+    return () => {
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
 
   const handleGenerateSummary = async () => {
     if (!study) return;
@@ -74,36 +75,25 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
     }
   };
 
-  const handleReadAloud = async () => {
-    if (audioState.status === 'success' && audioState.audioDataUri) {
-        // If audio is already loaded, just play/pause
-        if (audioRef.current) {
-            if (audioState.isPlaying) {
-                audioRef.current.pause();
-            } else {
-                audioRef.current.play();
-            }
-        }
-        return;
-    }
-    
+  const handleReadAloud = () => {
     if (!yuktiState.analysis?.summary) return;
-    setAudioState({ status: 'loading', isPlaying: false });
 
-    try {
-        const result = await textToSpeech(yuktiState.analysis.summary);
-        setAudioState(prev => ({ ...prev, status: 'success', audioDataUri: result.audio }));
-    } catch (error) {
-        console.error("Error generating speech:", error);
-        setAudioState(prev => ({...prev, status: 'error'}));
+    if (isPlaying) {
+      window.speechSynthesis.cancel();
+      setIsPlaying(false);
+    } else {
+      const synth = window.speechSynthesis;
+      const utter = new SpeechSynthesisUtterance(yuktiState.analysis.summary);
+      utter.lang = "en-IN";
+      utter.rate = 1.0;
+      utter.onstart = () => setIsPlaying(true);
+      utter.onend = () => setIsPlaying(false);
+      utter.onerror = () => setIsPlaying(false);
+      utteranceRef.current = utter;
+      synth.speak(utter);
     }
-  }
+  };
 
-  useEffect(() => {
-    if (audioState.status === 'success' && audioState.audioDataUri && audioRef.current) {
-        audioRef.current.play();
-    }
-  }, [audioState.status, audioState.audioDataUri]);
 
   return (
     <ScrollArea className="h-screen">
@@ -200,14 +190,9 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
                             size="sm"
                             variant="outline"
                             onClick={handleReadAloud}
-                            disabled={audioState.status === 'loading'}
                         >
-                            {audioState.status === 'loading' ? (
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            ) : (
-                                audioState.isPlaying ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />
-                            )}
-                            Read Aloud
+                          {isPlaying ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
+                          {isPlaying ? 'Stop' : 'Read Aloud'}
                         </Button>
                     )}
                     <Button size="sm" onClick={handleGenerateSummary} disabled={yuktiState.status === 'loading'}>
@@ -274,16 +259,6 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
         <CaseStudyComments caseStudyId={study.case_id} />
       </div>
 
-       {audioState.audioDataUri && (
-        <audio 
-            ref={audioRef} 
-            src={audioState.audioDataUri} 
-            onPlay={() => setAudioState(prev => ({...prev, isPlaying: true}))}
-            onPause={() => setAudioState(prev => ({...prev, isPlaying: false}))}
-            onEnded={() => setAudioState(prev => ({...prev, isPlaying: false}))}
-            className="hidden"
-        />
-       )}
     </ScrollArea>
   );
 }
