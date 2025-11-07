@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 export interface Issue {
   id: string;
   title: string;
@@ -72,3 +74,11 @@ export interface CaseStudyComment {
   date: Date;
   text: string;
 }
+
+export const TextToSpeechInputSchema = z.string();
+export type TextToSpeechInput = z.infer<typeof TextToSpeechInputSchema>;
+
+export const TextToSpeechOutputSchema = z.object({
+  audio: z.string().describe('The base64 encoded WAV audio data URI.'),
+});
+export type TextToSpeechOutput = z.infer<typeof TextToSpeechOutputSchema>;

@@ -5,22 +5,12 @@
  * This flow takes a string of text and returns an audio representation in WAV format.
  *
  * @exports textToSpeech - The function to initiate the text-to-speech conversion.
- * @exports TextToSpeechInput - The input type for the function.
- * @exports TextToSpeechOutput - The output type for the function.
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
 import wav from 'wav';
 import { googleAI } from '@genkit-ai/google-genai';
-
-export const TextToSpeechInputSchema = z.string();
-export type TextToSpeechInput = z.infer<typeof TextToSpeechInputSchema>;
-
-export const TextToSpeechOutputSchema = z.object({
-  audio: z.string().describe('The base64 encoded WAV audio data URI.'),
-});
-export type TextToSpeechOutput = z.infer<typeof TextToSpeechOutputSchema>;
+import { TextToSpeechInput, TextToSpeechInputSchema, TextToSpeechOutput, TextToSpeechOutputSchema } from '@/lib/types';
 
 export async function textToSpeech(
   input: TextToSpeechInput
