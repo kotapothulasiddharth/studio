@@ -59,8 +59,8 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
     try {
       const imageHints = study.images.map(img => img.hint);
       const result = await summarizeCaseStudy({
-        title: study.title,
-        description: study.description,
+        case_title: study.case_title,
+        case_description: study.case_description,
         category: study.category,
         status: study.status,
         imageHints: imageHints
@@ -111,7 +111,7 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
             <p className="text-sm font-mono text-muted-foreground">Case ID: {study.case_id}</p>
             <Badge variant="outline" className={statusColors[study.status]}>{study.status}</Badge>
           </div>
-          <h1 className="text-3xl font-headline font-bold">{study.title}</h1>
+          <h1 className="text-3xl font-headline font-bold">{study.case_title}</h1>
           <p className="text-muted-foreground">
             Reported by: {study.contributors.slice(0,2).join(', ')} | Date: {format(new Date(study.created_at), 'dd MMM, yyyy')}
           </p>
@@ -124,7 +124,7 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
               <CardTitle className="font-headline text-xl">Problem Details</CardTitle>
           </CardHeader>
           <CardContent>
-              <p className="leading-relaxed whitespace-pre-line">{study.description}</p>
+              <p className="leading-relaxed whitespace-pre-line">{study.case_description}</p>
               <div className="mt-4">
                 <Badge variant="secondary">{study.category}</Badge>
               </div>
@@ -143,7 +143,7 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
                             {study.images.map((image, index) => (
                                 <CarouselItem key={index}>
                                     <div className="relative aspect-video w-full rounded-lg overflow-hidden border">
-                                        <Image src={image.url} alt={`${study.title} - Image ${index + 1}`} fill className="object-cover" data-ai-hint={image.hint} />
+                                        <Image src={image.case_image_url} alt={`${study.case_title} - Image ${index + 1}`} fill className="object-cover" data-ai-hint={image.hint} />
                                     </div>
                                 </CarouselItem>
                             ))}

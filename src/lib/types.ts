@@ -36,18 +36,17 @@ export interface Poll {
 }
 
 export interface CaseStudy {
-  id?: string; // Optional because it's the doc ID in Firestore
   case_id: string;
-  title: string;
+  case_title: string;
   location: string;
   category: string;
   status: 'Under Review' | 'Solved' | 'Pending';
-  description: string;
+  case_description: string;
   problem_summary: string;
   issues_raised_total: number;
   issues_raised_this_year: number;
   impact_statistics: { label: string; value: string }[];
-  images: { url: string; hint: string }[];
+  images: { case_image_url: string; hint: string }[];
   videos?: string[];
   solutions_taken: string;
   contributors: string[];
@@ -71,4 +70,18 @@ export interface CaseStudyComment {
   };
   date: Date;
   text: string;
+}
+
+export interface SummarizeCaseStudyInput {
+  case_title: string;
+  case_description: string;
+  category: string;
+  status: string;
+  imageHints: string[];
+}
+
+export interface SummarizeCaseStudyOutput {
+  summary: string;
+  impactLevel: "High" | "Moderate" | "Low";
+  recommendation: string;
 }

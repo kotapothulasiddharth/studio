@@ -10,14 +10,13 @@ const findImage = (id: string) => {
   return { imageUrl: found.imageUrl, imageHint: found.imageHint };
 };
 
-export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
+export const CASE_STUDIES: Omit<CaseStudy, 'case_id'>[] = [
   {
-    case_id: "CS001",
-    title: "The Plastic Waste Crisis in Mumbai's Slums",
+    case_title: "The Plastic Waste Crisis in Mumbai's Slums",
     location: "Mumbai, Maharashtra",
     category: "Waste Management",
     status: "Under Review",
-    description: "For years, plastic waste has been a growing problem in Mumbai's coastal areas and slums. The lack of segregation, poor waste disposal systems, and rising consumption have caused flooding, pollution, and severe health hazards for local communities.",
+    case_description: "For years, plastic waste has been a growing problem in Mumbai's coastal areas and slums. The lack of segregation, poor waste disposal systems, and rising consumption have caused flooding, pollution, and severe health hazards for local communities.",
     problem_summary: "Plastic accumulation in Mumbai's waterways and slums is affecting marine life, increasing waterborne diseases, and significantly reducing the quality of living.",
     issues_raised_total: 582,
     issues_raised_this_year: 76,
@@ -28,7 +27,7 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
       { label: "Recycling Rate", value: "<15%" }
     ],
     images: [{
-      url: findImage('case-study-mumbai-plastic').imageUrl,
+      case_image_url: findImage('case-study-mumbai-plastic').imageUrl,
       hint: findImage('case-study-mumbai-plastic').imageHint
     }],
     videos: [],
@@ -51,12 +50,11 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
     }
   },
   {
-    case_id: "CS002",
-    title: "Reviving the Yamuna: Delhi's Fight Against Water Pollution",
+    case_title: "Reviving the Yamuna: Delhi's Fight Against Water Pollution",
     location: "New Delhi, India",
     category: "Water Pollution",
     status: "Pending",
-    description: "Industrial discharge, untreated sewage, and agricultural runoff have turned the Yamuna River into one of the most polluted waterways in India, posing a severe threat to ecosystems and public health.",
+    case_description: "Industrial discharge, untreated sewage, and agricultural runoff have turned the Yamuna River into one of the most polluted waterways in India, posing a severe threat to ecosystems and public health.",
     problem_summary: "Toxic foam and high levels of contaminants in the Yamuna impact aquatic life, make water unsafe for consumption, and affect millions who depend on it.",
     issues_raised_total: 2300,
     issues_raised_this_year: 250,
@@ -67,7 +65,7 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
       { label: "Aquatic Life", value: "Critically low" }
     ],
     images: [{
-      url: findImage('case-study-yamuna-water').imageUrl,
+      case_image_url: findImage('case-study-yamuna-water').imageUrl,
       hint: findImage('case-study-yamuna-water').imageHint
     }],
     videos: [],
@@ -87,12 +85,11 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
     }
   },
   {
-    case_id: "CS003",
-    title: "Delhi's Battle with Hazardous Air Quality",
+    case_title: "Delhi's Battle with Hazardous Air Quality",
     location: "New Delhi, India",
     category: "Air Pollution",
     status: "Solved",
-    description: "A combination of vehicular emissions, industrial pollution, construction dust, and seasonal crop burning makes Delhi one of the world's most polluted cities, especially during winter.",
+    case_description: "A combination of vehicular emissions, industrial pollution, construction dust, and seasonal crop burning makes Delhi one of the world's most polluted cities, especially during winter.",
     problem_summary: "Extremely high levels of PM2.5 and PM10 particles lead to severe respiratory illnesses, reduced visibility, and a significant drop in overall quality of life.",
     issues_raised_total: 4500,
     issues_raised_this_year: 600,
@@ -103,7 +100,7 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
         { label: "Odd-Even Scheme", value: "Implemented" }
     ],
     images: [{
-      url: findImage('case-study-delhi-air').imageUrl,
+      case_image_url: findImage('case-study-delhi-air').imageUrl,
       hint: findImage('case-study-delhi-air').imageHint
     }],
     videos: [],
@@ -122,12 +119,11 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
     }
   },
   {
-    case_id: "CS004",
-    title: "Urban Flooding in Chennai: A Man-Made Disaster",
+    case_title: "Urban Flooding in Chennai: A Man-Made Disaster",
     location: "Chennai, Tamil Nadu",
     category: "Urban Flooding",
     status: "Under Review",
-    description: "Rapid urbanization, encroachment on wetlands and floodplains, and an outdated drainage system have made Chennai highly vulnerable to severe flooding during monsoon seasons.",
+    case_description: "Rapid urbanization, encroachment on wetlands and floodplains, and an outdated drainage system have made Chennai highly vulnerable to severe flooding during monsoon seasons.",
     problem_summary: "Annual floods displace thousands, disrupt economic activity, and lead to widespread property damage and health crises due to water contamination.",
     issues_raised_total: 1200,
     issues_raised_this_year: 150,
@@ -138,7 +134,7 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
         { label: "Affected Areas", value: "Widespread" }
     ],
     images: [{
-      url: findImage('case-study-chennai-floods').imageUrl,
+      case_image_url: findImage('case-study-chennai-floods').imageUrl,
       hint: findImage('case-study-chennai-floods').imageHint
     }],
     videos: [],
@@ -157,12 +153,11 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
     }
   },
   {
-    case_id: "CS005",
-    title: "Protecting the Aravalli Range from Deforestation",
+    case_title: "Protecting the Aravalli Range from Deforestation",
     location: "Aravalli Range, Haryana & Rajasthan",
     category: "Deforestation",
     status: "Pending",
-    description: "Illegal mining and unchecked urbanization are causing rapid deforestation in the Aravalli Range, one of the world's oldest fold mountains, which acts as a crucial green lung for North India.",
+    case_description: "Illegal mining and unchecked urbanization are causing rapid deforestation in the Aravalli Range, one of the world's oldest fold mountains, which acts as a crucial green lung for North India.",
     problem_summary: "Loss of biodiversity, increased air pollution in surrounding cities, and depletion of the water table are direct consequences of the destruction of the Aravalli forest cover.",
     issues_raised_total: 750,
     issues_raised_this_year: 90,
@@ -173,7 +168,7 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
         { label: "Water Table", value: "Depleting" }
     ],
     images: [{
-      url: findImage('case-study-aravalli-deforestation').imageUrl,
+      case_image_url: findImage('case-study-aravalli-deforestation').imageUrl,
       hint: findImage('case-study-aravalli-deforestation').imageHint
     }],
     videos: [],
@@ -192,12 +187,11 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
     }
   },
   {
-    case_id: "CS006",
-    title: "Bengaluru's E-Waste Challenge",
+    case_title: "Bengaluru's E-Waste Challenge",
     location: "Bengaluru, Karnataka",
     category: "E-Waste Management",
     status: "Under Review",
-    description: "As India's Silicon Valley, Bengaluru generates enormous amounts of electronic waste. The informal recycling sector handles most of it, using hazardous methods that pollute the environment and harm workers.",
+    case_description: "As India's Silicon Valley, Bengaluru generates enormous amounts of electronic waste. The informal recycling sector handles most of it, using hazardous methods that pollute the environment and harm workers.",
     problem_summary: "Toxic materials like lead, mercury, and cadmium from e-waste are contaminating soil and water, leading to severe long-term health problems for informal recyclers.",
     issues_raised_total: 980,
     issues_raised_this_year: 120,
@@ -208,7 +202,7 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
         { label: "Contaminated Sites", value: "Multiple" }
     ],
     images: [{
-      url: findImage('case-study-bengaluru-ewaste').imageUrl,
+      case_image_url: findImage('case-study-bengaluru-ewaste').imageUrl,
       hint: findImage('case-study-bengaluru-ewaste').imageHint
     }],
     videos: [],
@@ -227,12 +221,11 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
     }
   },
   {
-    case_id: "CS007",
-    title: "Swachh Bharat Abhiyan: Revolutionizing Rural Sanitation",
+    case_title: "Swachh Bharat Abhiyan: Revolutionizing Rural Sanitation",
     location: "Rural India",
     category: "Sanitation & Hygiene",
     status: "Solved",
-    description: "Launched in 2014, the Swachh Bharat Abhiyan (Clean India Mission) aimed to eliminate open defecation and improve solid waste management across rural India.",
+    case_description: "Launched in 2014, the Swachh Bharat Abhiyan (Clean India Mission) aimed to eliminate open defecation and improve solid waste management across rural India.",
     problem_summary: "Lack of access to toilets in rural areas led to widespread open defecation, causing waterborne diseases, and posing safety risks, especially for women and children.",
     issues_raised_total: 10000,
     issues_raised_this_year: 500,
@@ -243,7 +236,7 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
         { label: "Disease Reduction", value: "Notable" }
     ],
     images: [{
-      url: findImage('case-study-swachh-bharat-sanitation').imageUrl,
+      case_image_url: findImage('case-study-swachh-bharat-sanitation').imageUrl,
       hint: findImage('case-study-swachh-bharat-sanitation').imageHint
     }],
     videos: [],
@@ -262,12 +255,11 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
     }
   },
   {
-    case_id: "CS008",
-    title: "Gujarat's Solar Power Success Story",
+    case_title: "Gujarat's Solar Power Success Story",
     location: "Gujarat, India",
     category: "Renewable Energy",
     status: "Solved",
-    description: "Gujarat has emerged as a leader in solar energy in India, leveraging its sunny climate and policy incentives to build large-scale solar parks and rooftop solar projects.",
+    case_description: "Gujarat has emerged as a leader in solar energy in India, leveraging its sunny climate and policy incentives to build large-scale solar parks and rooftop solar projects.",
     problem_summary: "High dependence on fossil fuels was leading to rising carbon emissions and energy insecurity. A shift to renewable energy was needed to ensure sustainable growth.",
     issues_raised_total: 250,
     issues_raised_this_year: 40,
@@ -278,7 +270,7 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
         { label: "Investment", value: "Billions" }
     ],
     images: [{
-      url: findImage('case-study-gujarat-solar').imageUrl,
+      case_image_url: findImage('case-study-gujarat-solar').imageUrl,
       hint: findImage('case-study-gujarat-solar').imageHint
     }],
     videos: [],
@@ -297,12 +289,11 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
     }
   },
   {
-    case_id: "CS009",
-    title: "Ghazipur Landfill: A Mountain of Waste",
+    case_title: "Ghazipur Landfill: A Mountain of Waste",
     location: "New Delhi, India",
     category: "Waste Management",
     status: "Pending",
-    description: "The Ghazipur landfill is a massive dumpsite that has exceeded its capacity decades ago. It frequently catches fire, releasing toxic smoke and polluting the surrounding environment.",
+    case_description: "The Ghazipur landfill is a massive dumpsite that has exceeded its capacity decades ago. It frequently catches fire, releasing toxic smoke and polluting the surrounding environment.",
     problem_summary: "The landfill is a major source of air and water pollution, poses a constant fire hazard, and is a symbol of India's urban waste management crisis.",
     issues_raised_total: 3200,
     issues_raised_this_year: 400,
@@ -313,7 +304,7 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
         { label: "Fires/Year", value: "Frequent" }
     ],
     images: [{
-      url: findImage('case-study-landfill-management').imageUrl,
+      case_image_url: findImage('case-study-landfill-management').imageUrl,
       hint: findImage('case-study-landfill-management').imageHint
     }],
     videos: [],
@@ -332,3 +323,8 @@ export const CASE_STUDIES: Omit<CaseStudy, 'id'>[] = [
     }
   }
 ];
+
+// Add case_id to each study
+CASE_STUDIES.forEach((study, index) => {
+  (study as CaseStudy).case_id = `CS${(index + 1).toString().padStart(3, '0')}`;
+});

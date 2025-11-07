@@ -3,13 +3,14 @@ import { Firestore, collection, writeBatch, doc } from 'firebase/firestore';
 import { CASE_STUDIES } from './case-studies-data';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
+import { CaseStudy } from './types';
 
 export async function seedCaseStudies(db: Firestore) {
   const caseStudiesCollection = collection(db, 'case-studies');
   const batch = writeBatch(db);
 
   CASE_STUDIES.forEach(study => {
-    const docRef = doc(caseStudiesCollection, study.case_id);
+    const docRef = doc(caseStudiesCollection, (study as CaseStudy).case_id);
 
     const dataToSet = {
       ...study,

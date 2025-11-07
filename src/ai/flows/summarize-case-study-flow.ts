@@ -13,28 +13,42 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-
-const SummarizeCaseStudyInputSchema = z.object({
-  title: z.string().describe("The title of the case study."),
-  description: z.string().describe("The full description of the case study."),
-  category: z.string().describe("The category of the issue."),
-  status: z.string().describe("The current status of the case (e.g., Under Review, Solved)."),
-  imageHints: z.array(z.string()).describe("A list of short descriptions for the images associated with the case study.")
-});
-export type SummarizeCaseStudyInput = z.infer<typeof SummarizeCaseStudyInputSchema>;
-
-const SummarizeCaseStudyOutputSchema = z.object({
-  summary: z.string().describe('The AI-generated summary of the case study.'),
-  impactLevel: z.enum(["High", "Moderate", "Low"]).describe("The AI-analyzed impact level of the issue."),
-  recommendation: z.string().describe("The AI-generated recommendation for solving the issue."),
-});
-export type SummarizeCaseStudyOutput = z.infer<typeof SummarizeCaseStudyOutputSchema>;
+import {
+  SummarizeCaseStudyInput,
+  SummarizeCaseStudyOutput,
+} from '@/lib/types';
 
 export async function summarizeCaseStudy(
   input: SummarizeCaseStudyInput
 ): Promise<SummarizeCaseStudyOutput> {
   return summarizeCaseStudyFlow(input);
 }
+
+const SummarizeCaseStudyInputSchema = z.object({
+  case_title: z.string().describe('The title of the case study.'),
+  case_description: z
+    .string()
+    .describe('The full description of the case study.'),
+  category: z.string().describe('The category of the issue.'),
+  status: z
+    .string()
+    .describe('The current status of the case (e.g., Under Review, Solved).'),
+  imageHints: z
+    .array(z.string())
+    .describe(
+      'A list of short descriptions for the images associated with the case study.'
+    ),
+});
+
+const SummarizeCaseStudyOutputSchema = z.object({
+  summary: z.string().describe('The AI-generated summary of the case study.'),
+  impactLevel: z
+    .enum(['High', 'Moderate', 'Low'])
+    .describe("The AI-analyzed impact level of the issue."),
+  recommendation: z
+    .string()
+    .describe('The AI-generated recommendation for solving the issue.'),
+});
 
 const summarizeCaseStudyPrompt = ai.definePrompt({
   name: 'summarizeCaseStudyPrompt',
@@ -62,10 +76,10 @@ Your task is to analyze a case study and provide a clear, multi-part overview fo
 
 **Case Study Data:**
 
-*   **Title:** {{{title}}}
+*   **Title:** {{{case_title}}}
 *   **Category:** {{{category}}}
 *   **Status:** {{{status}}}
-*   **Description:** {{{description}}}
+*   **Description:** {{{case_description}}}
 *   **Image Hints:**
     {{#if imageHints}}
       {{#each imageHints}}

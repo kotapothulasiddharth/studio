@@ -87,13 +87,13 @@ export default function CaseStudiesPage() {
       <div className="grid grid-cols-1 gap-8">
         {isLoading && [...Array(3)].map((_, i) => <CaseStudyCardSkeleton key={i} />)}
         {caseStudies?.map((study) => (
-          <Card key={study.id} className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-primary/50 group cursor-pointer" onClick={() => setSelectedStudy(study)}>
+          <Card key={study.case_id} className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-primary/50 group cursor-pointer" onClick={() => setSelectedStudy(study)}>
             <div className="grid md:grid-cols-12">
               <div className="md:col-span-4 lg:col-span-3">
                 <div className="relative h-48 md:h-full w-full">
                   <Image
-                    src={study.images[0].url}
-                    alt={study.title}
+                    src={study.images[0].case_image_url}
+                    alt={study.case_title}
                     fill
                     className="object-cover"
                     data-ai-hint={study.images[0].hint}
@@ -106,7 +106,7 @@ export default function CaseStudiesPage() {
                       <Badge variant="secondary" className="mb-2 w-fit">{study.category}</Badge>
                       <Badge variant="outline" className={statusColors[study.status]}>{study.status}</Badge>
                     </div>
-                    <CardTitle className="font-headline text-xl mb-1">{study.title}</CardTitle>
+                    <CardTitle className="font-headline text-xl mb-1">{study.case_title}</CardTitle>
                     <CardDescription>{study.location}</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -138,7 +138,7 @@ export default function CaseStudiesPage() {
           {selectedStudy && (
             <>
               <SheetHeader className="p-6">
-                <SheetTitle className="sr-only">{selectedStudy.title}</SheetTitle>
+                <SheetTitle className="sr-only">{selectedStudy.case_title}</SheetTitle>
                 <SheetDescription className="sr-only">Details for case study {selectedStudy.case_id}</SheetDescription>
               </SheetHeader>
               <CaseStudyDetail study={selectedStudy} onBack={() => setSelectedStudy(null)} />
