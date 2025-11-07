@@ -1,3 +1,4 @@
+
 import type { CaseStudy } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
