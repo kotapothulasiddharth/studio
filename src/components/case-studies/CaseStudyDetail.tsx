@@ -1,16 +1,16 @@
-
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Camera, ChevronsLeft, Bot, Sparkles, Loader2, Video, AlertTriangle, Lightbulb } from 'lucide-react';
+import { Camera, ChevronsLeft, Bot, Sparkles, Loader2, Video, AlertTriangle, Lightbulb, Play, Pause } from 'lucide-react';
 import type { CaseStudy } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { format } from 'date-fns';
 import { summarizeCaseStudy, type SummarizeCaseStudyOutput } from '@/ai/flows/summarize-case-study-flow';
+import { textToSpeech } from '@/ai/flows/text-to-speech-flow';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '../ui/scroll-area';
@@ -35,6 +35,12 @@ type YuktiState = {
   errorMessage?: string;
 }
 
+type AudioState = {
+    status: 'idle' | 'loading' | 'success' | 'error';
+    audioDataUri?: string;
+    isPlaying: boolean;
+}
+
 interface CaseStudyDetailProps {
   study: CaseStudy;
   onBack: () => void;
@@ -42,6 +48,9 @@ interface CaseStudyDetailProps {
 
 export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
   const [yuktiState, setYuktiState] = useState<YuktiState>({ status: 'idle' });
+  const [audioState, setAudioState] = useState<AudioState>({ status: 'idle', isPlaying: false });
+  const audioRef = useRef<HTMLAudioElement>(null);
+
 
   const handleGenerateSummary = async () => {
     if (!study) return;
@@ -64,6 +73,37 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
       setYuktiState({ status: 'error', errorMessage: "Sorry, I couldn't generate a summary right now." });
     }
   };
+
+  const handleReadAloud = async () => {
+    if (audioState.status === 'success' && audioState.audioDataUri) {
+        // If audio is already loaded, just play/pause
+        if (audioRef.current) {
+            if (audioState.isPlaying) {
+                audioRef.current.pause();
+            } else {
+                audioRef.current.play();
+            }
+        }
+        return;
+    }
+    
+    if (!yuktiState.analysis?.summary) return;
+    setAudioState({ status: 'loading', isPlaying: false });
+
+    try {
+        const result = await textToSpeech(yuktiState.analysis.summary);
+        setAudioState(prev => ({ ...prev, status: 'success', audioDataUri: result.audio }));
+    } catch (error) {
+        console.error("Error generating speech:", error);
+        setAudioState(prev => ({...prev, status: 'error'}));
+    }
+  }
+
+  useEffect(() => {
+    if (audioState.status === 'success' && audioState.audioDataUri && audioRef.current) {
+        audioRef.current.play();
+    }
+  }, [audioState.status, audioState.audioDataUri]);
 
   return (
     <ScrollArea className="h-screen">
@@ -150,17 +190,36 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
         {/* AI Summary Section */}
         <Card>
           <CardHeader>
-            <CardTitle className="font-headline text-lg flex items-center justify-between">
-              <span className="flex items-center gap-2"><Bot /> YUKTI Analysis</span>
-              <Button size="sm" onClick={handleGenerateSummary} disabled={yuktiState.status === 'loading'}>
-                {yuktiState.status === 'loading' ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                ) : (
-                  <Sparkles className="mr-2 h-4 w-4" />
-                )}
-                Analyse with YUKTI
-              </Button>
-            </CardTitle>
+            <div className="flex items-center justify-between">
+                <CardTitle className="font-headline text-lg flex items-center gap-2">
+                  <Bot /> YUKTI's Analysis
+                </CardTitle>
+                <div className="flex items-center gap-2">
+                    {yuktiState.status === 'success' && (
+                        <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={handleReadAloud}
+                            disabled={audioState.status === 'loading'}
+                        >
+                            {audioState.status === 'loading' ? (
+                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            ) : (
+                                audioState.isPlaying ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />
+                            )}
+                            Read Aloud
+                        </Button>
+                    )}
+                    <Button size="sm" onClick={handleGenerateSummary} disabled={yuktiState.status === 'loading'}>
+                        {yuktiState.status === 'loading' ? (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        ) : (
+                        <Sparkles className="mr-2 h-4 w-4" />
+                        )}
+                        Analyse with YUKTI
+                    </Button>
+                </div>
+            </div>
           </CardHeader>
           {yuktiState.status !== 'idle' && (
              <CardContent>
@@ -173,7 +232,7 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
                   <div className="rounded-lg p-3 text-sm w-full bg-muted">
                      {yuktiState.status === 'loading' && (
                        <div className="space-y-2">
-                        <p className="text-muted-foreground italic">I’ll summarise it for you…</p>
+                        <p className="text-muted-foreground italic">YUKTI is analyzing this case...</p>
                          <div className="flex items-center gap-1.5">
                             <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse [animation-delay:-0.3s]"></span>
                             <span className="h-2 w-2 bg-muted-foreground/50 rounded-full animate-pulse [animation-delay:-0.15s]"></span>
@@ -214,6 +273,17 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
         {/* Comments Section */}
         <CaseStudyComments caseStudyId={study.case_id} />
       </div>
+
+       {audioState.audioDataUri && (
+        <audio 
+            ref={audioRef} 
+            src={audioState.audioDataUri} 
+            onPlay={() => setAudioState(prev => ({...prev, isPlaying: true}))}
+            onPause={() => setAudioState(prev => ({...prev, isPlaying: false}))}
+            onEnded={() => setAudioState(prev => ({...prev, isPlaying: false}))}
+            className="hidden"
+        />
+       )}
     </ScrollArea>
   );
 }
