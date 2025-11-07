@@ -22,6 +22,7 @@ import {
   Bot,
   Vote,
   BookText,
+  LifeBuoy,
 } from 'lucide-react';
 import { useSidebar } from '@/components/ui/sidebar';
 
@@ -70,9 +71,9 @@ export function AppSidebar() {
       <SidebarFooter className="mt-auto">
         <SidebarMenu>
           <SidebarMenuItem>
-              <SidebarMenuButton tooltip={{ children: 'YUKTI Assistant', side: 'right' }}>
-                <Bot />
-                <span>YUKTI Assistant</span>
+              <SidebarMenuButton tooltip={{ children: 'Medha Support', side: 'right' }}>
+                <LifeBuoy />
+                <span>Medha Support</span>
               </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>

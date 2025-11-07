@@ -15,7 +15,7 @@ import { Input } from '@/components/ui/input';
 import { Bot, User, Send, Loader2 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { medhaSupportAssistant } from '@/ai/flows/medha-support-assistant';
+import { yuktiAssistant } from '@/ai/flows/yukti-assistant-flow';
 
 type Message = {
   id: string;
@@ -28,24 +28,22 @@ const initialMessages: Message[] = [
   {
     id: 'init-1',
     sender: 'bot',
-    text: 'Hey there 👋 I’m Medha — your friendly support assistant at India Insights! I can help you share feedback, fix issues, or guide you through our features. What would you like help with today?',
+    text: 'Hello! I am Yukti, your AI Insight Analyst. I can help you understand civic data, summarize reports, and identify trends. What would you like to know?',
   },
   {
     id: 'init-2',
     sender: 'bot',
     text: (
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline">Report an issue 🧾</Button>
-        <Button size="sm" variant="outline">Give feedback 💭</Button>
-        <Button size="sm" variant="outline">Contact support team 📞</Button>
-        <Button size="sm" variant="outline">How to use the app ❓</Button>
-        <Button size="sm" variant="outline">Back to Home 🏠</Button>
+        <Button size="sm" variant="outline">Top issues in Delhi?</Button>
+        <Button size="sm" variant="outline">Summarize the plastic waste crisis</Button>
+        <Button size="sm" variant="outline">Show me resolved issues</Button>
       </div>
     ),
   },
 ];
 
-export function MedhaBot() {
+export function YuktiBot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [input, setInput] = useState('');
@@ -90,7 +88,7 @@ export function MedhaBot() {
     setMessages(prev => [...prev, typingMessage]);
     
     try {
-      const result = await medhaSupportAssistant({ query });
+      const result = await yuktiAssistant({ query });
       const botResponse: Message = {
         id: (Date.now() + 2).toString(),
         sender: 'bot',
@@ -99,11 +97,11 @@ export function MedhaBot() {
       setMessages(prev => prev.filter(m => m.id !== typingMessageId));
       setMessages(prev => [...prev, botResponse]);
     } catch (error) {
-      console.error("Medha Assistant Error:", error);
+      console.error("Yukti Assistant Error:", error);
       const errorResponse: Message = {
         id: (Date.now() + 2).toString(),
         sender: 'bot',
-        text: "I'm sorry, something went wrong. I'm having trouble connecting right now. Please try again in a moment.",
+        text: "I'm sorry, I'm having trouble analyzing that request right now. Please try again in a moment.",
       };
        setMessages(prev => prev.filter(m => m.id !== typingMessageId));
       setMessages(prev => [...prev, errorResponse]);
@@ -160,17 +158,17 @@ export function MedhaBot() {
         onClick={() => setIsOpen(true)}
       >
         <Bot className="h-8 w-8 text-primary-foreground" />
-        <span className="sr-only">Open Medha Support Assistant</span>
+        <span className="sr-only">Open YUKTI Assistant</span>
       </Button>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetContent className="flex flex-col">
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2 font-headline">
               <Bot />
-              Medha Support Assistant
+              YUKTI Assistant
             </SheetTitle>
             <SheetDescription>
-              Here to help with your support questions.
+             Your AI Insight Analyst for civic data.
             </SheetDescription>
           </SheetHeader>
           <ScrollArea className="flex-1 my-4 pr-4" ref={scrollAreaRef}>
@@ -209,7 +207,7 @@ export function MedhaBot() {
           >
             <Input
               type="text"
-              placeholder="Ask for help..."
+              placeholder="Ask for insights..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={isSubmitting}
