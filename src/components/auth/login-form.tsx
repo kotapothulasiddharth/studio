@@ -57,6 +57,7 @@ export function LoginForm() {
     },
   });
 
+  // This is the correct way to use useActionState with react-hook-form
   const onSubmit = (data: LoginFormValues) => {
     const formData = new FormData();
     formData.append('email', data.email);

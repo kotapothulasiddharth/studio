@@ -6,6 +6,13 @@ import { revalidatePath } from 'next/cache';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, serverTimestamp } from 'firebase/firestore';
 import { getSdks, initializeFirebase } from '@/firebase';
+import {
+  Auth, // Import Auth type for type hinting
+  signInAnonymously,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  // Assume getAuth and app are initialized elsewhere
+} from 'firebase/auth';
 
 const reportIssueSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters.'),
@@ -70,11 +77,10 @@ export async function submitIssue(
 
   // Save to Firestore
   try {
-    const { firestore } = getSdks(initializeFirebase());
+    const { firestore, auth } = getSdks(initializeFirebase());
     const reportsCollection = collection(firestore, 'reports');
     
-    // In a real app, you'd get the real user ID
-    const userId = 'mock-user-id'; 
+    const userId = auth.currentUser?.uid || 'anonymous-user'; 
 
     await addDocumentNonBlocking(reportsCollection, {
       ...issueData,
@@ -101,19 +107,29 @@ export async function submitIssue(
   }
 }
 
-// Mock auth actions
+// Auth actions
 export async function login(prevState: any, formData: FormData) {
-  const email = formData.get('email');
-  console.log('Login attempt for:', email);
-  // In a real app, you would redirect inside a try/catch after successful auth
-  // For now, we return a success state to be handled by the form
-  return { success: true, message: "Login successful" };
+  const email = formData.get('email') as string;
+  const password = formData.get('password') as string;
+
+  try {
+    const { auth } = getSdks(initializeFirebase());
+    await signInWithEmailAndPassword(auth, email, password);
+    return { success: true, message: "Login successful" };
+  } catch (e: any) {
+    return { success: false, message: e.message };
+  }
 }
 
 export async function register(prevState: any, formData: FormData) {
-  const email = formData.get('email');
-  console.log('Registration attempt for:', email);
-  // In a real app, you would redirect inside a try/catch after successful registration
-  // For now, we return a success state to be handled by the form
-  return { success: true, message: "Registration successful" };
+  const email = formData.get('email') as string;
+  const password = formData.get('password') as string;
+
+  try {
+    const { auth } = getSdks(initializeFirebase());
+    await createUserWithEmailAndPassword(auth, email, password);
+    return { success: true, message: "Registration successful" };
+  } catch (e: any) {
+    return { success: false, message: e.message };
+  }
 }

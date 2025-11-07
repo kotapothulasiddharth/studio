@@ -1,4 +1,3 @@
-
 'use client';
 import React from 'react';
 
@@ -24,8 +23,9 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { CircleUser, Home, LogOut, Settings } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { currentUser } from '@/lib/data';
 import { ThemeSwitch } from '../theme-switch';
+import { useUser } from '@/firebase';
+import { Skeleton } from '../ui/skeleton';
 
 function getBreadcrumbs(pathname: string) {
     const paths = pathname.split('/').filter(p => p);
@@ -40,6 +40,16 @@ function getBreadcrumbs(pathname: string) {
 export function AppHeader() {
   const pathname = usePathname();
   const breadcrumbs = getBreadcrumbs(pathname);
+  const { user, isUserLoading } = useUser();
+
+  const getInitials = (name?: string | null) => {
+    if (!name) return 'U';
+    const names = name.split(' ');
+    if (names.length > 1) {
+      return names[0][0] + names[names.length - 1][0];
+    }
+    return name[0];
+  }
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
@@ -75,36 +85,44 @@ export function AppHeader() {
         <ThemeSwitch />
       </div>
       
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="icon" className="overflow-hidden rounded-full">
-            <Avatar>
-              <AvatarImage src={currentUser.avatarUrl} alt={currentUser.name} data-ai-hint={currentUser.avatarHint} />
-              <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
-            </Avatar>
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuLabel>{currentUser.name}</DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>
-            <Link href="/profile" className='flex items-center gap-2 w-full'>
-                <CircleUser /> Profile
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <Link href="/settings" className='flex items-center gap-2 w-full'>
-                <Settings /> Settings
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>
-            <Link href="/login" className='flex items-center gap-2 w-full'>
-                <LogOut /> Logout
-            </Link>
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+       { isUserLoading ? (
+        <Skeleton className="h-9 w-9 rounded-full" />
+      ) : user ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="icon" className="overflow-hidden rounded-full">
+              <Avatar>
+                <AvatarImage src={user.photoURL || ''} alt={user.displayName || ''} />
+                <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
+              </Avatar>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuLabel>{user.displayName || 'User'}</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>
+              <Link href="/profile" className='flex items-center gap-2 w-full'>
+                  <CircleUser /> Profile
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem>
+              <Link href="/settings" className='flex items-center gap-2 w-full'>
+                  <Settings /> Settings
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>
+              <Link href="/login" className='flex items-center gap-2 w-full'>
+                  <LogOut /> Logout
+              </Link>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+         <Button asChild>
+            <Link href="/login">Login</Link>
+        </Button>
+      )}
     </header>
   );
 }
