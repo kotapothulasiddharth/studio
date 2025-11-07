@@ -41,7 +41,7 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
   useEffect(() => {
     // Cleanup speechSynthesis on component unmount
     return () => {
-      if (window.speechSynthesis.speaking) {
+      if (window.speechSynthesis?.speaking) {
         window.speechSynthesis.cancel();
       }
     };
@@ -73,26 +73,38 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
 
   const handleReadAloud = () => {
     const textToSpeak = yuktiState.analysis?.summary;
-    if (!textToSpeak) return;
+    if (!textToSpeak || !window.speechSynthesis) return;
+
+    const synth = window.speechSynthesis;
 
     if (isPlaying) {
-      window.speechSynthesis.cancel();
-      setIsPlaying(false);
-    } else {
-      const synth = window.speechSynthesis;
-      // Cancel any ongoing speech before starting a new one
       synth.cancel();
-      
+      setIsPlaying(false);
+      return;
+    }
+
+    const startSpeaking = () => {
+      // Cancel any previous utterances
+      synth.cancel();
+
       const utter = new SpeechSynthesisUtterance(textToSpeak);
       utter.lang = "en-IN";
       utter.rate = 1.0;
       utter.onstart = () => setIsPlaying(true);
       utter.onend = () => setIsPlaying(false);
-      utter.onerror = () => {
-        console.error("Speech synthesis error");
+      utter.onerror = (event) => {
+        console.error("Speech synthesis error:", event.error);
         setIsPlaying(false);
       };
       synth.speak(utter);
+    };
+
+    // SpeechSynthesis voices are loaded asynchronously.
+    // If no voices are available, wait for them to load.
+    if (synth.getVoices().length === 0) {
+        synth.onvoiceschanged = startSpeaking;
+    } else {
+        startSpeaking();
     }
   };
 
