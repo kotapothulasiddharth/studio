@@ -11,7 +11,7 @@ import {
   SheetFooter,
 } from '@/components/ui/sheet';
 import { Input } from '@/components/ui/input';
-import { User, Send, Loader2 } from 'lucide-react';
+import { User, Send, Loader2, Plus } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { yuktiAssistant } from '@/ai/flows/yukti-assistant-flow';
@@ -153,11 +153,11 @@ export function YuktiBot() {
     <>
       <Button
         variant="default"
-        className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg p-0"
+        className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg"
         size="icon"
         onClick={() => setIsOpen(true)}
       >
-        <YuktiBotIcon className="h-16 w-16" />
+        <Plus className="h-8 w-8" />
         <span className="sr-only">Open YUKTI Assistant</span>
       </Button>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>

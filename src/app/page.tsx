@@ -19,7 +19,7 @@ export default function DashboardPage() {
         <Link href="/report" passHref>
           <Button>
             <PlusCircle />
-            Report an Issue
+            Report a New Issue
           </Button>
         </Link>
       </div>

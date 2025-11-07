@@ -34,9 +34,9 @@
  
     --radius: 0.5rem;
 
-    --chart-1: 35 88% 55%;
-    --chart-2: 139 57% 50%;
-    --chart-3: 215 30% 90%;
+    --chart-1: 139 57% 50%; /* green */
+    --chart-2: 35 88% 55%; /* orange */
+    --chart-3: 27 87% 67%; /* lighter orange */
     --chart-4: 215 50% 95%;
     --chart-5: 27 87% 67%;
 
