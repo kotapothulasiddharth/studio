@@ -45,7 +45,7 @@ const initialMessages: Message[] = [
   },
 ];
 
-export function YuktiBot() {
+export function MedhaBot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [input, setInput] = useState('');

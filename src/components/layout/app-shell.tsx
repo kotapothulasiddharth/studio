@@ -2,7 +2,7 @@
 
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { AppHeader } from '@/components/layout/app-header';
-import { YuktiBot } from '@/components/bot/yukti-bot';
+import { MedhaBot } from '@/components/bot/medha-bot';
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { useEffect, useState } from 'react';
 
@@ -26,7 +26,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     {children}
                 </main>
             </SidebarInset>
-            <YuktiBot />
+            <MedhaBot />
         </SidebarProvider>
     );
 }

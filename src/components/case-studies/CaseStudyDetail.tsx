@@ -23,18 +23,15 @@ const statusColors: Record<CaseStudy['status'], string> = {
     Solved: 'border-green-500/50 text-green-500 bg-green-500/10 hover:bg-green-500/20',
 };
 
-const impactColors: Record<SummarizeCaseStudyOutput['impactLevel'], string> = {
+const impactColors: Record<NonNullable<SummarizeCaseStudyOutput['impactLevel']>, string> = {
   High: 'border-red-500/50 text-red-500 bg-red-500/10',
   Moderate: 'border-yellow-500/50 text-yellow-500 bg-yellow-500/10',
   Low: 'border-green-500/50 text-green-500 bg-green-500/10',
 };
 
-
 type YuktiState = {
   status: 'idle' | 'loading' | 'success' | 'error';
-  summary?: string;
-  impactLevel?: 'High' | 'Moderate' | 'Low';
-  recommendation?: string;
+  analysis?: SummarizeCaseStudyOutput;
   errorMessage?: string;
 }
 
@@ -60,9 +57,7 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
       });
       setYuktiState({
         status: 'success',
-        summary: result.summary,
-        impactLevel: result.impactLevel,
-        recommendation: result.recommendation,
+        analysis: result,
       });
     } catch (error) {
       console.error("Error generating summary:", error);
@@ -189,20 +184,23 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
                      {yuktiState.status === 'error' && (
                        <p className="text-destructive">{yuktiState.errorMessage}</p>
                      )}
-                     {yuktiState.status === 'success' && (
+                     {yuktiState.status === 'success' && yuktiState.analysis && (
                       <div className="space-y-4">
-                        <p className="whitespace-pre-line text-muted-foreground">{yuktiState.summary}</p>
+                        <div>
+                          <h4 className="font-semibold flex items-center gap-2 mb-2">📝 Summary</h4>
+                          <p className="whitespace-pre-line text-muted-foreground">{yuktiState.analysis.summary}</p>
+                        </div>
                         <Separator />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          <div>
+                           <div>
                             <h4 className="font-semibold flex items-center gap-2 mb-2"><AlertTriangle /> Impact</h4>
-                            <Badge variant="outline" className={cn(impactColors[yuktiState.impactLevel!])}>
-                              {yuktiState.impactLevel} community impact
+                            <Badge variant="outline" className={cn(impactColors[yuktiState.analysis.impactLevel!])}>
+                              {yuktiState.analysis.impactLevel} community impact
                             </Badge>
                           </div>
                           <div>
                             <h4 className="font-semibold flex items-center gap-2 mb-2"><Lightbulb /> Suggestion</h4>
-                            <p className="text-muted-foreground">{yuktiState.recommendation}</p>
+                            <p className="text-muted-foreground">{yuktiState.analysis.recommendation}</p>
                           </div>
                         </div>
                       </div>

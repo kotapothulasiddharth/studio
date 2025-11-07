@@ -50,7 +50,7 @@ Your task is to analyze a case study and provide a clear, multi-part overview fo
     *   Write a 3-4 line summary in simple, easy-to-understand language. Focus on the main issue, its cause, and its impact.
     *   If images are mentioned, incorporate their descriptions naturally (e.g., "The attached photos show...").
     *   Keep the tone factual, neutral, and civic-oriented. Do not use technical words.
-    *   Format it as "📝 Summary: [Your summary here]".
+    *   This will be the value for the 'summary' field.
 
 2.  **Analyze Impact:**
     *   Based on the description, category, and potential effect on citizens, determine the impact level.
@@ -58,6 +58,7 @@ Your task is to analyze a case study and provide a clear, multi-part overview fo
 
 3.  **Generate a Recommendation:**
     *   Provide a short, practical suggestion on how the issue could be addressed or what the next steps might be.
+    *   This will be the value for the 'recommendation' field.
 
 **Case Study Data:**
 
