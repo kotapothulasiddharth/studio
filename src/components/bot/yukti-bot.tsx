@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -153,11 +154,11 @@ export function YuktiBot() {
     <>
       <Button
         variant="default"
-        className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg"
+        className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg p-0"
         size="icon"
         onClick={() => setIsOpen(true)}
       >
-        <Plus className="h-8 w-8" />
+        <YuktiBotIcon className="h-16 w-16" />
         <span className="sr-only">Open YUKTI Assistant</span>
       </Button>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
