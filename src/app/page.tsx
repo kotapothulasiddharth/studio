@@ -3,11 +3,17 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { PlusCircle, BarChart3, Bot, BookCopy } from 'lucide-react';
+import { PlusCircle, Bot, BookCopy } from 'lucide-react';
 import { IssueStatusChart } from '@/components/analytics/issue-status-chart';
 import { issues } from '@/lib/data';
+import { useYuktiBot } from '@/context/yukti-bot-context';
+import { IssueList } from '@/components/issues/issue-list';
+
 
 export default function DashboardPage() {
+  const { setYuktiOpen } = useYuktiBot();
+  const latestIssues = [...issues].sort((a, b) => new Date(b.reportedAt).getTime() - new Date(a.reportedAt).getTime()).slice(0, 3);
+
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -39,7 +45,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground mb-4">Get AI-powered insights on civic data and trends.</p>
-            <Button variant="outline" className="w-full">
+            <Button variant="outline" className="w-full" onClick={() => setYuktiOpen(true)}>
               <Bot className="mr-2 h-4 w-4" />
               Get Insights
             </Button>
@@ -51,9 +57,11 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground mb-4">Explore in-depth analyses of resolved issues.</p>
-             <Button variant="outline" className="w-full">
-              <BookCopy className="mr-2 h-4 w-4" />
-              Learn More
+             <Button variant="outline" className="w-full" asChild>
+                <Link href="/case-studies">
+                    <BookCopy className="mr-2 h-4 w-4" />
+                    Learn More
+                </Link>
             </Button>
           </CardContent>
         </Card>
@@ -61,11 +69,7 @@ export default function DashboardPage() {
       
       <div>
           <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">Latest Issues</h2>
-          <Card>
-            <CardContent className="p-6">
-              <p className="text-muted-foreground">Latest issues will be displayed here.</p>
-            </CardContent>
-          </Card>
+          <IssueList issues={latestIssues} />
       </div>
     </div>
   );

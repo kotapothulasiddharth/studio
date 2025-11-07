@@ -4,6 +4,8 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { ClientOnly } from './client-only';
 import { FirebaseClientProvider } from '@/firebase';
 import { MedhaBotProvider } from '@/context/medha-bot-context';
+import { YuktiBotProvider } from '@/context/yukti-bot-context';
+import { BotProvider } from './bot/bot-provider';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -15,9 +17,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
     >
       <ClientOnly>
         <FirebaseClientProvider>
-          <MedhaBotProvider>
-            {children}
-          </MedhaBotProvider>
+          <YuktiBotProvider>
+            <MedhaBotProvider>
+              {children}
+              <BotProvider />
+            </MedhaBotProvider>
+          </YuktiBotProvider>
         </FirebaseClientProvider>
       </ClientOnly>
     </ThemeProvider>

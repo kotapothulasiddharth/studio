@@ -12,11 +12,12 @@ import {
   SheetFooter,
 } from '@/components/ui/sheet';
 import { Input } from '@/components/ui/input';
-import { User, Send, Loader2, Plus } from 'lucide-react';
+import { User, Send, Loader2 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { yuktiAssistant } from '@/ai/flows/yukti-assistant-flow';
 import { YuktiBotIcon } from '../icons/yukti-bot-icon';
+import { useYuktiBot } from '@/context/yukti-bot-context';
 
 type Message = {
   id: string;
@@ -45,16 +46,11 @@ const initialMessages: Message[] = [
 ];
 
 export function YuktiBot() {
-  const [isOpen, setIsOpen] = useState(false);
+  const { isYuktiOpen, setYuktiOpen } = useYuktiBot();
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [input, setInput] = useState('');
-  const [isClient, setIsClient] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -146,22 +142,18 @@ export function YuktiBot() {
     return element;
   };
 
-  if (!isClient) {
-    return null;
-  }
-
   return (
     <>
       <Button
         variant="default"
         className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg p-0"
         size="icon"
-        onClick={() => setIsOpen(true)}
+        onClick={() => setYuktiOpen(true)}
       >
         <YuktiBotIcon className="h-16 w-16" />
         <span className="sr-only">Open YUKTI Assistant</span>
       </Button>
-      <Sheet open={isOpen} onOpenChange={setIsOpen}>
+      <Sheet open={isYuktiOpen} onOpenChange={setYuktiOpen}>
         <SheetContent className="flex flex-col">
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2 font-headline">
@@ -174,7 +166,7 @@ export function YuktiBot() {
           </SheetHeader>
           <ScrollArea className="flex-1 my-4 pr-4" ref={scrollAreaRef}>
             <div className="space-y-4">
-              {messages.map((msg, index) => (
+              {messages.map((msg) => (
                 <div key={msg.id} className={`flex items-start gap-3 ${msg.sender === 'user' ? 'justify-end' : ''}`}>
                   {msg.sender === 'bot' && (
                     <Avatar className="h-8 w-8 bg-primary text-primary-foreground">
