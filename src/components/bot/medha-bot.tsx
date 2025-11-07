@@ -167,7 +167,7 @@ export function MedhaBot() {
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2 font-headline">
               <Bot />
-              Medha Support Assistant
+              YUKTI
             </SheetTitle>
             <SheetDescription>
               Here to help with your support questions.
