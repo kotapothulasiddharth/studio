@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "User": {
@@ -236,145 +237,6 @@
         "description",
         "issueDate"
       ]
-    },
-    "CaseStudy": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "CaseStudy",
-      "type": "object",
-      "description": "Represents an in-depth analysis of a civic issue.",
-      "properties": {
-        "case_id": { "type": "string", "description": "Unique ID for the case study." },
-        "title": { "type": "string", "description": "Title of the case study." },
-        "location": { "type": "string", "description": "City, district, or region name." },
-        "category": { "type": "string", "description": "Type of issue (e.g., Waste Management, Water Scarcity)." },
-        "description": { "type": "string", "description": "Full background of the issue." },
-        "problem_summary": { "type": "string", "description": "Short overview of the issue's impact." },
-        "issues_raised_total": { "type": "number", "description": "Total number of related issues raised." },
-        "issues_raised_this_year": { "type": "number", "description": "Number of issues raised in the current year." },
-        "impact_statistics": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "label": { "type": "string" },
-              "value": { "type": "string" }
-            },
-            "required": ["label", "value"]
-          },
-          "description": "Key numbers or metrics."
-        },
-        "images": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "url": { "type": "string" },
-              "hint": { "type": "string" }
-            },
-            "required": ["url", "hint"]
-          },
-          "description": "URLs of photos or infographics."
-        },
-        "videos": {
-          "type": "array",
-          "items": { "type": "string" },
-          "description": "URLs or embed links for videos."
-        },
-        "solutions_taken": { "type": "string", "description": "Details of actions taken." },
-        "contributors": {
-          "type": "array",
-          "items": { "type": "string" },
-          "description": "List of individuals, NGOs, or departments involved."
-        },
-        "source_links": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "title": { "type": "string" },
-              "url": { "type": "string" }
-            },
-            "required": ["title", "url"]
-          },
-          "description": "Reference articles, reports, or documents."
-        },
-        "created_at": { "type": "string", "format": "date-time", "description": "Timestamp when the case study was added." },
-        "updated_at": { "type": "string", "format": "date-time", "description": "Timestamp for the last update." },
-        "analytics": {
-          "type": "object",
-          "properties": {
-            "monthly_trends": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "month": { "type": "string" },
-                  "issues": { "type": "number" }
-                },
-                "required": ["month", "issues"]
-              }
-            },
-            "comments_count": { "type": "number" },
-            "likes": { "type": "number" }
-          }
-        }
-      },
-      "required": [
-        "case_id",
-        "title",
-        "location",
-        "category",
-        "description",
-        "problem_summary",
-        "issues_raised_total",
-        "issues_raised_this_year",
-        "impact_statistics",
-        "images",
-        "solutions_taken",
-        "contributors",
-        "created_at",
-        "updated_at"
-      ]
-    },
-    "Feedback": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Feedback",
-      "type": "object",
-      "description": "Represents user feedback for the platform.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the feedback.",
-          "format": "uuid"
-        },
-        "user_id": {
-          "type": "string",
-          "description": "The ID of the user who submitted the feedback (or 'anonymous')."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the user who submitted the feedback."
-        },
-        "feedback_text": {
-          "type": "string",
-          "description": "The content of the feedback message."
-        },
-        "rating": {
-          "type": "number",
-          "description": "A rating from 1 to 5."
-        },
-        "timestamp": {
-          "type": "string",
-          "description": "Date and time when the feedback was submitted.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "user_id",
-        "feedback_text",
-        "timestamp"
-      ]
     }
   },
   "auth": {
@@ -520,40 +382,8 @@
             }
           ]
         }
-      },
-      {
-        "path": "/case-studies/{caseId}",
-        "definition": {
-          "entityName": "CaseStudy",
-          "schema": {
-            "$ref": "#/backend/entities/CaseStudy"
-          },
-          "description": "Stores in-depth case studies of civic issues. Publicly readable.",
-          "params": [
-            {
-              "name": "caseId",
-              "description": "The unique identifier of the case study."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/feedbacks/{feedbackId}",
-        "definition": {
-          "entityName": "Feedback",
-          "schema": {
-            "$ref": "#/backend/entities/Feedback"
-          },
-          "description": "Stores user feedback. Publicly writable.",
-          "params": [
-            {
-              "name": "feedbackId",
-              "description": "The unique identifier for the feedback."
-            }
-          ]
-        }
       }
     ],
-    "reasoning": "The Firestore structure is designed to support the INDIA INSIGHTS application, focusing on issue reporting, poll generation, and a league/certificate system. The design emphasizes authorization independence, clarity, and scalability.  Authorization Independence is achieved through path-based ownership for user-specific data and denormalization where necessary, avoiding `get()` calls in security rules. Structural Segregation ensures that each collection has a homogeneous security posture. QAPs (Rules are not Filters) are supported by segregating data with different access requirements into separate collections. Radically Consistent naming conventions and explicit state modeling enhance debuggability.  \n\nSpecifically:\n\n*   **/users/{userId}/**: Stores user profiles. Path-based ownership ensures only the user can access their profile.\n*   **/reports/{reportId}**: Stores issue reports created by users. The `userId` is denormalized on the document to allow for user-based security rules.\n*   **/leagues/{leagueId}**: Stores league information. Open access for reading league details.\n*   **/leagues/{leagueId}/users/{userId}**:  Instead of storing `leagueId` inside `User`, we invert the relation. This is a DBAC and path based ownership model. Existence of the document under this path grants the user access to the league.\n*   **/polls/{pollId}**: Stores poll data. Publicly accessible for reading.\n*   **/polls/{pollId}/votes/{voteId}**: Stores user votes for each poll. Path-based ownership is used to control access to votes.\n*   **/certificates/{certificateId}**: Stores certificates. Certificates are stored in a top-level collection with the `userId` denormalized, so security rules can easily filter and authorize based on the certificate's `userId`.\n*   **/roles_admin/{userId}**: Documents in this collection indicate admin roles. Existence of a document grants admin privileges.\n*   **/feedbacks/{feedbackId}**: Stores user feedback. Open write access allows anyone to submit feedback, but read/update/delete are restricted."
+    "reasoning": "The Firestore structure is designed to support the INDIA INSIGHTS application, focusing on issue reporting, poll generation, and a league/certificate system. The design emphasizes authorization independence, clarity, and scalability.  Authorization Independence is achieved through path-based ownership for user-specific data and denormalization where necessary, avoiding `get()` calls in security rules. Structural Segregation ensures that each collection has a homogeneous security posture. QAPs (Rules are not Filters) are supported by segregating data with different access requirements into separate collections. Radically Consistent naming conventions and explicit state modeling enhance debuggability.  \n\nSpecifically:\n\n*   **/users/{userId}/**: Stores user profiles. Path-based ownership ensures only the user can access their profile.\n*   **/reports/{reportId}**: Stores issue reports created by users. The `userId` is denormalized on the document to allow for user-based security rules.\n*   **/leagues/{leagueId}**: Stores league information. Open access for reading league details.\n*   **/leagues/{leagueId}/users/{userId}**:  Instead of storing `leagueId` inside `User`, we invert the relation. This is a DBAC and path based ownership model. Existence of the document under this path grants the user access to the league.\n*   **/polls/{pollId}**: Stores poll data. Publicly accessible for reading.\n*   **/polls/{pollId}/votes/{voteId}**: Stores user votes for each poll. Path-based ownership is used to control access to votes.\n*   **/certificates/{certificateId}**: Stores certificates. Certificates are stored in a top-level collection with the `userId` denormalized, so security rules can easily filter and authorize based on the certificate's `userId`.\n*   **/roles_admin/{userId}**: Documents in this collection indicate admin roles. Existence of a document grants admin privileges."
   }
 }

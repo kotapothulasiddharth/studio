@@ -1,3 +1,4 @@
+
 'use client';
 import React from 'react';
 
@@ -20,12 +21,11 @@ import {
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { CircleUser, Home, LogOut, Settings, BarChart, LifeBuoy } from 'lucide-react';
+import { CircleUser, Home, LogOut, Settings } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { currentUser } from '@/lib/data';
 import { ThemeSwitch } from '../theme-switch';
-import { YuktiBotIcon } from '../icons/yukti-bot-icon';
 
 function getBreadcrumbs(pathname: string) {
     const paths = pathname.split('/').filter(p => p);
@@ -93,24 +93,9 @@ export function AppHeader() {
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <Link href="/league" className='flex items-center gap-2 w-full'>
-                <BarChart /> League
-            </Link>
-          </DropdownMenuItem>
-           <DropdownMenuItem>
-            <div className='flex items-center gap-2 w-full'>
-             <YuktiBotIcon className="h-4 w-4" /> YUKTI Assistant
-            </div>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <div className='flex items-center gap-2 w-full'>
-                <LifeBuoy /> Medha Support
-            </div>
-          </DropdownMenuItem>
-           <DropdownMenuItem>
-            <div className='flex items-center gap-2 w-full'>
+            <Link href="/settings" className='flex items-center gap-2 w-full'>
                 <Settings /> Settings
-            </div>
+            </Link>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem>
