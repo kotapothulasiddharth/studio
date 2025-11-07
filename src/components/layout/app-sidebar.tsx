@@ -26,6 +26,7 @@ import {
   LifeBuoy,
 } from 'lucide-react';
 import { useSidebar } from '@/components/ui/sidebar';
+import { useMedhaBot } from '@/context/medha-bot-context';
 
 const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -39,6 +40,7 @@ const menuItems = [
 export function AppSidebar() {
   const pathname = usePathname();
   const { state } = useSidebar();
+  const { setMedhaOpen } = useMedhaBot();
   
   const isActive = (href: string) => {
     return href === '/' ? pathname === href : pathname.startsWith(href);
@@ -71,13 +73,10 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="mt-auto">
         <SidebarMenu>
-          {/* This button will now open the Medha Bot Sheet */}
           <SidebarMenuItem>
-            <SidebarMenuButton
+            <SidebarMenuButton 
+              onClick={() => setMedhaOpen(true)}
               tooltip={{ children: 'Medha Support', side: 'right' }}
-              // This onClick will be handled by the MedhaBot component itself now.
-              // For simplicity, we assume the MedhaBot component will handle its own visibility.
-              // If we need to control it from here, we'd use a shared state (e.g., via Zustand or Context).
             >
               <LifeBuoy />
               <span>Medha Support</span>

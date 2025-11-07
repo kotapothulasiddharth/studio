@@ -16,12 +16,14 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { medhaSupportAssistant } from '@/ai/flows/medha-support-assistant';
 import { Textarea } from '../ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { useUser, useFirestore } from '@/firebase';
+import { useFirestore } from '@/firebase';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, serverTimestamp } from 'firebase/firestore';
 import { cn } from '@/lib/utils';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { HelpCenter } from './help-center';
+import { useUser } from '@/firebase/provider';
+import { useMedhaBot } from '@/context/medha-bot-context';
 
 type Message = {
   id: string;
@@ -281,27 +283,18 @@ function FeedbackSection() {
 
 // Main component that orchestrates views
 export function MedhaBot() {
-  const [isOpen, setIsOpen] = useState(false);
+  const { isMedhaOpen, setMedhaOpen } = useMedhaBot();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
-  }, [isOpen]);
+  }, []);
   
   if (!isClient) return null;
 
   return (
     <>
-      <Button
-        variant="outline"
-        className="fixed bottom-6 left-6 h-12 rounded-full shadow-lg px-4 data-[state=open]:hidden"
-        onClick={() => setIsOpen(true)}
-      >
-        <LifeBuoy className="mr-2 h-5 w-5" />
-        Support
-      </Button>
-
-      <Sheet open={isOpen} onOpenChange={setIsOpen}>
+      <Sheet open={isMedhaOpen} onOpenChange={setMedhaOpen}>
         <SheetContent className="flex flex-col p-0">
            <SheetHeader className="p-6 pb-2">
              <SheetTitle className="text-center font-headline text-xl">
