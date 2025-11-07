@@ -4,6 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { PlusCircle, BarChart3, Bot, BookCopy } from 'lucide-react';
+import { IssueStatusChart } from '@/components/analytics/issue-status-chart';
+import { issues } from '@/lib/data';
 
 export default function DashboardPage() {
   return (
@@ -22,11 +24,21 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle className="font-headline">Issue Status Overview</CardTitle>
+            <CardDescription>A real-time look at the status of all reported issues.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <IssueStatusChart issues={issues} />
+          </CardContent>
+        </Card>
         <Card>
           <CardHeader>
             <CardTitle className="font-headline">Ask Yukti</CardTitle>
           </CardHeader>
           <CardContent>
+            <p className="text-sm text-muted-foreground mb-4">Get AI-powered insights on civic data and trends.</p>
             <Button variant="outline" className="w-full">
               <Bot className="mr-2 h-4 w-4" />
               Get Insights
@@ -38,29 +50,11 @@ export default function DashboardPage() {
             <CardTitle className="font-headline">View Case Studies</CardTitle>
           </CardHeader>
           <CardContent>
+            <p className="text-sm text-muted-foreground mb-4">Explore in-depth analyses of resolved issues.</p>
              <Button variant="outline" className="w-full">
               <BookCopy className="mr-2 h-4 w-4" />
               Learn More
             </Button>
-          </CardContent>
-        </Card>
-         <Card>
-          <CardHeader>
-            <CardTitle className="font-headline">My League</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Button variant="outline" className="w-full">
-                <BarChart3 className="mr-2 h-4 w-4" />
-                View Leaderboard
-            </Button>
-          </CardContent>
-        </Card>
-         <Card>
-          <CardHeader>
-            <CardTitle className="font-headline">Daily Civic Fact</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">Over 100 million toilets were built under the Swachh Bharat Mission.</p>
           </CardContent>
         </Card>
       </div>
