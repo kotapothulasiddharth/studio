@@ -68,7 +68,7 @@ Your task is to analyze a case study and provide a clear, multi-part overview fo
 
 2.  **Analyze Impact:**
     *   Based on the description, category, and potential effect on citizens, determine the impact level.
-    *   Assign one of the following labels to the 'impactLevel' field: "High", "Moderate", or "Low".
+    *   Assign one of a ', "Moderate", or "Low".
 
 3.  **Generate a Recommendation:**
     *   Provide a short, practical suggestion on how the issue could be addressed or what the next steps might be.
