@@ -4,70 +4,73 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 220 13% 97%; /* #F4F6FA - Soft gray-blue */
+    --foreground: 222 47% 11%; /* #102B57 - Navy text */
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 222 47% 11%;
  
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 222 47% 11%;
  
-    --primary: 35 88% 55%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 193 100% 43%; /* #00B8D9 - Teal/Cyan */
+    --primary-foreground: 0 0% 100%;
  
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 215.4 16.3% 46.9%;
+    --secondary: 220 14% 91%;
+    --secondary-foreground: 222 47% 11%;
  
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 220 14% 91%;
+    --muted-foreground: 221 39% 46%; /* #AAB4C8 - Cool gray */
  
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 215.4 16.3% 46.9%;
+    --accent: 220 14% 91%;
+    --accent-foreground: 222 47% 11%;
  
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 35 88% 55%;
+    --warning: 45 100% 50%; /* #FFC400 - Amber */
+    --warning-foreground: 222 47% 11%;
+
+    --border: 220 13% 89%;
+    --input: 220 13% 89%;
+    --ring: 193 100% 43%;
  
     --radius: 0.5rem;
 
-    --chart-1: 139 57% 50%; /* green */
-    --chart-2: 35 88% 55%; /* orange */
-    --chart-3: 27 87% 67%; /* lighter orange */
-    --chart-4: 215 50% 95%;
-    --chart-5: 27 87% 67%;
+    --chart-1: 193 100% 43%; /* Teal */
+    --chart-2: 222 47% 31%; /* Darker Navy */
+    --chart-3: 45 100% 50%; /* Amber */
+    --chart-4: 221 39% 46%; /* Cool Gray */
+    --chart-5: 220 14% 91%; /* Muted */
 
-    --sidebar-background: 222 47% 11%; /* dark navy blue */
-    --sidebar-foreground: 0 0% 100%; /* white */
-    --sidebar-primary: 35 88% 55%; /* golden orange */
-    --sidebar-primary-foreground: 222 47% 11%;
-    --sidebar-accent: 222 47% 18%;
+    --sidebar-background: 222 70% 21%; /* #102B57 - Navy */
+    --sidebar-foreground: 221 64% 87%; /* #E6E9EF - Almost white */
+    --sidebar-primary: 193 100% 43%; /* Teal */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 70% 26%; /* Slightly lighter navy for hover */
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 222 47% 18%;
-    --sidebar-ring: 35 88% 55%;
+    --sidebar-border: 222 70% 26%;
+    --sidebar-ring: 193 100% 43%;
   }
  
   .dark {
-    --background: 222 47% 11%; /* dark navy blue */
-    --foreground: 0 0% 100%; /* white */
+    --background: 222 47% 11%; /* #102B57 - Navy */
+    --foreground: 221 64% 87%; /* #E6E9EF - Almost white */
 
-    --card: 222 47% 14%;
-    --card-foreground: 0 0% 100%;
+    --card: 222 47% 14%; /* Slightly lighter navy */
+    --card-foreground: 221 64% 87%;
  
     --popover: 222 47% 11%;
-    --popover-foreground: 0 0% 100%;
+    --popover-foreground: 221 64% 87%;
  
-    --primary: 35 88% 55%; /* golden orange */
-    --primary-foreground: 222 47% 11%;
+    --primary: 193 100% 43%; /* #00B8D9 - Teal/Cyan */
+    --primary-foreground: 0 0% 100%;
  
     --secondary: 222 47% 18%;
     --secondary-foreground: 0 0% 100%;
  
     --muted: 222 47% 18%;
-    --muted-foreground: 222 20% 70%;
+    --muted-foreground: 221 39% 46%; /* #AAB4C8 - Cool gray */
  
     --accent: 222 47% 18%;
     --accent-foreground: 0 0% 100%;
@@ -75,25 +78,27 @@
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
+    --warning: 45 100% 50%; /* #FFC400 - Amber */
+    --warning-foreground: 222 47% 11%;
+
     --border: 222 47% 25%;
     --input: 222 47% 25%;
-    --ring: 35 88% 55%;
+    --ring: 193 100% 43%;
 
-    --chart-1: 139 57% 50%; /* green */
-    --chart-2: 35 88% 55%; /* golden orange */
-    --chart-3: 27 87% 67%;
-    --chart-4: 215 50% 95%;
+    --chart-1: 193 100% 43%; /* Teal */
+    --chart-2: 221 64% 87%; /* Almost white */
+    --chart-3: 45 100% 50%; /* Amber */
+    --chart-4: 221 39% 46%; /* Cool Gray */
     --chart-5: 222 47% 18%;
 
-    /* Keep sidebar same in dark/light */
-    --sidebar-background: 222 47% 11%; /* dark navy blue */
-    --sidebar-foreground: 0 0% 100%; /* white */
-    --sidebar-primary: 35 88% 55%; /* golden orange */
-    --sidebar-primary-foreground: 222 47% 11%;
-    --sidebar-accent: 222 47% 18%;
+    --sidebar-background: 222 70% 21%; /* #102B57 - Navy */
+    --sidebar-foreground: 221 64% 87%; /* #E6E9EF - Almost white */
+    --sidebar-primary: 193 100% 43%; /* Teal */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 70% 26%; /* Slightly lighter navy for hover */
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 222 47% 18%;
-    --sidebar-ring: 35 88% 55%;
+    --sidebar-border: 222 70% 26%;
+    --sidebar-ring: 193 100% 43%;
   }
 }
  

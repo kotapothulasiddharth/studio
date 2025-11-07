@@ -1,4 +1,3 @@
-
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -17,30 +16,31 @@ import {
   LayoutDashboard,
   Megaphone,
   Flag,
+  BookCopy,
   BarChart3,
+  Users,
+  Wallet,
+  FileText,
+  Bot,
   LogOut,
   Settings,
-  Bot,
-  Vote,
-  BookCopy,
-  LifeBuoy,
 } from 'lucide-react';
 import { useSidebar } from '@/components/ui/sidebar';
-import { useMedhaBot } from '@/context/medha-bot-context';
 
 const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/issues', label: 'All Issues', icon: Flag },
   { href: '/report', label: 'Report Issue', icon: Megaphone },
-  { href: '/polls', label: 'Polls & Insights', icon: Vote },
   { href: '/case-studies', label: 'Case Studies', icon: BookCopy },
-  { href: '/league', label: 'My League', icon: BarChart3 },
+  { href: '/dashboard', label: 'Analytics', icon: BarChart3 },
+  { href: '/community', label: 'Community', icon: Users },
+  { href: '/tax-tracker', label: 'Tax Tracker', icon: Wallet },
+  { href: '/schemes', label: 'New Schemes', icon: FileText },
 ];
 
 export function AppSidebar() {
   const pathname = usePathname();
   const { state } = useSidebar();
-  const { setMedhaOpen } = useMedhaBot();
   
   const isActive = (href: string) => {
     return href === '/' ? pathname === href : pathname.startsWith(href);
@@ -73,30 +73,23 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="mt-auto">
         <SidebarMenu>
-           <SidebarMenuItem>
-            <SidebarMenuButton 
-                onClick={() => setMedhaOpen(true)}
-                tooltip={{ children: 'Medha Support', side: 'right' }}
-            >
-              <LifeBuoy />
+          <SidebarMenuItem>
+            <SidebarMenuButton tooltip={{ children: 'Medha Support', side: 'right' }}>
+              <Bot />
               <span>Medha Support</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/settings">
-              <SidebarMenuButton tooltip={{ children: 'Settings', side: 'right' }}>
-                <Settings />
-                <span>Settings</span>
-              </SidebarMenuButton>
-            </Link>
+            <SidebarMenuButton tooltip={{ children: 'Settings', side: 'right' }}>
+              <Settings />
+              <span>Settings</span>
+            </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/login">
-              <SidebarMenuButton tooltip={{ children: 'Logout', side: 'right' }}>
-                <LogOut />
-                <span>Logout</span>
-              </SidebarMenuButton>
-            </Link>
+            <SidebarMenuButton tooltip={{ children: 'Logout', side: 'right' }}>
+              <LogOut />
+              <span>Logout</span>
+            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>

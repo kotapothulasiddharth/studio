@@ -23,9 +23,6 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { CircleUser, Home, LogOut, Settings } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { ThemeSwitch } from '../theme-switch';
-import { useUser } from '@/firebase';
-import { Skeleton } from '../ui/skeleton';
 
 function getBreadcrumbs(pathname: string) {
     const paths = pathname.split('/').filter(p => p);
@@ -40,16 +37,6 @@ function getBreadcrumbs(pathname: string) {
 export function AppHeader() {
   const pathname = usePathname();
   const breadcrumbs = getBreadcrumbs(pathname);
-  const { user, isUserLoading } = useUser();
-
-  const getInitials = (name?: string | null) => {
-    if (!name) return 'U';
-    const names = name.split(' ');
-    if (names.length > 1) {
-      return names[0][0] + names[names.length - 1][0];
-    }
-    return name[0];
-  }
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
@@ -82,47 +69,40 @@ export function AppHeader() {
       </Breadcrumb>
       
       <div className="relative ml-auto flex-1 md:grow-0">
-        <ThemeSwitch />
+        {/* Placeholder for search or other actions */}
       </div>
       
-       { isUserLoading ? (
-        <Skeleton className="h-9 w-9 rounded-full" />
-      ) : user ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="icon" className="overflow-hidden rounded-full">
-              <Avatar>
-                <AvatarImage src={user.photoURL || ''} alt={user.displayName || ''} />
-                <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
-              </Avatar>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuLabel>{user.displayName || 'User'}</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <Link href="/profile" className='flex items-center gap-2 w-full'>
-                  <CircleUser /> Profile
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Link href="/settings" className='flex items-center gap-2 w-full'>
-                  <Settings /> Settings
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <Link href="/login" className='flex items-center gap-2 w-full'>
-                  <LogOut /> Logout
-              </Link>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ) : (
-         <Button asChild>
-            <Link href="/login">Login</Link>
-        </Button>
-      )}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="outline"
+            size="icon"
+            className="overflow-hidden rounded-full"
+          >
+            <Avatar>
+                <AvatarImage src="https://picsum.photos/seed/1/40/40" alt="@shadcn" />
+                <AvatarFallback>AS</AvatarFallback>
+            </Avatar>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuLabel>Aarav Sharma</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>
+             <CircleUser className="mr-2 h-4 w-4" />
+            Profile
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <Settings className="mr-2 h-4 w-4" />
+            Settings
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>
+             <LogOut className="mr-2 h-4 w-4" />
+            Logout
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </header>
   );
 }

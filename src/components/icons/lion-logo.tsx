@@ -7,61 +7,11 @@ export function LionLogo({ className }: { className?: string }) {
       viewBox="0 0 100 100"
       xmlns="http://www.w3.org/2000/svg"
       className={cn(className)}
+      fill="currentColor"
     >
-      <defs>
-        <linearGradient id="saffron" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" style={{ stopColor: '#FF9933' }} />
-          <stop offset="100%" style={{ stopColor: '#E68A00' }} />
-        </linearGradient>
-        <linearGradient id="green" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" style={{ stopColor: '#138808' }} />
-          <stop offset="100%" style={{ stopColor: '#0F6B06' }} />
-        </linearGradient>
-      </defs>
-
-      {/* Shield */}
-      <path
-        d="M10 10 L10 40 C10 60, 20 80, 50 90 C80 80, 90 60, 90 40 L90 10 Z"
-        fill="none"
-        stroke="hsl(var(--primary))"
-        strokeWidth="5"
-      />
-
-      {/* Lion Face */}
-      <g fill="hsl(var(--primary))">
-        {/* Ears */}
-        <path d="M25 25 Q30 15, 40 20 Z" />
-        <path d="M75 25 Q70 15, 60 20 Z" />
-
-        {/* Top Mane */}
-        <path d="M40 18 Q50 10, 60 18 L65 25 L50 22 L35 25 Z" />
-
-        {/* Face Outline */}
-        <path d="M30 30 C25 50, 30 70, 50 75 C70 70, 75 50, 70 30 Q50 40, 30 30 Z" />
-        
-        {/* Nose and Mouth */}
-        <path d="M45 55 L55 55 L50 65 Z" fill="hsl(var(--foreground))" />
-        <path d="M40 68 C45 72, 55 72, 60 68" stroke="hsl(var(--foreground))" strokeWidth="2" fill="none" />
-      </g>
-      
-      {/* Eyes */}
-      <g fill="hsl(var(--foreground))">
-        <circle cx="40" cy="45" r="3" />
-        <circle cx="60" cy="45" r="3" />
-      </g>
-      
-       {/* Left Mane */}
-      <g fill="hsl(var(--primary))">
-        <path d="M30 35 Q20 45, 25 55 Q30 50, 32 45 Z" />
-        <path d="M25 58 Q15 68, 28 78 Q35 70, 30 65 Z" />
-      </g>
-
-      {/* Right Mane (Tricolor) */}
-      <g>
-        <path d="M70 35 Q80 45, 75 55 C70 50, 68 45, 70 35" fill="url(#saffron)" />
-        <path d="M75 55 Q85 65, 72 75 C68 70, 70 60, 75 55" fill="#FFFFFF" />
-        <path d="M72 75 Q82 85, 68 90 C65 85, 68 80, 72 75" fill="url(#green)" />
-      </g>
+      <path d="M77.9,32.3c-1.3-2.5-3.3-4.6-5.8-5.8c-3.1-1.6-6.6-2-10.1-1.6l-1.3,0.1l-1.3-0.2c-3.4-0.4-6.9,0-10.1,1.6c-2.5,1.3-4.6,3.3-5.8,5.8c-1.6,3.1-2,6.6-1.6,10.1l0.1,1.3l-0.2,1.3c-0.4,3.4,0,6.9,1.6,10.1c1.3,2.5,3.3,4.6,5.8,5.8c3.1,1.6,6.6,2,10.1,1.6l1.3-0.1l1.3,0.2c3.4,0.4,6.9,0,10.1-1.6c2.5-1.3,4.6-3.3,5.8-5.8c1.6-3.1,2-6.6,1.6-10.1l-0.1-1.3l0.2-1.3C79.9,38.9,79.5,35.4,77.9,32.3z M71,50c0,11.6-9.4,21-21,21s-21-9.4-21-21s9.4-21,21-21S71,38.4,71,50z"/>
+      <path d="M50,32c-9.9,0-18,8.1-18,18s8.1,18,18,18s18-8.1,18-18S59.9,32,50,32z M50,62c-6.6,0-12-5.4-12-12s5.4-12,12-12s12,5.4,12,12S56.6,62,50,62z"/>
+      <path d="M50,42c-4.4,0-8,3.6-8,8s3.6,8,8,8s8-3.6,8-8S54.4,42,50,42z"/>
     </svg>
   );
 }
