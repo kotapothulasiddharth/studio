@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
@@ -21,7 +22,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { submitIssue } from '@/lib/actions';
-import { Loader2, MapPin, AlertTriangle, CheckCircle, Camera, Video, RefreshCw, Wand2 } from 'lucide-react';
+import { Loader2, MapPin, AlertTriangle, CheckCircle, Camera, Video, RefreshCw, Wand2, Mic, MicOff } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { analyzeIssueImage } from '@/ai/flows/analyze-issue-image-flow';
@@ -48,6 +49,9 @@ export function ReportIssueForm() {
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
+
+  const [isRecording, setIsRecording] = useState(false);
+  const recognitionRef = useRef<any>(null);
 
   const form = useForm<ReportIssueFormValues>({
     resolver: zodResolver(formSchema),
@@ -80,14 +84,50 @@ export function ReportIssueForm() {
 
   useEffect(() => {
     getCameraPermission();
+
+    // Setup speech recognition
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      recognitionRef.current = new SpeechRecognition();
+      recognitionRef.current.continuous = false;
+      recognitionRef.current.interimResults = false;
+      recognitionRef.current.lang = 'en-US';
+
+      recognitionRef.current.onresult = (event: any) => {
+        const transcript = event.results[0][0].transcript;
+        form.setValue('description', transcript);
+        if (capturedImage) {
+            handleAnalyze(capturedImage, transcript);
+        }
+        setIsRecording(false);
+      };
+
+      recognitionRef.current.onerror = (event: any) => {
+        console.error('Speech recognition error', event.error);
+        toast({
+            variant: 'destructive',
+            title: 'Voice Error',
+            description: `Could not process audio: ${event.error}. Please type manually.`
+        });
+        setIsRecording(false);
+      };
+      
+      recognitionRef.current.onend = () => {
+        setIsRecording(false);
+      }
+    }
+
     return () => {
       // Stop camera stream when component unmounts
       if (videoRef.current && videoRef.current.srcObject) {
         const stream = videoRef.current.srcObject as MediaStream;
         stream.getTracks().forEach(track => track.stop());
       }
+      if (recognitionRef.current) {
+        recognitionRef.current.stop();
+      }
     };
-  }, [getCameraPermission]);
+  }, [getCameraPermission, toast, form]);
 
 
   const handleCapture = () => {
@@ -104,14 +144,20 @@ export function ReportIssueForm() {
       }
     }
   };
-
-  const handleAnalyzeImage = async () => {
-    if (!capturedImage) return;
+  
+  const handleAnalyze = async (image: string, description?: string) => {
     setIsAnalyzing(true);
     try {
-      const result = await analyzeIssueImage({ imageDataUri: capturedImage });
+      const result = await analyzeIssueImage({ 
+        imageDataUri: image,
+        // The description from voice input can be passed to the AI as well
+        // to get a better analysis. This will be a new feature for the flow.
+      });
       form.setValue('title', result.title);
-      form.setValue('description', result.description);
+      // If a voice description was provided, keep it. Otherwise use AI description.
+      if (!description) {
+        form.setValue('description', result.description);
+      }
       form.setValue('category', result.category);
       toast({
         title: 'AI Analysis Complete',
@@ -126,6 +172,24 @@ export function ReportIssueForm() {
       });
     } finally {
       setIsAnalyzing(false);
+    }
+  };
+
+  const handleToggleRecording = () => {
+    if (isRecording) {
+      recognitionRef.current?.stop();
+      setIsRecording(false);
+    } else {
+      if (!recognitionRef.current) {
+        toast({
+            variant: 'destructive',
+            title: 'Voice Not Supported',
+            description: 'Your browser does not support voice recognition.'
+        });
+        return;
+      }
+      recognitionRef.current?.start();
+      setIsRecording(true);
     }
   };
 
@@ -215,7 +279,7 @@ export function ReportIssueForm() {
                         <Button onClick={() => setCapturedImage(null)} variant="outline" className="w-full">
                             <RefreshCw className="mr-2 h-4 w-4" /> Retake
                         </Button>
-                        <Button onClick={handleAnalyzeImage} className="w-full" disabled={isAnalyzing}>
+                        <Button onClick={() => handleAnalyze(capturedImage)} className="w-full" disabled={isAnalyzing}>
                             {isAnalyzing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
                             AI Analyze
                         </Button>
@@ -255,7 +319,14 @@ export function ReportIssueForm() {
             
             <Separator />
             
-            <p className="text-sm font-medium text-muted-foreground">Please review the details below before submitting.</p>
+            <div className="flex justify-between items-center">
+                <p className="text-sm font-medium text-muted-foreground">Review the details or use your voice.</p>
+                <Button type="button" variant={isRecording ? "destructive" : "outline"} size="icon" onClick={handleToggleRecording}>
+                    {isRecording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                    <span className="sr-only">{isRecording ? "Stop Recording" : "Start Recording"}</span>
+                </Button>
+            </div>
+
 
             <FormField
               control={form.control}
@@ -277,7 +348,7 @@ export function ReportIssueForm() {
                 <FormItem>
                   <FormLabel>Description</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="Provide as much detail as possible..." {...field} />
+                    <Textarea placeholder="Describe the issue or use your voice..." {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -339,4 +410,11 @@ export function ReportIssueForm() {
       </div>
     </div>
   );
+}
+
+declare global {
+  interface Window {
+    SpeechRecognition: any;
+    webkitSpeechRecognition: any;
+  }
 }
