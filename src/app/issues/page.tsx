@@ -6,13 +6,17 @@ import { IssueList } from '@/components/issues/issue-list';
 import { issues as allIssues } from '@/lib/data';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Search } from 'lucide-react';
+import { Search, List, Map } from 'lucide-react';
 import type { Issue } from '@/lib/types';
+import { MapView } from '@/components/issues/map-view';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 export default function IssuesPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [category, setCategory] = useState('all');
   const [sortBy, setSortBy] = useState('latest');
+  const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
 
   const filteredIssues = useMemo(() => {
     let filtered = allIssues;
@@ -49,9 +53,31 @@ export default function IssuesPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight font-headline">All Issues</h1>
-        <p className="text-muted-foreground">Browse all issues reported by the community.</p>
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight font-headline">All Issues</h1>
+          <p className="text-muted-foreground">Browse all issues reported by the community.</p>
+        </div>
+        <div className="flex items-center gap-2 rounded-lg bg-muted p-1">
+          <Button
+            variant={viewMode === 'list' ? 'secondary' : 'ghost'}
+            size="sm"
+            className={cn("gap-2", viewMode === 'list' && 'bg-background shadow-sm')}
+            onClick={() => setViewMode('list')}
+          >
+            <List className="h-4 w-4" />
+            List View
+          </Button>
+          <Button
+            variant={viewMode === 'map' ? 'secondary' : 'ghost'}
+            size="sm"
+            className={cn("gap-2", viewMode === 'map' && 'bg-background shadow-sm')}
+            onClick={() => setViewMode('map')}
+          >
+            <Map className="h-4 w-4" />
+            Map View
+          </Button>
+        </div>
       </div>
       
       <div className="flex flex-col md:flex-row gap-4">
@@ -92,7 +118,11 @@ export default function IssuesPage() {
         </div>
       </div>
 
-      <IssueList issues={filteredIssues} />
+      {viewMode === 'list' ? (
+        <IssueList issues={filteredIssues} />
+      ) : (
+        <MapView issues={filteredIssues} />
+      )}
     </div>
   );
 }
