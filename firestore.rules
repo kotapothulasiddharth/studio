@@ -6,7 +6,7 @@
  *
  * Data Structure:
  * - /users/{userId}: User profiles, accessible only by the user themselves.
- * - /users/{userId}/issue_reports/{issueReportId}: Issue reports created by a specific user, accessible only by that user.
+ * - /reports/{reportId}: Issue reports created by a specific user, writeable by authenticated users.
  * - /leagues/{leagueId}: League information, publicly readable.
  * - /leagues/{leagueId}/users/{userId}: Indicates user membership in a league, user-owned.
  * - /polls/{pollId}: Poll data, publicly readable.
@@ -56,30 +56,22 @@ service cloud.firestore {
 
     /**
      * @description Controls access to issue reports created by users.
-     * @path /users/{userId}/issue_reports/{issueReportId}
-     * @allow (create) User with ID 'user123' creates an issue report.
-     * @allow (get) User with ID 'user123' retrieves their issue report.
-     * @allow (list) User with ID 'user123' lists their own issue reports.
-     * @allow (update) User with ID 'user123' updates their issue report.
-     * @allow (delete) User with ID 'user123' deletes their issue report.
-     * @deny (create) User with ID 'user456' attempts to create an issue report for 'user123'.
-     * @deny (get) User with ID 'user456' attempts to retrieve an issue report of 'user123'.
-     * @principle Enforces document ownership for reads and writes.
+     * @path /reports/{reportId}
+     * @allow (create) Authenticated user creates an issue report.
+     * @allow (get) Any user can retrieve an issue report.
+     * @allow (list) Any user can list issue reports.
+     * @deny (update) No user can update reports (requires admin privileges).
+     * @deny (delete) No user can delete reports (requires admin privileges).
+     * @principle Allows public read access; restricts writes to authenticated users.
      */
-    match /users/{userId}/issue_reports/{issueReportId} {
-      function isOwner() {
-        return request.auth != null && request.auth.uid == userId;
+    match /reports/{reportId} {
+      function isSignedIn() {
+        return request.auth != null;
       }
 
-      function isExistingOwner() {
-          return isOwner() && resource != null;
-      }
-
-      allow get: if isOwner();
-      allow list: if isOwner();
-      allow create: if isOwner() && request.resource.data.userId == userId;
-      allow update: if isExistingOwner() && request.resource.data.userId == resource.data.userId;
-      allow delete: if isExistingOwner();
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if false; // TODO: Add admin/owner check
     }
 
     /**
@@ -248,4 +240,3 @@ service cloud.firestore {
     }
   }
 }
-

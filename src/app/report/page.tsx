@@ -1,4 +1,4 @@
-import { ReportIssueForm } from '@/components/issues/report-issue-form';
+import { ReportIssueForm } from '@/components/issues/ai-report-form';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 export default function ReportIssuePage() {
@@ -7,13 +7,13 @@ export default function ReportIssuePage() {
       <div className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight font-headline">Report a New Issue</h1>
         <p className="text-muted-foreground">
-          Help improve your community by reporting issues you encounter. Provide as much detail as possible.
+          Use your camera to report an issue. The AI will try to fill out the details for you.
         </p>
       </div>
       <Card>
         <CardHeader>
-          <CardTitle>Issue Details</CardTitle>
-          <CardDescription>Fill out the form below to submit your report.</CardDescription>
+          <CardTitle>AI-Assisted Issue Report</CardTitle>
+          <CardDescription>Point your camera at the issue, capture a photo, and let our AI do the rest.</CardDescription>
         </CardHeader>
         <CardContent>
             <ReportIssueForm />

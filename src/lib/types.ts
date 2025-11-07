@@ -79,3 +79,15 @@ export interface SummarizeCaseStudyInput {
 export interface SummarizeCaseStudyOutput {
   summary: string;
 }
+
+export interface Report {
+  id: string;
+  userId: string;
+  title: string;
+  description: string;
+  category: string;
+  location: string;
+  imageUrl?: string;
+  status: 'Reported' | 'In Progress' | 'Resolved';
+  reportedAt: Date;
+}

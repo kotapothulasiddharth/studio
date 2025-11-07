@@ -3,22 +3,16 @@
 import { z } from 'zod';
 import { detectDuplicateIssues } from '@/ai/flows/detect-duplicate-issues';
 import { revalidatePath } from 'next/cache';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { collection, serverTimestamp } from 'firebase/firestore';
+import { getSdks, initializeFirebase } from '@/firebase';
 
 const reportIssueSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters.'),
   description: z.string().min(20, 'Description must be at least 20 characters.'),
   category: z.string().min(1, 'Please select a category.'),
-  otherCategory: z.string().optional(),
   location: z.string().min(1, 'Please provide a location.'),
   image: z.string().optional().nullable(),
-}).refine(data => {
-    if (data.category === 'Other') {
-        return data.otherCategory && data.otherCategory.length > 0;
-    }
-    return true;
-}, {
-    message: 'Please specify the category.',
-    path: ['otherCategory'],
 });
 
 type ReportState = {
@@ -26,7 +20,6 @@ type ReportState = {
     title?: string[];
     description?: string[];
     category?: string[];
-    otherCategory?: string[];
     location?: string[];
     image?: string[];
   };
@@ -43,7 +36,6 @@ export async function submitIssue(
     title: formData.get('title'),
     description: formData.get('description'),
     category: formData.get('category'),
-    otherCategory: formData.get('otherCategory'),
     location: formData.get('location'),
     image: formData.get('image'),
   });
@@ -56,7 +48,7 @@ export async function submitIssue(
     };
   }
 
-  const { description, location } = validatedFields.data;
+  const { description, location, ...issueData } = validatedFields.data;
 
   try {
     const duplicateResult = await detectDuplicateIssues({
@@ -76,14 +68,35 @@ export async function submitIssue(
     // Non-fatal, continue with submission
   }
 
-  // In a real app, you would save the data to a database here.
-  console.log('New issue submitted:', validatedFields.data);
+  // Save to Firestore
+  try {
+    const { firestore } = getSdks(initializeFirebase());
+    const reportsCollection = collection(firestore, 'reports');
+    
+    // In a real app, you'd get the real user ID
+    const userId = 'mock-user-id'; 
+
+    await addDocumentNonBlocking(reportsCollection, {
+      ...issueData,
+      description,
+      location,
+      userId,
+      reportedAt: serverTimestamp(),
+      status: 'Reported',
+    });
+  } catch (error) {
+     console.error('Firestore submission failed:', error);
+     return {
+        message: 'Failed to save the issue to the database. Please try again.',
+        success: false,
+     }
+  }
 
   revalidatePath('/');
   revalidatePath('/issues');
   
   return {
-      message: "Issue submitted successfully!",
+      message: "Your issue has been successfully submitted!",
       success: true,
   }
 }

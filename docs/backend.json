@@ -52,6 +52,10 @@
           "type": "string",
           "description": "Reference to User. (Relationship: User 1:N IssueReport)"
         },
+        "title": {
+          "type": "string",
+          "description": "Title of the issue."
+        },
         "description": {
           "type": "string",
           "description": "Description of the issue."
@@ -60,30 +64,33 @@
           "type": "string",
           "description": "Geolocation of the issue (e.g., latitude, longitude)."
         },
-        "imageUrls": {
-          "type": "array",
-          "description": "URLs of the images associated with the issue report.",
-          "items": {
-            "type": "string"
-          }
+        "category": {
+          "type": "string",
+          "description": "Category of the issue (e.g., Roads, Waste)."
         },
-        "reportDate": {
+        "status": {
+          "type": "string",
+          "description": "Current status of the issue (e.g., Reported, In Progress, Resolved)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image associated with the issue report."
+        },
+        "reportedAt": {
           "type": "string",
           "description": "Date and time when the issue was reported.",
-          "format": "date-time"
-        },
-        "governmentDeadline": {
-          "type": "string",
-          "description": "Deadline given by the government for resolving the issue.",
           "format": "date-time"
         }
       },
       "required": [
         "id",
         "userId",
+        "title",
         "description",
         "location",
-        "reportDate"
+        "category",
+        "status",
+        "reportedAt"
       ]
     },
     "Poll": {
@@ -395,20 +402,16 @@
         }
       },
       {
-        "path": "/users/{userId}/issue_reports/{issueReportId}",
+        "path": "/reports/{reportId}",
         "definition": {
           "entityName": "IssueReport",
           "schema": {
             "$ref": "#/backend/entities/IssueReport"
           },
-          "description": "Stores issue reports created by users. This path ensures only the user can manage their own issue reports.",
+          "description": "Stores issue reports created by users. The `userId` is denormalized on the document to allow for user-based security rules.",
           "params": [
             {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            },
-            {
-              "name": "issueReportId",
+              "name": "reportId",
               "description": "The unique identifier of the issue report."
             }
           ]
@@ -551,6 +554,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to support the INDIA INSIGHTS application, focusing on issue reporting, poll generation, and a league/certificate system. The design emphasizes authorization independence, clarity, and scalability.  Authorization Independence is achieved through path-based ownership for user-specific data and denormalization where necessary, avoiding `get()` calls in security rules. Structural Segregation ensures that each collection has a homogeneous security posture. QAPs (Rules are not Filters) are supported by segregating data with different access requirements into separate collections. Radically Consistent naming conventions and explicit state modeling enhance debuggability.  \n\nSpecifically:\n\n*   **/users/{userId}/**: Stores user profiles. Path-based ownership ensures only the user can access their profile.\n*   **/users/{userId}/issue_reports/{issueReportId}**: Stores issue reports created by users. This path ensures only the user can manage their own issue reports.\n*   **/leagues/{leagueId}**: Stores league information. Open access for reading league details.\n*   **/leagues/{leagueId}/users/{userId}**:  Instead of storing `leagueId` inside `User`, we invert the relation. This is a DBAC and path based ownership model. Existence of the document under this path grants the user access to the league.\n*   **/polls/{pollId}**: Stores poll data. Publicly accessible for reading.\n*   **/polls/{pollId}/votes/{voteId}**: Stores user votes for each poll. Path-based ownership is used to control access to votes.\n*   **/certificates/{certificateId}**: Stores certificates. Certificates are stored in a top-level collection with the `userId` denormalized, so security rules can easily filter and authorize based on the certificate's `userId`.\n*   **/roles_admin/{userId}**: Documents in this collection indicate admin roles. Existence of a document grants admin privileges.\n*   **/feedbacks/{feedbackId}**: Stores user feedback. Open write access allows anyone to submit feedback, but read/update/delete are restricted."
+    "reasoning": "The Firestore structure is designed to support the INDIA INSIGHTS application, focusing on issue reporting, poll generation, and a league/certificate system. The design emphasizes authorization independence, clarity, and scalability.  Authorization Independence is achieved through path-based ownership for user-specific data and denormalization where necessary, avoiding `get()` calls in security rules. Structural Segregation ensures that each collection has a homogeneous security posture. QAPs (Rules are not Filters) are supported by segregating data with different access requirements into separate collections. Radically Consistent naming conventions and explicit state modeling enhance debuggability.  \n\nSpecifically:\n\n*   **/users/{userId}/**: Stores user profiles. Path-based ownership ensures only the user can access their profile.\n*   **/reports/{reportId}**: Stores issue reports created by users. The `userId` is denormalized on the document to allow for user-based security rules.\n*   **/leagues/{leagueId}**: Stores league information. Open access for reading league details.\n*   **/leagues/{leagueId}/users/{userId}**:  Instead of storing `leagueId` inside `User`, we invert the relation. This is a DBAC and path based ownership model. Existence of the document under this path grants the user access to the league.\n*   **/polls/{pollId}**: Stores poll data. Publicly accessible for reading.\n*   **/polls/{pollId}/votes/{voteId}**: Stores user votes for each poll. Path-based ownership is used to control access to votes.\n*   **/certificates/{certificateId}**: Stores certificates. Certificates are stored in a top-level collection with the `userId` denormalized, so security rules can easily filter and authorize based on the certificate's `userId`.\n*   **/roles_admin/{userId}**: Documents in this collection indicate admin roles. Existence of a document grants admin privileges.\n*   **/feedbacks/{feedbackId}**: Stores user feedback. Open write access allows anyone to submit feedback, but read/update/delete are restricted."
   }
 }
