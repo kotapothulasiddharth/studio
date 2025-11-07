@@ -49,10 +49,6 @@ export function YuktiBotIcon({ className }: { className?: string }) {
       
       {/* Shadow */}
       <ellipse cx="50" cy="80" rx="20" ry="3" fill="#000" opacity="0.3" />
-
-       {/* Motion lines/wings */}
-       <path d="M 75 48 Q 85 45, 90 40" stroke="#FFF" strokeWidth="2" fill="none" />
-       <path d="M 78 52 Q 95 55, 98 60 C 90 65, 80 60, 78 52" fill="#FFF" opacity="0.9" />
        
     </svg>
   );
