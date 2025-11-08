@@ -104,11 +104,18 @@ export function ReportIssueForm() {
 
       recognitionRef.current.onerror = (event: any) => {
         console.error('Speech recognition error', event.error);
-        toast({
-            variant: 'destructive',
-            title: 'Voice Error',
-            description: `Could not process audio: ${event.error}. Please type manually.`
-        });
+        if (event.error === 'no-speech') {
+            toast({
+                title: 'No Speech Detected',
+                description: 'I didn\'t hear anything. Please try again.',
+            });
+        } else {
+            toast({
+                variant: 'destructive',
+                title: 'Voice Error',
+                description: `Could not process audio: ${event.error}. Please type manually.`
+            });
+        }
         setIsRecording(false);
       };
       
