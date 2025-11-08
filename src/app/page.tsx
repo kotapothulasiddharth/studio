@@ -15,24 +15,24 @@ import React, { useState, useEffect } from 'react';
 
 const trendingData = [
     {
-        title: 'New Metro Line Approved',
-        description: 'The city council has approved the construction of a new metro line connecting East and West districts.',
-        status: 'Approved'
+        title: "Clean Water Mission",
+        description: "Providing safe drinking water across rural districts.",
+        status: "Ongoing",
     },
     {
-        title: 'Water Supply Disruptions',
-        description: 'Multiple areas are reporting intermittent water supply due to ongoing pipeline maintenance.',
-        status: 'Ongoing'
+        title: "Green City Initiative",
+        description: "New tree plantation and park restoration drives started in 12 cities.",
+        status: "Active",
     },
     {
-        title: 'Swachh Bharat 2.0 Campaign',
-        description: 'A new city-wide cleanliness drive is set to begin next month. Volunteers are welcome.',
-        status: 'New Scheme'
+        title: "Metro Expansion Phase 3",
+        description: "Connecting new routes to improve city transport and reduce traffic.",
+        status: "Approved",
     },
     {
-        title: 'Road Repair Initiative',
-        description: 'Public Works Department has completed 80% of the monsoon road repairs.',
-        status: 'Completed'
+        title: "Digital Governance Drive",
+        description: "Encouraging citizens to report civic issues online for faster action.",
+        status: "Launched",
     }
 ];
 
