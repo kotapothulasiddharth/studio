@@ -36,27 +36,37 @@ const trendingData = [
     }
 ];
 
-const dailyFact = {
-    type: 'Fact',
-    content: '1 in 5 civic issues reported online are resolved within 7 days.'
-};
+const dailyContentList = [
+    {
+        type: 'Quote',
+        content: 'Every citizen’s voice shapes governance.'
+    },
+    {
+        type: 'Fact',
+        content: '1 in 5 civic issues reported online are resolved within 7 days.'
+    },
+    {
+        type: 'Quote',
+        content: 'Transparency is the foundation of trust between people and the government.'
+    },
+    {
+        type: 'Fact',
+        content: 'India spends over ₹10,000 crore annually on urban development projects.'
+    }
+];
 
-const dailyQuote = {
-    type: 'Quote',
-    content: 'Every citizen’s voice shapes governance.'
-};
 
 export default function DashboardPage() {
   const { setYuktiOpen } = useYuktiBot();
   const latestIssues = [...issues].sort((a, b) => new Date(b.reportedAt).getTime() - new Date(a.reportedAt).getTime()).slice(0, 3);
-  const [dailyContent, setDailyContent] = useState(dailyQuote);
+  const [dailyContent, setDailyContent] = useState(dailyContentList[0]);
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
-    // Alternate between fact and quote daily
-    const day = new Date().getDate();
-    setDailyContent(day % 2 === 0 ? dailyFact : dailyQuote);
+    // Cycle through quotes daily
+    const dayOfYear = Math.floor((new Date().getTime() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 1000 / 60 / 60 / 24);
+    setDailyContent(dailyContentList[dayOfYear % dailyContentList.length]);
   }, []);
 
   return (
@@ -161,4 +171,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
