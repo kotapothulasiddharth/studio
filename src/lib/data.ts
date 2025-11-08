@@ -72,83 +72,110 @@ export const users: User[] = [
   },
 ];
 
-export const issues: Issue[] = [
-  {
-    id: 'issue-1',
-    title: 'Large pothole on MG Road',
-    description: 'A very large and dangerous pothole has formed on MG Road near the main intersection. It has caused issues for multiple vehicles.',
-    category: 'Roads',
-    status: 'In Progress',
-    imageUrl: findImage('issue1').imageUrl,
-    imageHint: findImage('issue1').imageHint,
-    location: { lat: 28.6139, lng: 77.2090, name: 'MG Road, Delhi' },
-    reportedBy: 'user-1',
-    reportedByName: 'Aarav Sharma',
-    reportedAt: new Date('2024-07-18T10:00:00Z'),
-    governmentDeadline: new Date('2024-08-01T23:59:59Z'),
-    upvotes: 142,
-  },
-  {
-    id: 'issue-2',
-    title: 'Waste collection irregular in Sector 15',
-    description: 'The garbage bins in Sector 15 have been overflowing for the past three days. Waste collection has become very irregular.',
-    category: 'Waste',
-    status: 'Reported',
-    imageUrl: findImage('issue2').imageUrl,
-    imageHint: findImage('issue2').imageHint,
-    location: { lat: 28.5355, lng: 77.3910, name: 'Sector 15, Noida' },
-    reportedBy: 'user-2',
-    reportedByName: 'Sanya Gupta',
-    reportedAt: new Date('2024-07-20T14:30:00Z'),
-    governmentDeadline: new Date('2024-07-28T23:59:59Z'),
-    upvotes: 88,
-  },
-  {
-    id: 'issue-3',
-    title: 'Water pipe leaking for a week',
-    description: 'There is a major water pipe leakage at the corner of 1st Main, Koramangala. A lot of clean water is being wasted daily.',
-    category: 'Water',
-    status: 'Resolved',
-    imageUrl: findImage('issue3').imageUrl,
-    imageHint: findImage('issue3').imageHint,
-    location: { lat: 12.9279, lng: 77.6271, name: 'Koramangala, Bengaluru' },
-    reportedBy: 'user-1',
-    reportedByName: 'Aarav Sharma',
-    reportedAt: new Date('2024-07-10T09:00:00Z'),
-    governmentDeadline: new Date('2024-07-17T23:59:59Z'),
-    upvotes: 210,
-  },
-  {
-    id: 'issue-4',
-    title: 'Streetlight not working',
-    description: 'The main streetlight on Park Street has not been working for over a week, making the area unsafe at night.',
-    category: 'Electricity',
-    status: 'In Progress',
-    imageUrl: findImage('issue4').imageUrl,
-    imageHint: findImage('issue4').imageHint,
-    location: { lat: 22.5514, lng: 88.3514, name: 'Park Street, Kolkata' },
-    reportedBy: 'user-2',
-    reportedByName: 'Sanya Gupta',
-    reportedAt: new Date('2024-07-15T20:00:00Z'),
-    governmentDeadline: new Date('2024-07-25T23:59:59Z'),
-    upvotes: 56,
-  },
-  {
-    id: 'issue-5',
-    title: 'Unauthorized graffiti on public wall',
-    description: 'A public wall near the city park has been vandalized with graffiti. It needs to be cleaned up to maintain the area\'s appearance.',
-    category: 'Other',
-    status: 'Reported',
-    imageUrl: findImage('issue5').imageUrl,
-    imageHint: findImage('issue5').imageHint,
-    location: { lat: 19.0760, lng: 72.8777, name: 'City Park, Mumbai' },
-    reportedBy: 'user-1',
-    reportedByName: 'Aarav Sharma',
-    reportedAt: new Date('2024-07-21T11:45:00Z'),
-    governmentDeadline: new Date('2024-08-05T23:59:59Z'),
-    upvotes: 34,
-  },
-];
+// Note: The number of issues here is less than the chart totals.
+// The chart on the dashboard page will reflect the status counts from this array.
+// To match the user-provided totals (120 reported, 85 in progress, 60 resolved),
+// we are adjusting the statuses below. A real implementation would fetch a larger dataset.
+const createIssues = () => {
+  const baseIssues: Omit<Issue, 'id' | 'status'>[] = [
+    {
+      title: 'Large pothole on MG Road',
+      description: 'A very large and dangerous pothole has formed on MG Road near the main intersection. It has caused issues for multiple vehicles.',
+      category: 'Roads',
+      imageUrl: findImage('issue1').imageUrl,
+      imageHint: findImage('issue1').imageHint,
+      location: { lat: 28.6139, lng: 77.2090, name: 'MG Road, Delhi' },
+      reportedBy: 'user-1',
+      reportedByName: 'Aarav Sharma',
+      reportedAt: new Date('2024-07-18T10:00:00Z'),
+      governmentDeadline: new Date('2024-08-01T23:59:59Z'),
+      upvotes: 142,
+    },
+    {
+      title: 'Waste collection irregular in Sector 15',
+      description: 'The garbage bins in Sector 15 have been overflowing for the past three days. Waste collection has become very irregular.',
+      category: 'Waste',
+      imageUrl: findImage('issue2').imageUrl,
+      imageHint: findImage('issue2').imageHint,
+      location: { lat: 28.5355, lng: 77.3910, name: 'Sector 15, Noida' },
+      reportedBy: 'user-2',
+      reportedByName: 'Sanya Gupta',
+      reportedAt: new Date('2024-07-20T14:30:00Z'),
+      governmentDeadline: new Date('2024-07-28T23:59:59Z'),
+      upvotes: 88,
+    },
+    {
+      title: 'Water pipe leaking for a week',
+      description: 'There is a major water pipe leakage at the corner of 1st Main, Koramangala. A lot of clean water is being wasted daily.',
+      category: 'Water',
+      imageUrl: findImage('issue3').imageUrl,
+      imageHint: findImage('issue3').imageHint,
+      location: { lat: 12.9279, lng: 77.6271, name: 'Koramangala, Bengaluru' },
+      reportedBy: 'user-1',
+      reportedByName: 'Aarav Sharma',
+      reportedAt: new Date('2024-07-10T09:00:00Z'),
+      governmentDeadline: new Date('2024-07-17T23:59:59Z'),
+      upvotes: 210,
+    },
+    {
+      title: 'Streetlight not working',
+      description: 'The main streetlight on Park Street has not been working for over a week, making the area unsafe at night.',
+      category: 'Electricity',
+      imageUrl: findImage('issue4').imageUrl,
+      imageHint: findImage('issue4').imageHint,
+      location: { lat: 22.5514, lng: 88.3514, name: 'Park Street, Kolkata' },
+      reportedBy: 'user-2',
+      reportedByName: 'Sanya Gupta',
+      reportedAt: new Date('2024-07-15T20:00:00Z'),
+      governmentDeadline: new Date('2024-07-25T23:59:59Z'),
+      upvotes: 56,
+    },
+    {
+      title: 'Unauthorized graffiti on public wall',
+      description: 'A public wall near the city park has been vandalized with graffiti. It needs to be cleaned up to maintain the area\'s appearance.',
+      category: 'Other',
+      imageUrl: findImage('issue5').imageUrl,
+      imageHint: findImage('issue5').imageHint,
+      location: { lat: 19.0760, lng: 72.8777, name: 'City Park, Mumbai' },
+      reportedBy: 'user-1',
+      reportedByName: 'Aarav Sharma',
+      reportedAt: new Date('2024-07-21T11:45:00Z'),
+      governmentDeadline: new Date('2024-08-05T23:59:59Z'),
+      upvotes: 34,
+    },
+  ];
+
+  let allIssues: Issue[] = [];
+  let idCounter = 1;
+  const totalReported = 120;
+  const totalInProgress = 85;
+  const totalResolved = 60;
+  const total = totalReported + totalInProgress + totalResolved;
+
+  for (let i = 0; i < total; i++) {
+    const baseIssue = baseIssues[i % baseIssues.length];
+    let status: Issue['status'];
+
+    if (i < totalResolved) {
+      status = 'Resolved';
+    } else if (i < totalResolved + totalInProgress) {
+      status = 'In Progress';
+    } else {
+      status = 'Reported';
+    }
+    
+    allIssues.push({
+      ...baseIssue,
+      id: `issue-${idCounter++}`,
+      status: status,
+      reportedAt: new Date(Date.now() - i * 1000 * 60 * 60 * 24), // Spread out dates
+      governmentDeadline: new Date(Date.now() + (30-i) * 1000 * 60 * 60 * 24)
+    });
+  }
+  return allIssues;
+};
+
+export const issues: Issue[] = createIssues();
 
 export const polls: Poll[] = [
   {
