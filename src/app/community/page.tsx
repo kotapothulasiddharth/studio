@@ -3,12 +3,13 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Users, MapPin, PlusCircle, Search, Trophy, Star, CalendarClock } from 'lucide-react';
+import { Users, MapPin, PlusCircle, Search, Trophy, Star, CalendarClock, Camera } from 'lucide-react';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { communities, leaderboard, upcomingEvents } from '@/lib/community-data';
+import { communities, leaderboard, upcomingEvents, pastActivities } from '@/lib/community-data';
 import { Separator } from '@/components/ui/separator';
+import { formatDistanceToNow } from 'date-fns';
 
 function CommunityCard({ community }: { community: (typeof communities)[0] }) {
     return (
@@ -120,6 +121,44 @@ function UpcomingEvents() {
     )
 }
 
+function PastActivityFeed() {
+    return (
+        <div className="mt-8">
+            <h2 className="text-2xl font-bold tracking-tight font-headline mb-4">Past Activity Feed</h2>
+            <div className="space-y-6">
+                {pastActivities.map(activity => (
+                    <Card key={activity.id} className="overflow-hidden">
+                        <div className="grid grid-cols-1 md:grid-cols-3">
+                             <div className="md:col-span-1">
+                                <div className="relative h-48 md:h-full w-full bg-muted">
+                                    <Image
+                                        src={activity.imageUrl}
+                                        alt={activity.description}
+                                        fill
+                                        className="object-cover"
+                                        data-ai-hint={activity.imageHint}
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                    <div className="absolute bottom-0 left-0 p-3 text-white">
+                                        <p className="text-xs font-semibold flex items-center gap-1"><Camera className="w-3 h-3" /> Photo from the event</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="md:col-span-2 p-4">
+                                <p className="text-xs text-muted-foreground mb-1">{formatDistanceToNow(activity.timestamp, { addSuffix: true })} - <span className="font-semibold text-primary">{activity.groupName}</span></p>
+                                <p className="font-semibold text-foreground mb-2">{activity.description}</p>
+                                <p className="text-sm text-muted-foreground bg-muted/50 p-2 rounded-md">
+                                    <span className="font-bold text-foreground">{activity.memberCount} members</span> completed this activity and earned <span className="font-bold text-amber-500">{activity.pointsEarned} points</span> for their community!
+                                </p>
+                            </div>
+                        </div>
+                    </Card>
+                ))}
+            </div>
+        </div>
+    );
+}
+
 
 export default function CommunityPage() {
   return (
@@ -150,6 +189,7 @@ export default function CommunityPage() {
                 ))}
             </div>
             <UpcomingEvents />
+            <PastActivityFeed />
         </div>
         <div className="lg:col-span-1">
             <Leaderboard />

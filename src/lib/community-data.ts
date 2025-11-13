@@ -85,3 +85,26 @@ export const upcomingEvents = [
         imageHint: 'tree plantation'
     }
 ];
+
+export const pastActivities = [
+    {
+        id: 'activity-1',
+        timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000), // Yesterday
+        groupName: 'Kukatpally Clean Up Team',
+        memberCount: 5,
+        description: 'Cleaned the Begumpet Footpath and surrounding areas.',
+        imageUrl: 'https://picsum.photos/seed/begumpet/600/400',
+        imageHint: 'people cleaning street',
+        pointsEarned: 50,
+    },
+    {
+        id: 'activity-2',
+        timestamp: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
+        groupName: 'Indiranagar Green Warriors',
+        memberCount: 2,
+        description: 'Planted 50 new saplings near the 100ft road park.',
+        imageUrl: 'https://picsum.photos/seed/100ftroad/600/400',
+        imageHint: 'saplings planting',
+        pointsEarned: 80,
+    },
+];
