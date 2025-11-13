@@ -52,6 +52,29 @@ function CommunityCard({ community }: { community: (typeof communities)[0] }) {
     )
 }
 
+function StreakProgress() {
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2">
+                    <span className="text-2xl">🔥</span> Your Community Streak
+                </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+                <div className="flex items-center justify-between text-sm">
+                    <span className="text-muted-foreground">Days Active</span>
+                    <span className="font-bold">4 days</span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                    <span className="text-muted-foreground">Tasks Completed</span>
+                    <span className="font-bold">7 tasks</span>
+                </div>
+                 <Button variant="link" className="px-0 h-auto text-xs">View my history</Button>
+            </CardContent>
+        </Card>
+    )
+}
+
 function Leaderboard() {
     return (
         <Card>
@@ -230,6 +253,7 @@ export default function CommunityPage() {
             <PastActivityFeed />
         </div>
         <div className="lg:col-span-1 space-y-8">
+            <StreakProgress />
             <Leaderboard />
             <ActiveMissions />
         </div>
