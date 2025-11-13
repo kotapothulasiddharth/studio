@@ -63,4 +63,25 @@ export const leaderboard = [
         imageUrl: 'https://picsum.photos/seed/kukatpally/64/64',
         imageHint: 'people cleaning park',
     },
-]
+];
+
+export const upcomingEvents = [
+    {
+        id: 'event-1',
+        title: 'Clean Metro Area',
+        location: 'Kukatpally',
+        time: 'Today 4:00 PM',
+        participants: 18,
+        imageUrl: 'https://picsum.photos/seed/metroclean/600/400',
+        imageHint: 'people cleaning'
+    },
+    {
+        id: 'event-2',
+        title: 'Tree Plantation Drive',
+        location: 'Indiranagar',
+        time: 'Today 9:00 AM',
+        participants: 25,
+        imageUrl: 'https://picsum.photos/seed/treedrive/600/400',
+        imageHint: 'tree plantation'
+    }
+];

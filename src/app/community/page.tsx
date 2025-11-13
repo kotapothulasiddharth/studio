@@ -1,12 +1,13 @@
+
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Users, MapPin, PlusCircle, Search, Trophy, Star } from 'lucide-react';
+import { Users, MapPin, PlusCircle, Search, Trophy, Star, CalendarClock } from 'lucide-react';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { communities, leaderboard } from '@/lib/community-data';
+import { communities, leaderboard, upcomingEvents } from '@/lib/community-data';
 import { Separator } from '@/components/ui/separator';
 
 function CommunityCard({ community }: { community: (typeof communities)[0] }) {
@@ -85,6 +86,40 @@ function Leaderboard() {
     );
 }
 
+function UpcomingEvents() {
+    return (
+        <div className="mt-8">
+             <h2 className="text-2xl font-bold tracking-tight font-headline mb-4">Today’s Community Activities</h2>
+             <div className="space-y-4">
+                {upcomingEvents.map(event => (
+                    <Card key={event.id} className="transition-all duration-300 hover:shadow-lg hover:border-primary/30">
+                        <CardContent className="p-4 flex items-center gap-4">
+                            <div className="relative h-16 w-16 rounded-md overflow-hidden bg-muted">
+                                 <Image
+                                    src={event.imageUrl}
+                                    alt={event.title}
+                                    fill
+                                    className="object-cover"
+                                    data-ai-hint={event.imageHint}
+                                />
+                            </div>
+                            <div className="flex-1">
+                                <p className="font-semibold">{event.title}</p>
+                                <div className="text-xs text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 mt-1">
+                                    <span className="flex items-center gap-1.5"><MapPin className="h-3 w-3" /> {event.location}</span>
+                                    <span className="flex items-center gap-1.5"><CalendarClock className="h-3 w-3" /> {event.time}</span>
+                                    <span className="flex items-center gap-1.5"><Users className="h-3 w-3" /> {event.participants} volunteers</span>
+                                </div>
+                            </div>
+                            <Button variant="outline" size="sm">Join Event</Button>
+                        </CardContent>
+                    </Card>
+                ))}
+             </div>
+        </div>
+    )
+}
+
 
 export default function CommunityPage() {
   return (
@@ -106,7 +141,7 @@ export default function CommunityPage() {
         </div>
       </div>
       
-      <div className="grid lg:grid-cols-3 gap-8">
+      <div className="grid lg:grid-cols-3 gap-8 items-start">
         <div className="lg:col-span-2">
             <h2 className="text-2xl font-bold tracking-tight font-headline mb-4 flex items-center gap-2"><MapPin/> Nearby Communities</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -114,6 +149,7 @@ export default function CommunityPage() {
                     <CommunityCard key={community.id} community={community} />
                 ))}
             </div>
+            <UpcomingEvents />
         </div>
         <div className="lg:col-span-1">
             <Leaderboard />
