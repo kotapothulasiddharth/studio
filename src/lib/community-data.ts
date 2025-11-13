@@ -88,11 +88,31 @@ export const upcomingEvents = [
 
 export const pastActivities = [
     {
+        id: 'activity-3',
+        timestamp: new Date('2024-11-14T10:00:00Z'),
+        groupName: 'Indiranagar Green Warriors',
+        memberCount: 12,
+        description: 'Begumpet Tree Plantation',
+        imageUrl: 'https://picsum.photos/seed/100ftroad/600/400',
+        imageHint: 'saplings planting',
+        pointsEarned: 110,
+    },
+    {
+        id: 'activity-4',
+        timestamp: new Date('2024-11-13T12:00:00Z'),
+        groupName: 'Helping Hands Mumbai',
+        memberCount: 8,
+        description: 'Distributed Food at Jubilee Hills',
+        imageUrl: 'https://picsum.photos/seed/fooddrive/600/400',
+        imageHint: 'food distribution',
+        pointsEarned: 70,
+    },
+    {
         id: 'activity-1',
-        timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000), // Yesterday
+        timestamp: new Date('2024-11-11T09:00:00Z'),
         groupName: 'Kukatpally Clean Up Team',
         memberCount: 5,
-        description: 'Cleaned the Begumpet Footpath and surrounding areas.',
+        description: 'Cleaned SR Nagar Park',
         imageUrl: 'https://picsum.photos/seed/begumpet/600/400',
         imageHint: 'people cleaning street',
         pointsEarned: 50,
@@ -108,6 +128,7 @@ export const pastActivities = [
         pointsEarned: 80,
     },
 ];
+
 
 export const activeMissions = [
     {
@@ -132,3 +153,5 @@ export const activeMissions = [
         icon: 'default',
     }
 ];
+
+    
