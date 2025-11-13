@@ -4,9 +4,14 @@
 import { useEffect, useState } from 'react';
 import { useUser, useFirestore } from '@/firebase';
 import { doc, getDoc } from 'firebase/firestore';
-import { upcomingEvents, pastActivities } from '@/lib/community-data';
+import { upcomingEvents, pastActivities, communities, leaderboard, activeMissions } from '@/lib/community-data';
 import Image from 'next/image';
 import { CommunityStories } from '@/components/community/CommunityStories';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Search, Plus, Trophy, BarChart, Users, Compass, Zap, Target } from 'lucide-react';
+import Link from 'next/link';
 
 interface Metric {
   title: string;
@@ -112,16 +117,141 @@ export default function CommunityPage() {
 
   return (
     <div className="space-y-8">
+      {/* --- TOP SECTION (Old UI) --- */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight font-headline">Community Hub</h1>
           <p className="text-muted-foreground">Join forces with your neighbors to create real change.</p>
         </div>
+        <div className="flex gap-2">
+            <Button variant="outline">
+                <Search className="mr-2 h-4 w-4" />
+                Find a Group
+            </Button>
+            <Button>
+                <Plus className="mr-2 h-4 w-4" />
+                Create a Group
+            </Button>
+        </div>
       </div>
-      
+
+       <div className="grid gap-4 md:grid-cols-3">
+          <Card className="bg-primary/5 border-primary/20">
+              <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-primary"><Compass /> Discover & Join</CardTitle>
+              </CardHeader>
+              <CardContent>
+                  <p className="text-sm text-primary/80">Find local groups and events happening in your neighborhood.</p>
+              </CardContent>
+          </Card>
+           <Card className="bg-secondary">
+              <CardHeader>
+                  <CardTitle className="flex items-center gap-2"><Zap /> Earn Points & Streaks</CardTitle>
+              </CardHeader>
+              <CardContent>
+                  <p className="text-sm text-secondary-foreground/80">Complete missions to climb the leaderboard and maintain your activity streak.</p>
+              </CardContent>
+          </Card>
+           <Card className="bg-secondary">
+              <CardHeader>
+                  <CardTitle className="flex items-center gap-2"><Target /> Create & Lead</CardTitle>
+              </CardHeader>
+              <CardContent>
+                  <p className="text-sm text-secondary-foreground/80">Start your own community group and organize events to make an impact.</p>
+              </CardContent>
+          </Card>
+      </div>
+
       <CommunityStories />
 
-      <h2>📊 Impact Metrics</h2>
+      {/* --- MIDDLE SECTION (New Sections) --- */}
+      <div className="grid gap-8 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">Nearby Communities</h2>
+          <div className="space-y-4">
+              {communities.map((community) => (
+                  <Card key={community.id} className="overflow-hidden">
+                      <div className="grid md:grid-cols-12">
+                           <div className="md:col-span-4 lg:col-span-3">
+                               <div className="relative h-48 md:h-full w-full bg-muted">
+                                  <Image src={community.imageUrl} alt={community.name} fill className="object-cover" data-ai-hint={community.imageHint} />
+                               </div>
+                           </div>
+                           <div className="md:col-span-8 lg:col-span-9 flex flex-col">
+                                <CardHeader>
+                                    <div className="flex justify-between items-start">
+                                        <CardTitle className="font-headline text-lg mb-1">{community.name}</CardTitle>
+                                        <div className="text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 px-2 py-1 rounded-full">{community.tag}</div>
+                                    </div>
+                                    <CardDescription>{community.location}</CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <p className="text-sm text-muted-foreground line-clamp-2 mb-4 h-10">{community.description}</p>
+                                    <div className="flex items-center gap-6 text-sm">
+                                        <div className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> {community.members} Members</div>
+                                        <div className="flex items-center gap-2"><Trophy className="h-4 w-4 text-primary" /> {community.points} Points</div>
+                                    </div>
+                                </CardContent>
+                                <div className="p-6 pt-0 mt-auto">
+                                    <Button className="w-full">Join Community</Button>
+                                </div>
+                           </div>
+                      </div>
+                  </Card>
+              ))}
+          </div>
+        </div>
+
+        <div className="lg:col-span-1 space-y-6">
+            <Card>
+              <CardHeader>
+                  <CardTitle className="font-headline flex items-center gap-2"><Trophy className="text-yellow-500"/> Leaderboard</CardTitle>
+                  <CardDescription>Top Community Groups</CardDescription>
+              </CardHeader>
+              <CardContent>
+                  <ul className="space-y-4">
+                      {leaderboard.map((group, index) => (
+                          <li key={group.id} className="flex items-center gap-4">
+                              <span className="text-lg font-bold text-muted-foreground w-6 text-center">{index + 1}</span>
+                              <Avatar>
+                                  <AvatarImage src={group.imageUrl} alt={group.name} data-ai-hint={group.imageHint} />
+                                  <AvatarFallback>{group.name.charAt(0)}</AvatarFallback>
+                              </Avatar>
+                              <div className="flex-1">
+                                  <p className="font-semibold">{group.name}</p>
+                                  <p className="text-sm text-muted-foreground">{group.points.toLocaleString()} points</p>
+                              </div>
+                          </li>
+                      ))}
+                  </ul>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                  <CardTitle className="font-headline flex items-center gap-2"><Target /> Active Missions</CardTitle>
+                  <CardDescription>Tasks happening near you</CardDescription>
+              </CardHeader>
+              <CardContent>
+                  <ul className="space-y-3">
+                      {activeMissions.map(mission => (
+                          <li key={mission.id} className="p-3 border rounded-lg bg-background">
+                              <p className="font-semibold">{mission.title}</p>
+                              <p className="text-xs text-muted-foreground mb-2">By {mission.groupName}</p>
+                              <div className="flex justify-between items-center">
+                                  <span className="text-sm font-bold text-primary">+{mission.points} Points</span>
+                                  <Button size="sm" variant="secondary">Do Task</Button>
+                              </div>
+                          </li>
+                      ))}
+                  </ul>
+              </CardContent>
+            </Card>
+        </div>
+      </div>
+
+      {/* --- BOTTOM SECTION (Instagram Layout) --- */}
+      <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">📊 Impact Metrics</h2>
       <div className="metrics-grid" id="metricsGrid">
         {metrics.length > 0 ? (
           metrics.map((m, index) => (
@@ -140,10 +270,10 @@ export default function CommunityPage() {
         )}
       </div>
 
-      <h2>📅 Today's Action</h2>
+      <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">📅 Today's Action</h2>
       <TodayAction />
 
-      <h2>📸 Community Activity</h2>
+      <h2 className="text-2xl font-bold tracking-tight my-4 font-headline">📸 Community Activity</h2>
       <div className="activity-grid" id="activityGrid">
         {pastActivities.map(activity => (
             <div key={activity.id} className="activity-card">
