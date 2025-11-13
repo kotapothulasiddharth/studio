@@ -1,9 +1,10 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
 import { useUser, useFirestore } from '@/firebase';
 import { doc, getDoc } from 'firebase/firestore';
-import { upcomingEvents } from '@/lib/community-data';
+import { upcomingEvents, pastActivities } from '@/lib/community-data';
 import Image from 'next/image';
 
 interface Metric {
@@ -141,7 +142,14 @@ export default function CommunityPage() {
       <TodayAction />
 
       <h2>📸 Community Activity</h2>
-      <div className="activity-grid" id="activityGrid"></div>
+      <div className="activity-grid" id="activityGrid">
+        {pastActivities.map(activity => (
+            <div key={activity.id} className="activity-card">
+                <Image src={activity.imageUrl} alt={activity.description} width={300} height={300} data-ai-hint={activity.imageHint} />
+                <div className="caption">{activity.description}</div>
+            </div>
+        ))}
+      </div>
     </div>
   );
 }
