@@ -46,43 +46,7 @@ export function MapView({ issues }: MapViewProps) {
   return (
     <Card>
       <CardContent className="p-0">
-        <div className="relative w-full aspect-[4/3] bg-muted overflow-hidden">
-          <Image
-            src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Mercator_projection_SW.jpg"
-            alt="Map of India"
-            layout="fill"
-            objectFit="cover"
-            className="opacity-20"
-          />
-          <TooltipProvider>
-            <div className="absolute inset-0">
-              {issues.map((issue) => {
-                const { x, y } = convertCoordsToPercent(issue.location.lat, issue.location.lng);
-                return (
-                  <Tooltip key={issue.id} delayDuration={100}>
-                    <TooltipTrigger asChild>
-                      <Link href={`/issues/${issue.id}`}>
-                        <div
-                          className={cn(
-                            "absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-white border-2 animate-pulse",
-                            categoryColors[issue.category]
-                          )}
-                          style={{ left: `${x}%`, top: `${y}%` }}
-                        >
-                          {categoryIcons[issue.category]}
-                        </div>
-                      </Link>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p className="font-semibold">{issue.title}</p>
-                      <p className="text-sm text-muted-foreground">{issue.category} in {issue.location.name}</p>
-                    </TooltipContent>
-                  </Tooltip>
-                );
-              })}
-            </div>
-          </TooltipProvider>
-        </div>
+        <div id="issuesMap" style={{ height: '80vh', width: '100%', borderRadius: '12px' }}></div>
       </CardContent>
     </Card>
   );
