@@ -1,3 +1,4 @@
+
 'use client';
 
 import { notFound } from 'next/navigation';
@@ -9,10 +10,10 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import Image from 'next/image';
 import { formatDistanceToNow } from 'date-fns';
 
-export default function CommunityGroupPage({ params }: { params: { groupId: string } }) {
-  const community = communities.find((c) => c.id === params.groupId);
-  const tasks = groupTasks.filter(t => t.groupId === params.groupId);
-  const activities = pastActivities.filter(a => a.groupId === params.groupId);
+export default function CommunityGroupPage({ params: { groupId } }: { params: { groupId: string } }) {
+  const community = communities.find((c) => c.id === groupId);
+  const tasks = groupTasks.filter(t => t.groupId === groupId);
+  const activities = pastActivities.filter(a => a.groupId === groupId);
 
   if (!community) {
     notFound();
