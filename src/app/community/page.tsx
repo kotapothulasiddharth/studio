@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -13,6 +12,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Search, Plus, Trophy, BarChart, Users, Compass, Zap, Target, CalendarClock } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 interface Metric {
   title: string;
@@ -117,19 +117,10 @@ export default function CommunityPage() {
     loadMetrics();
   }, [user, firestore]);
   
-  const handleGroupClick = (groupId: string) => {
-    toast({
-      title: 'Community Clicked',
-      description: `You clicked on community with ID: ${groupId}`,
-    });
-    // In a real app, you would navigate to the group's page
-    // For example: router.push(`/community/${groupId}`);
-  };
-
   return (
     <div className="space-y-8">
       {/* --- TOP SECTION --- */}
-      <div className="community-header">
+       <div className="community-header">
           <h1 className="text-3xl font-bold tracking-tight font-headline">Community Hub</h1>
           <p className="text-muted-foreground">Join forces with your neighbors to create real change.</p>
 
@@ -168,18 +159,15 @@ export default function CommunityPage() {
           <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">Nearby Communities</h2>
           <div className="space-y-4">
               {communities.map((community) => (
-                  <Card 
-                    key={community.id} 
-                    className="overflow-hidden transition-shadow hover:shadow-lg cursor-pointer"
-                    onClick={() => handleGroupClick(community.id)}
-                  >
-                      <div className="grid md:grid-cols-12">
-                           <div className="md:col-span-4 lg:col-span-3">
-                               <div className="relative h-48 md:h-full w-full bg-muted">
+                  <Link href={`/community/${community.id}`} key={community.id} className="block group">
+                    <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-primary/50">
+                        <div className="grid md:grid-cols-12">
+                            <div className="md:col-span-4 lg:col-span-3">
+                                <div className="relative h-48 md:h-full w-full bg-muted">
                                   <Image src={community.imageUrl} alt={community.name} fill className="object-cover" data-ai-hint={community.imageHint} />
-                               </div>
-                           </div>
-                           <div className="md:col-span-8 lg:col-span-9 flex flex-col">
+                                </div>
+                            </div>
+                            <div className="md:col-span-8 lg:col-span-9 flex flex-col">
                                 <CardHeader>
                                     <div className="flex justify-between items-start">
                                         <CardTitle className="font-headline text-lg mb-1">{community.name}</CardTitle>
@@ -195,11 +183,12 @@ export default function CommunityPage() {
                                     </div>
                                 </CardContent>
                                 <div className="p-6 pt-0 mt-auto">
-                                    <Button className="w-full" onClick={(e) => { e.stopPropagation(); handleGroupClick(community.id)}}>Join Community</Button>
+                                    <Button className="w-full">Join Community</Button>
                                 </div>
-                           </div>
-                      </div>
-                  </Card>
+                            </div>
+                        </div>
+                    </Card>
+                  </Link>
               ))}
           </div>
         </div>
