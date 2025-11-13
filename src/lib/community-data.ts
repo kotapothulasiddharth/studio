@@ -108,3 +108,27 @@ export const pastActivities = [
         pointsEarned: 80,
     },
 ];
+
+export const activeMissions = [
+    {
+        id: 'mission-1',
+        title: 'Plant 3 saplings',
+        groupName: 'Indiranagar Green Warriors',
+        points: 90,
+        icon: 'Plant',
+    },
+    {
+        id: 'mission-2',
+        title: 'Report a new pothole',
+        groupName: 'City Wide',
+        points: 30,
+        icon: 'Search',
+    },
+    {
+        id: 'mission-3',
+        title: 'Verify 5 resolved issues',
+        groupName: 'City Wide',
+        points: 50,
+        icon: 'default',
+    }
+];

@@ -1,13 +1,12 @@
-
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Users, MapPin, PlusCircle, Search, Trophy, Star, CalendarClock, Camera } from 'lucide-react';
+import { Users, MapPin, PlusCircle, Search, Trophy, Star, CalendarClock, Camera, Target, Leaf } from 'lucide-react';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { communities, leaderboard, upcomingEvents, pastActivities } from '@/lib/community-data';
+import { communities, leaderboard, upcomingEvents, pastActivities, activeMissions } from '@/lib/community-data';
 import { Separator } from '@/components/ui/separator';
 import { formatDistanceToNow } from 'date-fns';
 
@@ -159,6 +158,45 @@ function PastActivityFeed() {
     );
 }
 
+function ActiveMissions() {
+    const missionIcons: { [key: string]: React.ReactNode } = {
+        'default': <Target className="w-5 h-5 text-primary" />,
+        'Plant': <Leaf className="w-5 h-5 text-green-500" />,
+        'Clean': <Search className="w-5 h-5 text-blue-500" />,
+    };
+
+    return (
+        <Card className="mt-8">
+            <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2">
+                   <Target /> Active Missions
+                </CardTitle>
+                <CardDescription>Help your community and earn points!</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <ul className="space-y-4">
+                    {activeMissions.map(mission => (
+                        <li key={mission.id}>
+                            <Card className="bg-muted/50">
+                                <CardContent className="p-3 flex items-center gap-3">
+                                    <div className="p-2 bg-background rounded-full">
+                                        {missionIcons[mission.icon] || missionIcons['default']}
+                                    </div>
+                                    <div className="flex-1">
+                                        <p className="font-semibold text-sm">{mission.title}</p>
+                                        <p className="text-xs text-muted-foreground">by {mission.groupName}</p>
+                                        <p className="text-xs font-bold text-amber-500 mt-1">Reward: {mission.points} points</p>
+                                    </div>
+                                    <Button size="sm" variant="outline">Do Task</Button>
+                                </CardContent>
+                            </Card>
+                        </li>
+                    ))}
+                </ul>
+            </CardContent>
+        </Card>
+    );
+}
 
 export default function CommunityPage() {
   return (
@@ -191,8 +229,9 @@ export default function CommunityPage() {
             <UpcomingEvents />
             <PastActivityFeed />
         </div>
-        <div className="lg:col-span-1">
+        <div className="lg:col-span-1 space-y-8">
             <Leaderboard />
+            <ActiveMissions />
         </div>
       </div>
     </div>
