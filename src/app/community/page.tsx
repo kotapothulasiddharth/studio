@@ -43,16 +43,15 @@ function TodayAction() {
   }
 
   return (
-    <div className="relative rounded-2xl overflow-hidden text-white text-center p-5 flex flex-col justify-center items-center" style={{minHeight: '150px'}}>
+    <div className="relative rounded-2xl overflow-hidden text-white text-center p-5 flex flex-col justify-center items-center backdrop-blur-md bg-black/30 border border-white/20" style={{minHeight: '150px'}}>
       <Image
         src={event.imageUrl}
         alt={event.title}
         fill
         objectFit="cover"
-        className="opacity-40"
+        className="opacity-20 z-0"
         data-ai-hint={event.imageHint}
       />
-       <div className="absolute inset-0 bg-black/40"></div>
       <div className="relative z-10">
         <h2 className="text-2xl font-bold text-white drop-shadow-md">🔥 {event.title}</h2>
         <p className="text-lg drop-shadow-sm">🕒 {event.time}</p>
