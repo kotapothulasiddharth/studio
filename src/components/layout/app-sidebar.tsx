@@ -44,7 +44,8 @@ export function AppSidebar() {
   
   const isActive = (href: string) => {
     if (href === '/dashboard' && pathname === '/') return false;
-    return href === '/' ? pathname === href : pathname.startsWith(href);
+    if (href === '/' && pathname !== '/') return false;
+    return pathname.startsWith(href);
   };
 
   return (
