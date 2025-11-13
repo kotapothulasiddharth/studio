@@ -277,6 +277,32 @@
         "feedback_text",
         "timestamp"
       ]
+    },
+    "UserCommunityStreak": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserCommunityStreak",
+      "type": "object",
+      "description": "Tracks a user's community engagement streak.",
+      "properties": {
+        "streak_days": {
+          "type": "number",
+          "description": "The number of consecutive days the user has been active."
+        },
+        "tasks_completed": {
+          "type": "number",
+          "description": "The total number of community tasks completed by the user."
+        },
+        "last_active": {
+          "type": "string",
+          "description": "The timestamp of the user's last recorded community activity.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "streak_days",
+        "tasks_completed",
+        "last_active"
+      ]
     }
   },
   "auth": {
@@ -438,10 +464,24 @@
             }
           ]
         }
+      },
+      {
+        "path": "/user_community_streaks/{userId}",
+        "definition": {
+          "entityName": "UserCommunityStreak",
+          "schema": {
+            "$ref": "#/backend/entities/UserCommunityStreak"
+          },
+          "description": "Stores the community streak for each user. Path-based ownership ensures a user can only access their own streak data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore structure is designed to support the INDIA INSIGHTS application, focusing on issue reporting, poll generation, and a league/certificate system. The design emphasizes authorization independence, clarity, and scalability.  Authorization Independence is achieved through path-based ownership for user-specific data and denormalization where necessary, avoiding `get()` calls in security rules. Structural Segregation ensures that each collection has a homogeneous security posture. QAPs (Rules are not Filters) are supported by segregating data with different access requirements into separate collections. Radically Consistent naming conventions and explicit state modeling enhance debuggability.  \n\nSpecifically:\n\n*   **/users/{userId}/**: Stores user profiles. Path-based ownership ensures only the user can access their profile.\n*   **/reports/{reportId}**: Stores issue reports. Allows for anonymous creation.\n*   **/leagues/{leagueId}**: Stores league information. Open access for reading league details.\n*   **/leagues/{leagueId}/users/{userId}**:  Instead of storing `leagueId` inside `User`, we invert the relation. This is a DBAC and path based ownership model. Existence of the document under this path grants the user access to the league.\n*   **/polls/{pollId}**: Stores poll data. Publicly accessible for reading.\n*   **/polls/{pollId}/votes/{voteId}**: Stores user votes for each poll. Path-based ownership is used to control access to votes.\n*   **/certificates/{certificateId}**: Stores certificates. Certificates are stored in a top-level collection with the `userId` denormalized, so security rules can easily filter and authorize based on the certificate's `userId`.\n*   **/roles_admin/{userId}**: Documents in this collection indicate admin roles. Existence of a document grants admin privileges.\n*   **/feedbacks/{feedbackId}**: Stores user feedback, allowing for anonymous submissions."
+    "reasoning": "The Firestore structure is designed to support the INDIA INSIGHTS application, focusing on issue reporting, poll generation, and a league/certificate system. The design emphasizes authorization independence, clarity, and scalability.  Authorization Independence is achieved through path-based ownership for user-specific data and denormalization where necessary, avoiding `get()` calls in security rules. Structural Segregation ensures that each collection has a homogeneous security posture. QAPs (Rules are not Filters) are supported by segregating data with different access requirements into separate collections. Radically Consistent naming conventions and explicit state modeling enhance debuggability.  \n\nSpecifically:\n\n*   **/users/{userId}/**: Stores user profiles. Path-based ownership ensures only the user can access their profile.\n*   **/reports/{reportId}**: Stores issue reports. Allows for anonymous creation.\n*   **/leagues/{leagueId}**: Stores league information. Open access for reading league details.\n*   **/leagues/{leagueId}/users/{userId}**:  Instead of storing `leagueId` inside `User`, we invert the relation. This is a DBAC and path based ownership model. Existence of the document under this path grants the user access to the league.\n*   **/polls/{pollId}**: Stores poll data. Publicly accessible for reading.\n*   **/polls/{pollId}/votes/{voteId}**: Stores user votes for each poll. Path-based ownership is used to control access to votes.\n*   **/certificates/{certificateId}**: Stores certificates. Certificates are stored in a top-level collection with the `userId` denormalized, so security rules can easily filter and authorize based on the certificate's `userId`.\n*   **/roles_admin/{userId}**: Documents in this collection indicate admin roles. Existence of a document grants admin privileges.\n*   **/feedbacks/{feedbackId}**: Stores user feedback, allowing for anonymous submissions.\n*   **/user_community_streaks/{userId}**: Stores each user's community engagement data. Path-based ownership ensures privacy and security."
   }
 }
-
-    
