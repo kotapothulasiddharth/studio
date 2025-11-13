@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Search, Plus, Trophy, BarChart, Users, Compass, Zap, Target, CalendarClock } from 'lucide-react';
 import Link from 'next/link';
+import { useToast } from '@/hooks/use-toast';
 
 interface Metric {
   title: string;
@@ -71,6 +72,7 @@ export default function CommunityPage() {
   const { user } = useUser();
   const firestore = useFirestore();
   const [metrics, setMetrics] = useState<Metric[]>([]);
+  const { toast } = useToast();
 
   useEffect(() => {
     async function loadMetrics() {
@@ -114,6 +116,15 @@ export default function CommunityPage() {
 
     loadMetrics();
   }, [user, firestore]);
+  
+  const handleGroupClick = (groupId: string) => {
+    toast({
+      title: 'Community Clicked',
+      description: `You clicked on community with ID: ${groupId}`,
+    });
+    // In a real app, you would navigate to the group's page
+    // For example: router.push(`/community/${groupId}`);
+  };
 
   return (
     <div className="space-y-8">
@@ -157,7 +168,11 @@ export default function CommunityPage() {
           <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">Nearby Communities</h2>
           <div className="space-y-4">
               {communities.map((community) => (
-                  <Card key={community.id} className="overflow-hidden">
+                  <Card 
+                    key={community.id} 
+                    className="overflow-hidden transition-shadow hover:shadow-lg cursor-pointer"
+                    onClick={() => handleGroupClick(community.id)}
+                  >
                       <div className="grid md:grid-cols-12">
                            <div className="md:col-span-4 lg:col-span-3">
                                <div className="relative h-48 md:h-full w-full bg-muted">
@@ -180,7 +195,7 @@ export default function CommunityPage() {
                                     </div>
                                 </CardContent>
                                 <div className="p-6 pt-0 mt-auto">
-                                    <Button className="w-full">Join Community</Button>
+                                    <Button className="w-full" onClick={(e) => { e.stopPropagation(); handleGroupClick(community.id)}}>Join Community</Button>
                                 </div>
                            </div>
                       </div>
