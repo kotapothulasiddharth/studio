@@ -10,7 +10,7 @@ import { CommunityStories } from '@/components/community/CommunityStories';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Search, Plus, Trophy, BarChart, Users, Compass, Zap, Target } from 'lucide-react';
+import { Search, Plus, Trophy, BarChart, Users, Compass, Zap, Target, CalendarClock } from 'lucide-react';
 import Link from 'next/link';
 
 interface Metric {
@@ -270,10 +270,10 @@ export default function CommunityPage() {
         )}
       </div>
 
-      <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">📅 Today's Action</h2>
+      <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">🔥 Today’s Actions Near You</h2>
       <TodayAction />
 
-      <h2 className="text-2xl font-bold tracking-tight my-4 font-headline">📸 Community Activity</h2>
+      <h2 className="text-2xl font-bold tracking-tight my-4 font-headline">📸 Recent Community Activity</h2>
       <div className="activity-grid" id="activityGrid">
         {pastActivities.map(activity => (
             <div key={activity.id} className="activity-card">
@@ -285,3 +285,5 @@ export default function CommunityPage() {
     </div>
   );
 }
+
+    
