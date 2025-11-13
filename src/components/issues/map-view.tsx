@@ -7,7 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import ReactDOMServer from 'react-dom/server';
 import { MarkerClusterer } from '@googlemaps/markerclusterer';
 import { Button } from '../ui/button';
-import { Layers, Dot, WholeWord, Heat, RefreshCw } from 'lucide-react';
+import { Layers, Dot, Flame, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 
@@ -195,7 +195,7 @@ export function MapView({ issues }: { issues: Issue[] }) {
                  className={cn("gap-1", viewMode === 'heatmap' && 'bg-primary/20 text-primary-foreground')}
                 onClick={() => setViewMode('heatmap')}
             >
-                <Heat /> Heatmap
+                <Flame /> Heatmap
             </Button>
         </div>
       </div>
