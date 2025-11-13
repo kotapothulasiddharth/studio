@@ -188,3 +188,39 @@
     from { width: 0%; }
     to { width: 100%; }
 }
+
+.community-header {
+    margin-bottom: 30px;
+}
+
+.community-buttons {
+    margin: 20px 0;
+    display: flex;
+    gap: 12px;
+}
+
+.btn-primary {
+    background: #0288d1;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.feature-boxes {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.feature-card {
+    flex: 1;
+    background: #0f1c2e;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #183153;
+}
+.feature-card h3 { color: #72b4ff; }
+.feature-card p { color: #bcd4f6; }
