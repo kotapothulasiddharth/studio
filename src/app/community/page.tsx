@@ -3,11 +3,63 @@
 import { useEffect, useState } from 'react';
 import { useUser, useFirestore } from '@/firebase';
 import { doc, getDoc } from 'firebase/firestore';
+import { upcomingEvents } from '@/lib/community-data';
+import Image from 'next/image';
 
 interface Metric {
   title: string;
   text: string;
 }
+
+interface UpcomingEvent {
+  id: string;
+  title: string;
+  location: string;
+  time: string;
+  participants: number;
+  imageUrl: string;
+  imageHint: string;
+}
+
+function TodayAction() {
+  const [event, setEvent] = useState<UpcomingEvent | null>(null);
+
+  useEffect(() => {
+    // Find an event for today from the mock data
+    const todayEvent = upcomingEvents.find(e => e.time.includes('Today'));
+    setEvent(todayEvent || null);
+  }, []);
+
+  if (!event) {
+    return (
+        <div className="metric-card animate-pulse bg-muted/50 border-muted-foreground/20" style={{ padding: '20px', minHeight: '150px' }}>
+             <div className="h-7 w-2/3 mx-auto bg-muted-foreground/20 rounded-md"></div>
+             <div className="h-5 w-1/2 mx-auto mt-3 bg-muted-foreground/20 rounded-md"></div>
+             <div className="h-5 w-1/3 mx-auto mt-2 bg-muted-foreground/20 rounded-md"></div>
+        </div>
+    );
+  }
+
+  return (
+    <div className="relative rounded-2xl overflow-hidden text-white text-center p-5 flex flex-col justify-center items-center" style={{minHeight: '150px'}}>
+      <Image
+        src={event.imageUrl}
+        alt={event.title}
+        layout="fill"
+        objectFit="cover"
+        className="opacity-40"
+        data-ai-hint={event.imageHint}
+      />
+       <div className="absolute inset-0 bg-black/40"></div>
+      <div className="relative z-10">
+        <h2 className="text-2xl font-bold text-white drop-shadow-md">🔥 {event.title}</h2>
+        <p className="text-lg drop-shadow-sm">🕒 {event.time}</p>
+        <p className="text-lg drop-shadow-sm">📍 {event.location}</p>
+      </div>
+    </div>
+  );
+}
+
 
 export default function CommunityPage() {
   const { user } = useUser();
@@ -86,7 +138,7 @@ export default function CommunityPage() {
       </div>
 
       <h2>📅 Today's Action</h2>
-      <div id="todayAction"></div>
+      <TodayAction />
 
       <h2>📸 Community Activity</h2>
       <div className="activity-grid" id="activityGrid"></div>
