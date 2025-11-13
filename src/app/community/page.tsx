@@ -1,88 +1,123 @@
-
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Users, MapPin, PlusCircle } from 'lucide-react';
+import { Users, MapPin, PlusCircle, Search, Trophy, Star } from 'lucide-react';
 import Image from 'next/image';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { communities, leaderboard } from '@/lib/community-data';
+import { Separator } from '@/components/ui/separator';
 
-const communities = [
-    {
-        id: 'comm-1',
-        name: 'Koramangala Clean-Up Crew',
-        location: 'Bengaluru, Karnataka',
-        members: 128,
-        description: 'Dedicated to keeping the streets and parks of Koramangala clean. We organize weekly clean-up drives and awareness campaigns.',
-        imageUrl: 'https://picsum.photos/seed/comm1/600/400',
-        imageHint: 'group people cleaning',
-    },
-    {
-        id: 'comm-2',
-        name: 'Andheri West Pothole Fixers',
-        location: 'Mumbai, Maharashtra',
-        members: 75,
-        description: 'A group of proactive citizens identifying and reporting road-related issues to the BMC. We believe in action!',
-        imageUrl: 'https://picsum.photos/seed/comm2/600/400',
-        imageHint: 'city street road',
-    },
-    {
-        id: 'comm-3',
-        name: 'Delhi Green Warriors',
-        location: 'New Delhi, Delhi',
-        members: 210,
-        description: 'Focused on increasing the green cover in Delhi. We conduct tree plantation drives and advocate for sustainable policies.',
-        imageUrl: 'https://picsum.photos/seed/comm3/600/400',
-        imageHint: 'forest trees',
-    },
-];
+function CommunityCard({ community }: { community: (typeof communities)[0] }) {
+    return (
+        <Card className="overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl hover:border-primary/50">
+            <div className="relative h-40 w-full bg-muted">
+                <Image
+                    src={community.imageUrl}
+                    alt={community.name}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={community.imageHint}
+                />
+            </div>
+            <CardHeader>
+                <div className="flex items-start justify-between">
+                    <CardTitle className="font-headline text-lg">{community.name}</CardTitle>
+                    <Badge variant="outline">{community.tag}</Badge>
+                </div>
+                <CardDescription className="flex items-center gap-1 text-xs pt-1">
+                    <MapPin className="h-3 w-3" />
+                    {community.location}
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow flex flex-col">
+                <p className="text-sm text-muted-foreground line-clamp-2 flex-grow">{community.description}</p>
+                <div className="flex items-center justify-between text-sm mt-4 text-muted-foreground">
+                    <div className="flex items-center gap-2">
+                        <Users className="h-4 w-4 text-primary" />
+                        <span>{community.members} members</span>
+                    </div>
+                    <div className="flex items-center gap-2 font-semibold text-amber-500">
+                        <Star className="h-4 w-4" />
+                        <span>{community.points} pts</span>
+                    </div>
+                </div>
+            </CardContent>
+            <div className="p-6 pt-0">
+                <Button className="w-full">Join Community</Button>
+            </div>
+        </Card>
+    )
+}
+
+function Leaderboard() {
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2">
+                    <Trophy className="text-amber-400" /> Leaderboard
+                </CardTitle>
+                <CardDescription>Most active communities in your district.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <ul className="space-y-4">
+                    {leaderboard.map((item, index) => (
+                        <li key={item.id} className="flex items-center gap-4">
+                            <span className="font-bold text-lg w-6 text-center text-muted-foreground">{index + 1}</span>
+                             <Avatar className="h-10 w-10 border">
+                                <AvatarImage src={item.imageUrl} alt={item.name} data-ai-hint={item.imageHint}/>
+                                <AvatarFallback>{item.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div className="flex-1">
+                                <p className="font-semibold">{item.name}</p>
+                                <p className="text-xs text-muted-foreground">{item.location}</p>
+                            </div>
+                            <div className="text-right">
+                                <p className="font-bold text-amber-500">{item.points} pts</p>
+                                <p className="text-xs text-muted-foreground">{item.members} members</p>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            </CardContent>
+        </Card>
+    );
+}
+
 
 export default function CommunityPage() {
   return (
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight font-headline">Community Circles</h1>
-          <p className="text-muted-foreground">Join local groups to discuss issues and organize events.</p>
+          <h1 className="text-3xl font-bold tracking-tight font-headline">Community Hub</h1>
+          <p className="text-muted-foreground">Join forces with your neighbors to create real change.</p>
         </div>
-        <Button>
-            <PlusCircle className="mr-2 h-4 w-4" />
-            Create a New Circle
-        </Button>
+        <div className="flex items-center gap-2">
+            <Button variant="outline">
+                <Search className="mr-2 h-4 w-4" />
+                Find a Group
+            </Button>
+            <Button>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Create a Group
+            </Button>
+        </div>
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {communities.map((community) => (
-          <Card key={community.id} className="overflow-hidden flex flex-col">
-            <div className="relative h-40 w-full">
-              <Image
-                src={community.imageUrl}
-                alt={community.name}
-                fill
-                className="object-cover"
-                data-ai-hint={community.imageHint}
-              />
+      
+      <div className="grid lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2">
+            <h2 className="text-2xl font-bold tracking-tight font-headline mb-4 flex items-center gap-2"><MapPin/> Nearby Communities</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {communities.map((community) => (
+                    <CommunityCard key={community.id} community={community} />
+                ))}
             </div>
-            <CardHeader>
-              <CardTitle className="font-headline text-lg">{community.name}</CardTitle>
-              <CardDescription className="flex items-center gap-1 text-xs">
-                <MapPin className="h-3 w-3" />
-                {community.location}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="flex-grow">
-              <p className="text-sm text-muted-foreground line-clamp-3 flex-grow">{community.description}</p>
-              <div className="flex items-center gap-4 text-sm mt-4 text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                      <Users className="h-4 w-4 text-primary" />
-                      <span>{community.members} members</span>
-                  </div>
-              </div>
-            </CardContent>
-            <div className="p-6 pt-0">
-                <Button className="w-full">Join Circle</Button>
-            </div>
-          </Card>
-        ))}
+        </div>
+        <div className="lg:col-span-1">
+            <Leaderboard />
+        </div>
       </div>
     </div>
   );
