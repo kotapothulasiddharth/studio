@@ -57,8 +57,8 @@
     {
       "id": "story-clean-1",
       "description": "Full screen image for cleaning story 1",
-      "imageUrl": "https://images.unsplash.com/photo-1562693538-b13cc8095b97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVvcGxlJTIwY2xlYW5pbmclMjBzdHJlZXR8ZW58MHx8fHwxNzYzMDQwNjEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "people cleaning street"
+      "imageUrl": "https://images.unsplash.com/photo-1516245834210-c4c1427873AB?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx2b2x1bnRlZXJzJTIwY2xlYW5pbmclMjBwYXJrfGVufDB8fHx8MTc2MzA0MDYxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "volunteers cleaning park"
     },
     {
       "id": "story-clean-2",
