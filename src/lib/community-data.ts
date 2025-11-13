@@ -1,4 +1,5 @@
 
+
 export const communities = [
     {
         id: 'comm-kukatpally',
@@ -89,6 +90,7 @@ export const upcomingEvents = [
 export const pastActivities = [
     {
         id: 'activity-3',
+        groupId: 'comm-indiranagar',
         timestamp: new Date('2024-11-14T10:00:00Z'),
         groupName: 'Indiranagar Green Warriors',
         memberCount: 12,
@@ -99,6 +101,7 @@ export const pastActivities = [
     },
     {
         id: 'activity-4',
+        groupId: 'comm-bandra',
         timestamp: new Date('2024-11-13T12:00:00Z'),
         groupName: 'Helping Hands Mumbai',
         memberCount: 8,
@@ -109,6 +112,7 @@ export const pastActivities = [
     },
     {
         id: 'activity-1',
+        groupId: 'comm-kukatpally',
         timestamp: new Date('2024-11-11T09:00:00Z'),
         groupName: 'Kukatpally Clean Up Team',
         memberCount: 5,
@@ -119,6 +123,7 @@ export const pastActivities = [
     },
     {
         id: 'activity-2',
+        groupId: 'comm-indiranagar',
         timestamp: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
         groupName: 'Indiranagar Green Warriors',
         memberCount: 2,
