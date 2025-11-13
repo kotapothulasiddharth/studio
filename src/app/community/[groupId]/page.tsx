@@ -1,13 +1,15 @@
 'use client';
 
 import { notFound } from 'next/navigation';
-import { communities } from '@/lib/community-data';
+import { communities, groupTasks } from '@/lib/community-data';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ChevronsLeft } from 'lucide-react';
+import { ChevronsLeft, Calendar, Award } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function CommunityGroupPage({ params }: { params: { groupId: string } }) {
   const community = communities.find((c) => c.id === params.groupId);
+  const tasks = groupTasks.filter(t => t.groupId === params.groupId);
 
   if (!community) {
     notFound();
@@ -25,9 +27,34 @@ export default function CommunityGroupPage({ params }: { params: { groupId: stri
       </div>
       <div className="text-center">
         <h1 className="text-3xl font-bold tracking-tight font-headline">{community.name}</h1>
-        <p className="text-muted-foreground">Details for community group ID: {params.groupId}</p>
-        <p className="mt-4">This is a placeholder page for the group details. More content will be added soon!</p>
+        <p className="text-muted-foreground">{community.location}</p>
+        <p className="mt-4 max-w-2xl mx-auto">{community.description}</p>
       </div>
+
+      <div>
+        <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline text-center">Group Tasks</h2>
+        {tasks.length > 0 ? (
+           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {tasks.map(task => (
+              <Card key={task.id} className="task-card">
+                <CardHeader>
+                  <CardTitle className="text-lg">{task.name}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground mb-4 h-10">{task.description}</p>
+                  <div className="flex justify-between items-center text-sm">
+                     <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /> {task.deadline}</span>
+                     <span className="flex items-center gap-1.5 font-bold text-primary"><Award className="h-4 w-4" /> {task.rewardPoints} Points</span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-muted-foreground">No active tasks for this group.</p>
+        )}
+      </div>
+
     </div>
   );
 }

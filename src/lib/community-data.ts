@@ -154,4 +154,12 @@ export const activeMissions = [
     }
 ];
 
+export const groupTasks = [
+    { id: 'task-1', groupId: 'comm-kukatpally', name: 'Clean up the market square', description: 'Collect litter and segregate waste at the main market.', deadline: '2024-08-15', rewardPoints: 50 },
+    { id: 'task-2', groupId: 'comm-kukatpally', name: 'Report broken streetlights', description: 'Survey and report all non-functional streetlights in Zone 3.', deadline: '2024-08-20', rewardPoints: 30 },
+    { id: 'task-3', groupId: 'comm-indiranagar', name: 'Water new saplings', description: 'Ensure all recently planted saplings are watered twice a week.', deadline: '2024-08-30', rewardPoints: 40 },
+    { id: 'task-4', groupId: 'comm-indiranagar', name: 'Organize composting workshop', description: 'Host a workshop for residents on how to start home composting.', deadline: '2024-09-05', rewardPoints: 100 },
+    { id: 'task-5', groupId: 'comm-bandra', name: 'Evening food distribution', description: 'Help prepare and distribute food packets to the homeless near the station.', deadline: '2024-08-18', rewardPoints: 70 },
+    { id: 'task-6', groupId: 'comm-bandra', name: 'Collect old clothes', description: 'Organize a collection drive for old clothes to be donated.', deadline: '2024-09-01', rewardPoints: 60 },
+];
     

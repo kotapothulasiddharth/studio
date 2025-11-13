@@ -244,3 +244,7 @@
     height: 100%;
     object-fit: cover;
 }
+
+.task-card {
+  @apply bg-muted/50 border-border transition-all hover:shadow-lg hover:border-primary/50;
+}
