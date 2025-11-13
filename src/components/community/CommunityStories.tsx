@@ -70,10 +70,10 @@ export function CommunityStories() {
 
   return (
     <>
-      <div className="flex space-x-4 overflow-x-auto pb-4">
+      <div className="stories-row">
         {communityStories.map(story => (
-          <div key={story.id} className="flex-shrink-0 text-center cursor-pointer group" onClick={() => handleStoryClick(story)}>
-            <div className="relative w-20 h-20 rounded-full p-1 border-2 border-dashed border-primary/50 group-hover:border-primary transition-all duration-300 group-hover:scale-110">
+          <div key={story.id} className="text-center cursor-pointer group" onClick={() => handleStoryClick(story)}>
+            <div className="story-circle p-1 transition-all duration-300 group-hover:scale-110">
               <div className="relative w-full h-full rounded-full overflow-hidden bg-muted flex items-center justify-center text-3xl">
                 <Image src={story.coverImageUrl} alt={story.title} layout="fill" objectFit="cover" className="group-hover:scale-110 transition-transform" />
                 <div className="absolute inset-0 bg-black/20"></div>

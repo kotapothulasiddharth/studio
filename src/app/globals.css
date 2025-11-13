@@ -224,3 +224,23 @@
 }
 .feature-card h3 { color: #72b4ff; }
 .feature-card p { color: #bcd4f6; }
+
+.stories-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.story-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid #00bcd4;
+    overflow: hidden;
+    cursor: pointer;
+}
+.story-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

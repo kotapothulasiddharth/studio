@@ -117,54 +117,41 @@ export default function CommunityPage() {
 
   return (
     <div className="space-y-8">
-      {/* --- TOP SECTION (Old UI) --- */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
+      {/* --- TOP SECTION --- */}
+      <div className="community-header">
           <h1 className="text-3xl font-bold tracking-tight font-headline">Community Hub</h1>
           <p className="text-muted-foreground">Join forces with your neighbors to create real change.</p>
-        </div>
-        <div className="flex gap-2">
-            <Button variant="outline">
-                <Search className="mr-2 h-4 w-4" />
-                Find a Group
-            </Button>
-            <Button>
-                <Plus className="mr-2 h-4 w-4" />
-                Create a Group
-            </Button>
-        </div>
-      </div>
 
-       <div className="grid gap-4 md:grid-cols-3">
-          <Card className="bg-primary/5 border-primary/20">
-              <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-primary"><Compass /> Discover & Join</CardTitle>
-              </CardHeader>
-              <CardContent>
-                  <p className="text-sm text-primary/80">Find local groups and events happening in your neighborhood.</p>
-              </CardContent>
-          </Card>
-           <Card className="bg-secondary">
-              <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><Zap /> Earn Points & Streaks</CardTitle>
-              </CardHeader>
-              <CardContent>
-                  <p className="text-sm text-secondary-foreground/80">Complete missions to climb the leaderboard and maintain your activity streak.</p>
-              </CardContent>
-          </Card>
-           <Card className="bg-secondary">
-              <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><Target /> Create & Lead</CardTitle>
-              </CardHeader>
-              <CardContent>
-                  <p className="text-sm text-secondary-foreground/80">Start your own community group and organize events to make an impact.</p>
-              </CardContent>
-          </Card>
+          <div className="community-buttons">
+              <Button variant="outline">
+                  <Search className="mr-2 h-4 w-4" />
+                  Find a Group
+              </Button>
+              <Button>
+                  <Plus className="mr-2 h-4 w-4" />
+                  Create a Group
+              </Button>
+          </div>
+          
+          <div className="feature-boxes">
+              <div className="feature-card">
+                  <h3 className="flex items-center gap-2 text-primary"><Compass /> Discover & Join</h3>
+                  <p className="text-sm text-primary/80">Find local groups dedicated to cleanliness, plantation drives, and social help.</p>
+              </div>
+              <div className="feature-card">
+                  <h3 className="flex items-center gap-2"><Zap /> Earn Points & Streaks</h3>
+                  <p className="text-sm text-secondary-foreground/80">Complete tasks, earn 3x points, and climb the leaderboard.</p>
+              </div>
+              <div className="feature-card">
+                  <h3 className="flex items-center gap-2"><Target /> Create & Lead</h3>
+                  <p className="text-sm text-secondary-foreground/80">Start your own community group and lead your area.</p>
+              </div>
+          </div>
       </div>
 
       <CommunityStories />
 
-      {/* --- MIDDLE SECTION (New Sections) --- */}
+      {/* --- MIDDLE SECTION --- */}
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">Nearby Communities</h2>
@@ -285,5 +272,3 @@ export default function CommunityPage() {
     </div>
   );
 }
-
-    
