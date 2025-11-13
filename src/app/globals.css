@@ -162,3 +162,28 @@
   color: #bcd4f6;
   font-size: 14px;
 }
+
+.story-viewer {
+    animation: story-fade-in 0.3s ease-out;
+}
+
+@keyframes story-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.story-progress-bar {
+    animation-play-state: paused;
+}
+
+.story-progress-bar.active {
+    animation-name: story-progress;
+    animation-timing-function: linear;
+    animation-duration: 5s; /* This will be controlled by style */
+    animation-play-state: running;
+}
+
+@keyframes story-progress {
+    from { width: 0%; }
+    to { width: 100%; }
+}

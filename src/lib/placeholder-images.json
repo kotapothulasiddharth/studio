@@ -47,6 +47,60 @@
       "description": "Graffiti on wall",
       "imageUrl": "https://images.unsplash.com/photo-1571446390594-87abc6667406?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmFmZml0aSUyMHdhbGx8ZW58MHx8fHwxNzYxODUwMzUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "graffiti wall"
+    },
+    {
+      "id": "story-clean-cover",
+      "description": "Cover image for cleaning story",
+      "imageUrl": "https://images.unsplash.com/photo-1687962575992-f923c41e6c75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZW9wbGUlMjBjbGVhbmluZ3xlbnwwfHx8fDE3NjMwNDA2MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "people cleaning"
+    },
+    {
+      "id": "story-clean-1",
+      "description": "Full screen image for cleaning story 1",
+      "imageUrl": "https://images.unsplash.com/photo-1562693538-b13cc8095b97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVvcGxlJTIwY2xlYW5pbmclMjBzdHJlZXR8ZW58MHx8fHwxNzYzMDQwNjEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "people cleaning street"
+    },
+    {
+      "id": "story-clean-2",
+      "description": "Full screen image for cleaning story 2",
+      "imageUrl": "https://images.unsplash.com/photo-1553425724-03f23313270a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0cmFzaCUyMGJhZ3MlMjBjb2xsZWN0ZWR8ZW58MHx8fHwxNzYzMDQwNjEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "trash bags collected"
+    },
+    {
+      "id": "story-plant-cover",
+      "description": "Cover image for plantation story",
+      "imageUrl": "https://images.unsplash.com/photo-1720038340797-7c662e660f10?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0cmVlJTIwc2FwbGluZ3xlbnwwfHx8fDE3NjMwNDA2MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tree sapling"
+    },
+    {
+      "id": "story-plant-1",
+      "description": "Full screen image for plantation story 1",
+      "imageUrl": "https://images.unsplash.com/photo-1670360058560-3943be7b7595?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZW9wbGUlMjBwbGFudGluZyUyMHRyZWVzfGVufDB8fHx8MTc2MzA0MDYxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "people planting trees"
+    },
+    {
+      "id": "story-plant-2",
+      "description": "Full screen image for plantation story 2",
+      "imageUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Zm9yZXN0JTIwc2FwbGluZ3N8ZW58MHx8fHwxNzYzMDQwNjEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "forest saplings"
+    },
+    {
+      "id": "story-help-cover",
+      "description": "Cover image for helping story",
+      "imageUrl": "https://images.unsplash.com/photo-1620841713108-18ad2b52d15c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZWxwaW5nJTIwaGFuZHN8ZW58MHx8fHwxNzYyOTk0MDUzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "helping hands"
+    },
+    {
+      "id": "story-help-1",
+      "description": "Full screen image for helping story 1",
+      "imageUrl": "https://images.unsplash.com/photo-1609139027234-57570f43f692?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmb29kJTIwZGlzdHJpYnV0aW9ufGVufDB8fHx8MTc2MzA0MDYxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food distribution"
+    },
+    {
+      "id": "story-help-2",
+      "description": "Full screen image for helping story 2",
+      "imageUrl": "https://images.unsplash.com/photo-1652811434897-66ae7144d3bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx2b2x1bnRlZXJzJTIwd29ya2luZ3xlbnwwfHx8fDE3NjMwMDQ3ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "volunteers working"
     }
   ]
 }

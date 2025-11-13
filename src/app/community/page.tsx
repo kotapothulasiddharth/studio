@@ -6,6 +6,7 @@ import { useUser, useFirestore } from '@/firebase';
 import { doc, getDoc } from 'firebase/firestore';
 import { upcomingEvents, pastActivities } from '@/lib/community-data';
 import Image from 'next/image';
+import { CommunityStories } from '@/components/community/CommunityStories';
 
 interface Metric {
   title: string;
@@ -46,7 +47,7 @@ function TodayAction() {
       <Image
         src={event.imageUrl}
         alt={event.title}
-        layout="fill"
+        fill
         objectFit="cover"
         className="opacity-40"
         data-ai-hint={event.imageHint}
@@ -119,6 +120,8 @@ export default function CommunityPage() {
         </div>
       </div>
       
+      <CommunityStories />
+
       <h2>📊 Impact Metrics</h2>
       <div className="metrics-grid" id="metricsGrid">
         {metrics.length > 0 ? (
