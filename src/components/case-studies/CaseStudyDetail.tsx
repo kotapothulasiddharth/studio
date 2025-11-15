@@ -81,7 +81,9 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
     utter.onstart = () => setIsPlaying(true);
     utter.onend = () => setIsPlaying(false);
     utter.onerror = (event) => {
-        console.error("Speech synthesis error:", event.error);
+        if (event.error !== 'interrupted') {
+          console.error("Speech synthesis error:", event.error);
+        }
         setIsPlaying(false);
     };
     
