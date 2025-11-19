@@ -5,64 +5,31 @@ import React from "react";
 export function YuktiBotIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 100 100"
+      viewBox="0 0 24 24"
+      fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={cn(className)}
     >
-      <defs>
-        <linearGradient id="yukti-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#87CEEB" />
-          <stop offset="100%" stopColor="#00BFFF" />
-        </linearGradient>
-      </defs>
-      
-      {/* Main light blue background circle */}
-      <circle cx="50" cy="50" r="50" fill="url(#yukti-grad)" />
-
-      {/* Robot Body */}
-      <path 
-        d="M 68,30 C 85,45 85,65 68,80 L 32,80 C 15,65 15,45 32,30 Z"
-        fill="#ADD8E6" 
+      <path
+        d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z"
+        fill="currentColor"
       />
-      <path 
-        d="M 68,30 C 85,45 85,65 68,80 L 32,80 C 15,65 15,45 32,30 Z"
-        stroke="#000000" strokeWidth="2" fill="none"
+      <path
+        d="M12 18C14.21 18 16 16.21 16 14H8C8 16.21 9.79 18 12 18Z"
+        fill="currentColor"
       />
-
-      {/* Black parts */}
-      <path d="M 32,30 Q 50,25 68,30 L 65,40 Q 50,35 35,40 Z" fill="#000000" />
-      <path d="M 35,75 L 65,75 L 68,80 L 32,80 Z" fill="#000000" />
-
-      {/* Eye */}
-      <circle cx="42" cy="55" r="10" fill="#FFFFFF" />
-      <circle cx="42" cy="55" r="5" fill="#000000" />
-      <path d="M 32,50 a 15,15 0 0,1 20,-5" stroke="#000000" strokeWidth="1.5" fill="none" />
-
-
-      {/* Side piece */}
-       <path 
-        d="M 65,45 C 75,45 80,50 75,60 L 65,65 C 60,60 60,50 65,45 Z"
-        fill="#ADD8E6" stroke="#000000" strokeWidth="2"
+      <path
+        d="M12 6C11.17 6 10.5 6.67 10.5 7.5C10.5 8.33 11.17 9 12 9C12.83 9 13.5 8.33 13.5 7.5C13.5 6.67 12.83 6 12 6Z"
+        fill="currentColor"
       />
-       <circle cx="70" cy="55" r="4" fill="#ADD8E6" stroke="#000000" strokeWidth="2" />
-
-      {/* Mouth/Vent */}
-      <path 
-        d="M 40,70 C 35,75 35,85 45,85 L 55,85 C 65,85 65,75 60,70 Z"
-        fill="#444444" stroke="#000000" strokeWidth="2"
+      <path
+        d="M16 10C15.17 10 14.5 10.67 14.5 11.5C14.5 12.33 15.17 13 16 13C16.83 13 17.5 12.33 17.5 11.5C17.5 10.67 16.83 10 16 10Z"
+        fill="currentColor"
       />
-
-       {/* Wheels */}
-      <ellipse cx="35" cy="80" rx="8" ry="6" fill="#222222" stroke="#000000" strokeWidth="1.5" />
-      <ellipse cx="65" cy="80" rx="8" ry="6" fill="#222222" stroke="#000000" strokeWidth="1.5" />
-
-      {/* Antennae */}
-      <path d="M 40,30 C 35,15 45,15 50,30" fill="none" stroke="#000000" strokeWidth="2" />
-      <path d="M 60,30 C 65,15 55,15 50,30" fill="none" stroke="#000000" strokeWidth="2" />
-
-      {/* Floating piece */}
-      <path d="M 80,40 L 88,38 L 85,32 Z" fill="#ADD8E6" stroke="#000000" strokeWidth="1.5" />
-
+      <path
+        d="M8 10C7.17 10 6.5 10.67 6.5 11.5C6.5 12.33 7.17 13 8 13C8.83 13 9.5 12.33 9.5 11.5C9.5 10.67 8.83 10 8 10Z"
+        fill="currentColor"
+      />
     </svg>
   );
 }
