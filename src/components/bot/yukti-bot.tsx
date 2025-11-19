@@ -164,7 +164,7 @@ export function YuktiBot() {
     <>
       <Button
         variant="default"
-        className="fixed bottom-6 right-6 h-20 w-20 rounded-full shadow-lg p-0 bg-transparent hover:bg-transparent hover:scale-105 transition-transform duration-300"
+        className="fixed bottom-6 right-6 h-20 w-20 rounded-full shadow-lg p-0 hover:scale-105 transition-transform duration-300"
         size="icon"
         onClick={() => setYuktiOpen(true)}
       >
