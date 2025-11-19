@@ -1,0 +1,54 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny all access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Allow authenticated users to read/write their own chat history
+    match /chats/{chatId} {
+      allow read, write: if request.auth != null;
+      // Further refinement could be: if request.auth.uid == chatId;
+    }
+
+    // Allow public read access to site data, but only admins can write
+    match /siteData/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Allow public read access for issues, polls, case studies etc.
+    match /issues/{issueId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+    }
+    
+    match /case-studies/{studyId} {
+        allow read: if true;
+        allow create: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    match /reports/{reportId} {
+        allow read: if true;
+        allow create: if true; // Allow anonymous reports
+    }
+
+    match /feedbacks/{feedbackId} {
+        allow read: if request.auth != null && request.auth.token.admin == true;
+        allow create: if true; // Allow anonymous feedback
+    }
+
+    // Allow users to read and write their own community streak data
+    match /user_community_streaks/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Basic user profile rules
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

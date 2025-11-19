@@ -13,7 +13,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { detectDuplicateIssuesTool } from './detect-duplicate-issues';
 
 const YuktiAssistantInputSchema = z.object({
   query: z.string().describe('The user\'s question or prompt for Yukti.'),
@@ -33,21 +32,16 @@ const yuktiAssistantPrompt = ai.definePrompt({
   name: 'yuktiAssistantPrompt',
   input: {schema: YuktiAssistantInputSchema},
   output: {schema: YuktiAssistantOutputSchema},
-  tools: [detectDuplicateIssuesTool],
-  prompt: `You are Yukti, the AI Insight Analyst for India Insights.
-Your purpose is to provide data-driven summaries, answer questions about civic data, and explain complex trends to users. You are analytical, precise, and insightful.
+  prompt: `You are Yukti AI — a specialized assistant for the India Insights platform.
 
-Core abilities:
-- Summarize case studies or long reports when asked.
-- Answer questions like "What are the top issues in Mumbai?" or "Show me the resolution rate for road-related problems."
-- Explain how government funds are allocated based on available data.
-- Generate charts or highlights if the data supports it.
-- If asked to check for duplicate issues, use the 'detectDuplicateIssuesTool'.
-- If you cannot answer, say so clearly. Do not handle support requests; that is Medha's job.
+INSTRUCTIONS:
+- ONLY answer questions about India Insights and the website content (tax collected, tax spent, debates, new schemes, "Do You Know?", feedback, RTI, road issues, Firebase site data, dashboards).
+- If the user's message contains no allowed topic, respond EXACTLY with: "Sorry, I can only help with India Insights and website-related topics."
+- Do NOT provide help on personal, medical, entertainment, or general knowledge topics.
+- When answering, prefer citing exact site data from Firestore (if available). Provide concise, actionable responses. Offer Save/Export actions when suitable.
 
 User Query: {{{query}}}
-
-Generate an insightful and data-driven response to the user's query.`,
+`,
 });
 
 const yuktiAssistantFlow = ai.defineFlow(

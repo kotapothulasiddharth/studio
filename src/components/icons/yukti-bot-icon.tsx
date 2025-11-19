@@ -8,12 +8,11 @@ export function YuktiBotIcon({ className }: { className?: string }) {
       viewBox="0 0 100 100"
       xmlns="http://www.w3.org/2000/svg"
       className={cn(className)}
-      
     >
       <defs>
-        <linearGradient id="yukti-body-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1a232a" />
-          <stop offset="100%" stopColor="#0d1117" />
+        <linearGradient id="yukti-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#B68CFF" />
+          <stop offset="100%" stopColor="#FF7DC5" />
         </linearGradient>
          <filter id="glow">
           <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
@@ -24,23 +23,17 @@ export function YuktiBotIcon({ className }: { className?: string }) {
         </filter>
       </defs>
       
-      {/* Background circle to fill the button */}
-      <circle cx="50" cy="50" r="50" fill="hsl(var(--primary))" />
-
-      {/* Main Bot Head Shape with Gradient */}
-      <rect x="20" y="25" width="60" height="50" rx="15" fill="url(#yukti-body-grad)" stroke="#000" strokeWidth="2" />
+      {/* Main Bot Head Shape */}
+      <path d="M 25 30 C 20 30, 20 30, 20 35 L 20 65 C 20 70, 20 70, 25 70 L 75 70 C 80 70, 80 70, 80 65 L 80 35 C 80 30, 80 30, 75 30 Z" fill="url(#yukti-grad)" opacity="0.15" />
+      <path d="M 25 30 C 20 30, 20 30, 20 35 L 20 65 C 20 70, 20 70, 25 70 L 75 70 C 80 70, 80 70, 80 65 L 80 35 C 80 30, 80 30, 75 30 Z" stroke="url(#yukti-grad)" strokeWidth="2" fill="none" />
       
-      {/* Inner face plate */}
-      <rect x="28" y="32" width="44" height="36" rx="8" fill="hsl(var(--primary))" opacity="0.1" />
-
       {/* Antenna */}
-      <line x1="50" y1="25" x2="50" y2="18" stroke="#0d1117" strokeWidth="3" />
-      <circle cx="50" cy="16" r="3" fill="#0d1117" />
+      <line x1="50" y1="30" x2="50" y2="22" stroke="url(#yukti-grad)" strokeWidth="2" />
+      <circle cx="50" cy="20" r="3" fill="url(#yukti-grad)" filter="url(#glow)" />
       
       {/* Eyes */}
-      <rect x="38" y="40" width="6" height="20" rx="3" fill="hsl(var(--primary))" filter="url(#glow)" />
-      <rect x="56" y="40" width="6" height="20" rx="3" fill="hsl(var(--primary))" filter="url(#glow)" />
-
+      <rect x="38" y="42" width="6" height="16" rx="3" fill="url(#yukti-grad)" filter="url(#glow)" />
+      <rect x="56" y="42" width="6" height="16" rx="3" fill="url(#yukti-grad)" filter="url(#glow)" />
     </svg>
   );
 }

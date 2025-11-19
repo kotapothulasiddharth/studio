@@ -9,15 +9,25 @@ import {
   SheetHeader,
   SheetTitle,
   SheetDescription,
-  SheetFooter,
 } from '@/components/ui/sheet';
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogAction,
+} from '@/components/ui/alert-dialog';
 import { Input } from '@/components/ui/input';
-import { User, Send, Loader2 } from 'lucide-react';
+import { User, Send, Loader2, Info } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { yuktiAssistant } from '@/ai/flows/yukti-assistant-flow';
 import { YuktiBotIcon } from '../icons/yukti-bot-icon';
 import { useYuktiBot } from '@/context/yukti-bot-context';
+import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 type Message = {
   id: string;
@@ -37,13 +47,15 @@ const initialMessages: Message[] = [
     sender: 'bot',
     text: (
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline">Top issues in Delhi?</Button>
-        <Button size="sm" variant="outline">Summarize the plastic waste crisis</Button>
-        <Button size="sm" variant="outline">Show me resolved issues</Button>
+        <Button size="sm" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20">Top issues in Delhi?</Button>
+        <Button size="sm" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20">Summarize the plastic waste crisis</Button>
+        <Button size="sm" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20">Show me resolved issues</Button>
       </div>
     ),
   },
 ];
+
+const BLOCKED_MESSAGE = "Sorry, I can only help with India Insights and website-related topics.";
 
 export function YuktiBot() {
   const { isYuktiOpen, setYuktiOpen } = useYuktiBot();
@@ -51,6 +63,7 @@ export function YuktiBot() {
   const [input, setInput] = useState('');
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showBlockedPopup, setShowBlockedPopup] = useState(false);
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -86,13 +99,18 @@ export function YuktiBot() {
     
     try {
       const result = await yuktiAssistant({ query });
-      const botResponse: Message = {
-        id: (Date.now() + 2).toString(),
-        sender: 'bot',
-        text: result.response,
-      };
-      setMessages(prev => prev.filter(m => m.id !== typingMessageId));
-      setMessages(prev => [...prev, botResponse]);
+
+      if (result.response.trim() === BLOCKED_MESSAGE) {
+        setShowBlockedPopup(true);
+        setMessages(prev => prev.filter(m => m.id !== typingMessageId));
+      } else {
+        const botResponse: Message = {
+            id: (Date.now() + 2).toString(),
+            sender: 'bot',
+            text: result.response,
+        };
+        setMessages(prev => prev.filter(m => m.id !== typingMessageId).concat(botResponse));
+      }
     } catch (error) {
       console.error("Yukti Assistant Error:", error);
       const errorResponse: Message = {
@@ -146,47 +164,47 @@ export function YuktiBot() {
     <>
       <Button
         variant="default"
-        className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg p-0"
+        className="fixed bottom-6 right-6 h-20 w-20 rounded-full shadow-lg p-0 bg-gradient-to-br from-purple-500 to-pink-500 hover:scale-105 transition-transform duration-300 animate-pulse"
         size="icon"
         onClick={() => setYuktiOpen(true)}
       >
-        <YuktiBotIcon className="h-16 w-16" />
+        <YuktiBotIcon className="h-12 w-12 text-white" />
         <span className="sr-only">Open YUKTI Assistant</span>
       </Button>
+
       <Sheet open={isYuktiOpen} onOpenChange={setYuktiOpen}>
-        <SheetContent className="flex flex-col">
-          <SheetHeader>
-            <SheetTitle className="flex items-center gap-2 font-headline">
-              <YuktiBotIcon className="h-6 w-6" />
+        <SheetContent className="flex flex-col w-full sm:max-w-md bg-black/80 backdrop-blur-xl border-white/10 text-white p-0">
+          <SheetHeader className="p-4 border-b border-white/10">
+            <SheetTitle className="flex items-center gap-3 text-white font-headline">
+              <YuktiBotIcon className="h-8 w-8" />
               YUKTI Assistant
             </SheetTitle>
-            <SheetDescription>
+            <SheetDescription className="text-white/60">
              Your AI Insight Analyst for civic data.
             </SheetDescription>
           </SheetHeader>
-          <ScrollArea className="flex-1 my-4 pr-4" ref={scrollAreaRef}>
+          <ScrollArea className="flex-1 my-4 px-4" ref={scrollAreaRef}>
             <div className="space-y-4">
               {messages.map((msg) => (
-                <div key={msg.id} className={`flex items-start gap-3 ${msg.sender === 'user' ? 'justify-end' : ''}`}>
+                <div key={msg.id} className={cn('flex items-start gap-3', msg.sender === 'user' ? 'justify-end' : '')}>
                   {msg.sender === 'bot' && (
-                    <Avatar className="h-8 w-8 bg-primary text-primary-foreground">
-                      <AvatarFallback>
+                    <Avatar className="h-8 w-8 bg-gradient-to-br from-purple-500 to-pink-500 text-white">
+                      <AvatarFallback className="bg-transparent">
                         <YuktiBotIcon className="h-5 w-5" />
                       </AvatarFallback>
                     </Avatar>
                   )}
-                  <div className={`rounded-lg p-3 text-sm max-w-[85%] ${
-                      msg.sender === 'bot'
-                        ? 'bg-muted text-muted-foreground'
-                        : 'bg-primary text-primary-foreground'
-                    }`}
-                  >
+                  <div className={cn('rounded-xl p-3 text-sm max-w-[85%] border', 
+                    msg.sender === 'bot'
+                      ? 'bg-white/5 border-white/10 text-white/90 rounded-bl-none'
+                      : 'bg-blue-500/10 border-blue-400/20 text-white rounded-br-none'
+                  )}>
                     {renderMessageContent(msg)}
                   </div>
                   {msg.sender === 'user' && (
                     <Avatar className="h-8 w-8">
-                       <AvatarFallback>
-                        <User className="h-5 w-5" />
+                       <AvatarFallback className="bg-white/10 border border-white/20">
+                        <User className="h-5 w-5 text-white/70" />
                       </AvatarFallback>
                     </Avatar>
                   )}
@@ -194,26 +212,51 @@ export function YuktiBot() {
               ))}
             </div>
           </ScrollArea>
-           <form
-            className="flex w-full items-center space-x-2"
-            onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }}
-          >
-            <Input
-              type="text"
-              placeholder="Ask for insights..."
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              disabled={isSubmitting}
-            />
-            <Button type="submit" size="icon" disabled={isSubmitting}>
-              {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-            </Button>
-          </form>
-          <SheetFooter>
-            <p className="text-xs text-muted-foreground text-center w-full">Let's make our communities better, together!</p>
-          </SheetFooter>
+           <div className="p-4 border-t border-white/10">
+                <form
+                className="flex w-full items-center space-x-2"
+                onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }}
+                >
+                    <Input
+                    type="text"
+                    placeholder="Ask about schemes, taxes..."
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    disabled={isSubmitting}
+                    className="bg-white/5 border-white/20 text-white placeholder:text-white/40 focus:ring-purple-500 focus:ring-2"
+                    />
+                    <Button type="submit" size="icon" disabled={isSubmitting} className="bg-purple-600 hover:bg-purple-500 text-white">
+                    {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                    </Button>
+                </form>
+                <p className="text-xs text-white/40 text-center w-full pt-3">Let's make our communities better, together!</p>
+           </div>
         </SheetContent>
       </Sheet>
+
+      <AlertDialog open={showBlockedPopup} onOpenChange={setShowBlockedPopup}>
+        <AlertDialogContent className="bg-black/80 backdrop-blur-xl border-white/20 text-white">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+                <Info className="text-yellow-400" />
+                Query Out of Scope
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-white/80">
+              {BLOCKED_MESSAGE}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+             <Button variant="outline" onClick={() => setShowBlockedPopup(false)} className="text-white border-white/20 hover:bg-white/10">
+                Ask something else
+             </Button>
+             <Link href="/" passHref>
+                <Button className="bg-purple-600 hover:bg-purple-500 text-white" onClick={() => setShowBlockedPopup(false)}>
+                    Visit India Insights
+                </Button>
+             </Link>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }
