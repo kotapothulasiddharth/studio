@@ -164,11 +164,11 @@ export function YuktiBot() {
     <>
       <Button
         variant="default"
-        className="fixed bottom-6 right-6 h-20 w-20 rounded-full shadow-lg p-0 bg-gradient-to-br from-purple-500 to-pink-500 hover:scale-105 transition-transform duration-300 animate-pulse"
+        className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg p-0 bg-purple-600 hover:bg-purple-500 hover:scale-105 transition-transform duration-300"
         size="icon"
         onClick={() => setYuktiOpen(true)}
       >
-        <YuktiBotIcon className="h-12 w-12 text-white" />
+        <YuktiBotIcon className="h-10 w-10 text-white" />
         <span className="sr-only">Open YUKTI Assistant</span>
       </Button>
 
