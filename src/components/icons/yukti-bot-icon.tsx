@@ -11,18 +11,18 @@ export function YuktiBotIcon({ className }: { className?: string }) {
     >
       <defs>
         <linearGradient id="yukti-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#8A2BE2" />
-          <stop offset="100%" stopColor="#4B0082" />
+          <stop offset="0%" stopColor="#87CEEB" />
+          <stop offset="100%" stopColor="#00BFFF" />
         </linearGradient>
       </defs>
       
-      {/* Main purple background circle */}
+      {/* Main light blue background circle */}
       <circle cx="50" cy="50" r="50" fill="url(#yukti-grad)" />
 
       {/* Robot Body */}
       <path 
         d="M 68,30 C 85,45 85,65 68,80 L 32,80 C 15,65 15,45 32,30 Z"
-        fill="#FFA500" 
+        fill="#ADD8E6" 
       />
       <path 
         d="M 68,30 C 85,45 85,65 68,80 L 32,80 C 15,65 15,45 32,30 Z"
@@ -42,9 +42,9 @@ export function YuktiBotIcon({ className }: { className?: string }) {
       {/* Side piece */}
        <path 
         d="M 65,45 C 75,45 80,50 75,60 L 65,65 C 60,60 60,50 65,45 Z"
-        fill="#FFA500" stroke="#000000" strokeWidth="2"
+        fill="#ADD8E6" stroke="#000000" strokeWidth="2"
       />
-       <circle cx="70" cy="55" r="4" fill="#FFA500" stroke="#000000" strokeWidth="2" />
+       <circle cx="70" cy="55" r="4" fill="#ADD8E6" stroke="#000000" strokeWidth="2" />
 
       {/* Mouth/Vent */}
       <path 
@@ -61,7 +61,7 @@ export function YuktiBotIcon({ className }: { className?: string }) {
       <path d="M 60,30 C 65,15 55,15 50,30" fill="none" stroke="#000000" strokeWidth="2" />
 
       {/* Floating piece */}
-      <path d="M 80,40 L 88,38 L 85,32 Z" fill="#FFA500" stroke="#000000" strokeWidth="1.5" />
+      <path d="M 80,40 L 88,38 L 85,32 Z" fill="#ADD8E6" stroke="#000000" strokeWidth="1.5" />
 
     </svg>
   );

@@ -188,7 +188,7 @@ export function YuktiBot() {
               {messages.map((msg) => (
                 <div key={msg.id} className={cn('flex items-start gap-3', msg.sender === 'user' ? 'justify-end' : '')}>
                   {msg.sender === 'bot' && (
-                    <Avatar className="h-8 w-8 bg-gradient-to-br from-purple-500 to-pink-500 text-white">
+                    <Avatar className="h-8 w-8 bg-gradient-to-br from-blue-400 to-cyan-400 text-white">
                       <AvatarFallback className="bg-transparent">
                         <YuktiBotIcon className="h-5 w-5" />
                       </AvatarFallback>
@@ -197,7 +197,7 @@ export function YuktiBot() {
                   <div className={cn('rounded-xl p-3 text-sm max-w-[85%] border', 
                     msg.sender === 'bot'
                       ? 'bg-white/5 border-white/10 text-white/90 rounded-bl-none'
-                      : 'bg-blue-500/10 border-blue-400/20 text-white rounded-br-none'
+                      : 'bg-blue-500/20 border-blue-400/30 text-white rounded-br-none'
                   )}>
                     {renderMessageContent(msg)}
                   </div>
@@ -223,9 +223,9 @@ export function YuktiBot() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     disabled={isSubmitting}
-                    className="bg-white/5 border-white/20 text-white placeholder:text-white/40 focus:ring-purple-500 focus:ring-2"
+                    className="bg-white/5 border-white/20 text-white placeholder:text-white/40 focus:ring-blue-500 focus:ring-2"
                     />
-                    <Button type="submit" size="icon" disabled={isSubmitting} className="bg-purple-600 hover:bg-purple-500 text-white">
+                    <Button type="submit" size="icon" disabled={isSubmitting} className="bg-blue-600 hover:bg-blue-500 text-white">
                     {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                     </Button>
                 </form>
@@ -250,7 +250,7 @@ export function YuktiBot() {
                 Ask something else
              </Button>
              <Link href="/" passHref>
-                <Button className="bg-purple-600 hover:bg-purple-500 text-white" onClick={() => setShowBlockedPopup(false)}>
+                <Button className="bg-blue-600 hover:bg-blue-500 text-white" onClick={() => setShowBlockedPopup(false)}>
                     Visit India Insights
                 </Button>
              </Link>
