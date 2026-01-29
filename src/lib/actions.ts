@@ -5,7 +5,7 @@ import { detectDuplicateIssuesTool } from '@/ai/flows/detect-duplicate-issues';
 import { revalidatePath } from 'next/cache';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, serverTimestamp } from 'firebase/firestore';
-import { getSdks, initializeFirebase } from '@/firebase';
+import { initializeFirebase } from '@/firebase';
 import {
   Auth, // Import Auth type for type hinting
   signInAnonymously,
@@ -77,7 +77,7 @@ export async function submitIssue(
 
   // Save to Firestore
   try {
-    const { firestore, auth } = getSdks(initializeFirebase());
+    const { firestore, auth } = initializeFirebase();
     const reportsCollection = collection(firestore, 'reports');
     
     const userId = auth.currentUser?.uid || 'anonymous-user'; 
@@ -113,7 +113,7 @@ export async function login(prevState: any, formData: FormData) {
   const password = formData.get('password') as string;
 
   try {
-    const { auth } = getSdks(initializeFirebase());
+    const { auth } = initializeFirebase();
     await signInWithEmailAndPassword(auth, email, password);
     return { success: true, message: "Login successful" };
   } catch (e: any) {
@@ -126,7 +126,7 @@ export async function register(prevState: any, formData: FormData) {
   const password = formData.get('password') as string;
 
   try {
-    const { auth } = getSdks(initializeFirebase());
+    const { auth } = initializeFirebase();
     await createUserWithEmailAndPassword(auth, email, password);
     return { success: true, message: "Registration successful" };
   } catch (e: any) {

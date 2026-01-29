@@ -119,7 +119,7 @@ export function CaseStudyDetail({ study, onBack }: CaseStudyDetailProps) {
         <header className="space-y-2">
           <h1 className="text-3xl font-headline font-bold text-primary">{study.case_title}</h1>
           <p className="text-sm text-muted-foreground">
-            Reported by: {study.contributors.slice(0,2).join(', ')} | Date: {format(new Date(study.created_at), 'dd MMM, yyyy')}
+            Reported by: ${study.contributors.slice(0,2).join(', ')} | Date: ${format(new Date(study.created_at), 'dd MMM, yyyy')}
           </p>
         </header>
         <Separator />
